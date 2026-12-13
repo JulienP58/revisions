@@ -16,14 +16,7 @@ import {
   XCircle,
   Zap,
 } from 'lucide-react';
-import {
-  ExamHistoryEntry,
-  MistakeRecord,
-  ModuleId,
-  QuizMode,
-  QuizQuestion,
-  UserProgress,
-} from '../types';
+import { ModuleId, QuizMode, QuizQuestion } from '../types';
 import { MODULE_COLORS, MODULE_MAP, MODULES } from '../data/modules';
 import { QUIZ_QUESTIONS } from '../data/quizzes';
 import { MATCH_DECKS, RISCV_CHALLENGES, TRUE_FALSE_ITEMS } from '../data/games';
@@ -33,18 +26,7 @@ import { MathFormula } from './MathText';
 interface QuizSuiteViewProps {
   mode: QuizMode;
   initialModuleFilter: ModuleId | 'all';
-  progress: UserProgress;
   onChangeMode: (mode: QuizMode) => void;
-  onRecordAnswer: (
-    moduleId: ModuleId,
-    isCorrect: boolean,
-    xpGain?: number,
-    mistake?: Omit<MistakeRecord, 'id' | 'timestamp'>
-  ) => void;
-  onMarkRiscvDone: (id: string) => void;
-  onUpdateBestSpeedTf: (score: number) => void;
-  onUpdateBestMatchTime: (deckId: string, sec: number) => void;
-  onRecordExamResult: (entry: ExamHistoryEntry) => void;
 }
 
 function shuffleArr<T>(arr: T[]): T[] {
@@ -59,13 +41,7 @@ function shuffleArr<T>(arr: T[]): T[] {
 export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
   mode,
   initialModuleFilter,
-  progress,
   onChangeMode,
-  onRecordAnswer,
-  onMarkRiscvDone,
-  onUpdateBestSpeedTf,
-  onUpdateBestMatchTime,
-  onRecordExamResult,
 }) => {
   const [modFilter, setModFilter] = useState<ModuleId | 'all'>(initialModuleFilter);
 
@@ -78,10 +54,10 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-            Arène de Quiz & Jeux de Mémorisation
+            Quiz & Jeux de Mémorisation
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            6 formats complémentaires pour ancrer les formules, déjouer les pièges d’examen et coder en RISC-V sans hésiter.
+            6 formats complémentaires pour ancrer les formules, déjouer les pièges d’examen et traduire du C++ en RISC-V.
           </p>
         </div>
 
@@ -92,7 +68,7 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
               icon: ListChecks,
               title: 'QCM Ciblé par Module',
               badge: `${QUIZ_QUESTIONS.length} questions`,
-              desc: 'Banque complète de questions de cours et d’annales avec corrections détaillées et formules KaTeX.',
+              desc: 'Questions de cours et d’annales filtrables par module avec corrections détaillées et formules KaTeX.',
               color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10',
             },
             {
@@ -107,8 +83,8 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
               id: 'speed-tf' as QuizMode,
               icon: Flame,
               title: 'Sprint Pièges Vrai / Faux',
-              badge: `Record ${progress.bestSpeedTfScore} pts`,
-              desc: '60 secondes, 3 vies, combo croissant : déjoue les 30 pièges les plus classiques de l’examen !',
+              badge: '30 pièges · 60s',
+              desc: '60 secondes et 3 vies : déjoue les pièges les plus classiques de l’examen (MIPS, CF/OF, Base 3, Load-Use…).',
               color: 'text-amber-600 dark:text-amber-400 bg-amber-500/10',
             },
             {
@@ -123,7 +99,7 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
               id: 'riscv-builder' as QuizMode,
               icon: Code2,
               title: 'Constructeur C++ → RISC-V',
-              badge: `${progress.completedRiscv.length}/${RISCV_CHALLENGES.length} faits`,
+              badge: `${RISCV_CHALLENGES.length} défis`,
               desc: 'Traduis pas à pas les patrons clés du TD 5 (3*t0, /8+%2, .data, if/else, for tableau, pile sp, multrusse).',
               color: 'text-rose-600 dark:text-rose-400 bg-rose-500/10',
             },
@@ -132,7 +108,7 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
               icon: GraduationCap,
               title: 'Examen Blanc (Sans Notes)',
               badge: '20 Q · 20 min',
-              desc: 'Conditions réelles : 20 questions mixtes sans indices, note sur 20 et bilan de maîtrise par module.',
+              desc: 'Conditions réelles : 20 questions mixtes sans indices, note sur 20 et correction détaillée par module.',
               color: 'text-sky-600 dark:text-sky-400 bg-sky-500/10',
             },
           ].map((card) => {
@@ -179,50 +155,12 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
         <ArrowLeft className="h-3.5 w-3.5" /> Retour aux 6 modes de Quiz
       </button>
 
-      {mode === 'qcm' && (
-        <QcmRunner
-          modFilter={modFilter}
-          setModFilter={setModFilter}
-          onRecordAnswer={onRecordAnswer}
-        />
-      )}
-
-      {mode === 'procedural' && (
-        <ProceduralRunner
-          modFilter={modFilter}
-          setModFilter={setModFilter}
-          onRecordAnswer={onRecordAnswer}
-        />
-      )}
-
-      {mode === 'speed-tf' && (
-        <SpeedTfRunner
-          bestScore={progress.bestSpeedTfScore}
-          onRecordAnswer={onRecordAnswer}
-          onUpdateBest={onUpdateBestSpeedTf}
-        />
-      )}
-
-      {mode === 'match' && (
-        <MatchRunner
-          bestTimes={progress.bestMatchTimes}
-          onUpdateBestTime={onUpdateBestMatchTime}
-        />
-      )}
-
-      {mode === 'riscv-builder' && (
-        <RiscvBuilderRunner
-          completed={progress.completedRiscv}
-          onMarkDone={onMarkRiscvDone}
-        />
-      )}
-
-      {mode === 'mock-exam' && (
-        <MockExamRunner
-          onRecordAnswer={onRecordAnswer}
-          onRecordExamResult={onRecordExamResult}
-        />
-      )}
+      {mode === 'qcm' && <QcmRunner modFilter={modFilter} setModFilter={setModFilter} />}
+      {mode === 'procedural' && <ProceduralRunner modFilter={modFilter} setModFilter={setModFilter} />}
+      {mode === 'speed-tf' && <SpeedTfRunner />}
+      {mode === 'match' && <MatchRunner />}
+      {mode === 'riscv-builder' && <RiscvBuilderRunner />}
+      {mode === 'mock-exam' && <MockExamRunner />}
     </div>
   );
 };
@@ -233,8 +171,7 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
 const QcmRunner: React.FC<{
   modFilter: ModuleId | 'all';
   setModFilter: (id: ModuleId | 'all') => void;
-  onRecordAnswer: QuizSuiteViewProps['onRecordAnswer'];
-}> = ({ modFilter, setModFilter, onRecordAnswer }) => {
+}> = ({ modFilter, setModFilter }) => {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -246,7 +183,6 @@ const QcmRunner: React.FC<{
       filter === 'all'
         ? QUIZ_QUESTIONS
         : QUIZ_QUESTIONS.filter((q) => q.moduleId === filter);
-    // Shuffle options per question so answers aren't always index 0!
     const prepared = shuffleArr(pool).map((q) => {
       const correctText = q.options[q.correctIndex];
       const shuffledOpts = shuffleArr(q.options);
@@ -268,28 +204,12 @@ const QcmRunner: React.FC<{
   const choose = (optIdx: number) => {
     if (selected !== null || !q) return;
     setSelected(optIdx);
-    const ok = optIdx === q.correctIndex;
-    if (ok) setSessionScore((s) => s + 1);
-    onRecordAnswer(
-      q.moduleId,
-      ok,
-      q.difficulty === 'examen' ? 25 : 15,
-      ok
-        ? undefined
-        : {
-            moduleId: q.moduleId,
-            question: q.question,
-            yourAnswer: q.options[optIdx],
-            correctAnswer: q.options[q.correctIndex],
-            explanation: q.explanation,
-          }
-    );
+    if (optIdx === q.correctIndex) setSessionScore((s) => s + 1);
   };
 
   const next = () => {
-    if (idx + 1 >= questions.length) {
-      setFinished(true);
-    } else {
+    if (idx + 1 >= questions.length) setFinished(true);
+    else {
       setIdx((i) => i + 1);
       setSelected(null);
     }
@@ -330,11 +250,10 @@ const QcmRunner: React.FC<{
         <div className="mx-auto max-w-xl rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center space-y-4">
           <Trophy className="mx-auto h-12 w-12 text-amber-500" />
           <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
-            Session terminée : {sessionScore} / {questions.length}
+            Série terminée : {sessionScore} / {questions.length}
           </h3>
           <p className="text-sm text-slate-500">
-            Taux de réussite : {Math.round((sessionScore / Math.max(1, questions.length)) * 100)} %.
-            Tes erreurs ont été enregistrées dans le Carnet d’erreurs.
+            Taux de réussite sur cette série : {Math.round((sessionScore / Math.max(1, questions.length)) * 100)} %.
           </p>
           <button
             onClick={() => buildSession(modFilter)}
@@ -363,14 +282,12 @@ const QcmRunner: React.FC<{
 const ProceduralRunner: React.FC<{
   modFilter: ModuleId | 'all';
   setModFilter: (id: ModuleId | 'all') => void;
-  onRecordAnswer: QuizSuiteViewProps['onRecordAnswer'];
-}> = ({ modFilter, setModFilter, onRecordAnswer }) => {
+}> = ({ modFilter, setModFilter }) => {
   const [question, setQuestion] = useState<QuizQuestion>(() =>
     generateProceduralQuestion(modFilter)
   );
   const [selected, setSelected] = useState<number | null>(null);
   const [count, setCount] = useState(1);
-  const [good, setGood] = useState(0);
 
   const loadNew = (filter = modFilter) => {
     setQuestion(generateProceduralQuestion(filter));
@@ -382,27 +299,6 @@ const ProceduralRunner: React.FC<{
     setQuestion(generateProceduralQuestion(modFilter));
     setSelected(null);
   }, [modFilter]);
-
-  const choose = (optIdx: number) => {
-    if (selected !== null) return;
-    setSelected(optIdx);
-    const ok = optIdx === question.correctIndex;
-    if (ok) setGood((g) => g + 1);
-    onRecordAnswer(
-      question.moduleId,
-      ok,
-      20,
-      ok
-        ? undefined
-        : {
-            moduleId: question.moduleId,
-            question: question.question,
-            yourAnswer: question.options[optIdx],
-            correctAnswer: question.options[question.correctIndex],
-            explanation: question.explanation,
-          }
-    );
-  };
 
   const genModules: { id: ModuleId | 'all'; label: string }[] = [
     { id: 'all', label: 'Tous calculs' },
@@ -422,7 +318,7 @@ const ProceduralRunner: React.FC<{
             <Zap className="h-5 w-5 text-emerald-500" /> Générateur Infini d’Exercices
           </h2>
           <p className="text-xs text-slate-500">
-            Session en cours : {good} réussis sur {count - (selected === null ? 1 : 0)} répondus
+            Valeurs aléatoires à chaque question pour t’entraîner sans apprendre la position des réponses.
           </p>
         </div>
 
@@ -448,7 +344,7 @@ const ProceduralRunner: React.FC<{
         index={count - 1}
         total={0}
         selected={selected}
-        onSelect={choose}
+        onSelect={(i) => selected === null && setSelected(i)}
         onNext={() => loadNew(modFilter)}
         nextLabel="Générer un nouvel exercice"
       />
@@ -456,7 +352,6 @@ const ProceduralRunner: React.FC<{
   );
 };
 
-/* Shared Question Card */
 const QuestionCard: React.FC<{
   question: QuizQuestion;
   index: number;
@@ -579,18 +474,13 @@ const QuestionCard: React.FC<{
 /* =====================================================================
  * 3. SPRINT VRAI / FAUX (60s + 3 VIES)
  * ===================================================================== */
-const SpeedTfRunner: React.FC<{
-  bestScore: number;
-  onRecordAnswer: QuizSuiteViewProps['onRecordAnswer'];
-  onUpdateBest: (score: number) => void;
-}> = ({ bestScore, onRecordAnswer, onUpdateBest }) => {
+const SpeedTfRunner: React.FC = () => {
   const [phase, setPhase] = useState<'ready' | 'playing' | 'over'>('ready');
   const [deck, setDeck] = useState(() => shuffleArr(TRUE_FALSE_ITEMS));
   const [idx, setIdx] = useState(0);
   const [lives, setLives] = useState(3);
   const [timeLeft, setTimeLeft] = useState(60);
   const [score, setScore] = useState(0);
-  const [combo, setCombo] = useState(0);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
   const start = () => {
@@ -599,7 +489,6 @@ const SpeedTfRunner: React.FC<{
     setLives(3);
     setTimeLeft(60);
     setScore(0);
-    setCombo(0);
     setFeedback(null);
     setPhase('playing');
   };
@@ -619,42 +508,19 @@ const SpeedTfRunner: React.FC<{
     return () => clearInterval(t);
   }, [phase, feedback]);
 
-  useEffect(() => {
-    if (phase === 'over') {
-      onUpdateBest(score);
-    }
-  }, [phase, score, onUpdateBest]);
-
   const item = deck[idx % deck.length];
 
   const answer = (val: boolean) => {
     if (phase !== 'playing' || feedback) return;
     const ok = val === item.isTrue;
-    onRecordAnswer(
-      item.moduleId,
-      ok,
-      10,
-      ok
-        ? undefined
-        : {
-            moduleId: item.moduleId,
-            question: `[Vrai/Faux] ${item.statement}`,
-            yourAnswer: val ? 'VRAI' : 'FAUX',
-            correctAnswer: item.isTrue ? 'VRAI' : 'FAUX',
-            explanation: item.explanation,
-          }
-    );
     if (ok) {
-      const nextCombo = combo + 1;
-      setCombo(nextCombo);
-      setScore((s) => s + 10 + Math.min(20, nextCombo * 2));
+      setScore((s) => s + 1);
       setFeedback({ ok: true, text: item.explanation });
       setTimeout(() => {
         setFeedback(null);
         setIdx((i) => i + 1);
       }, 900);
     } else {
-      setCombo(0);
       const nextLives = lives - 1;
       setLives(nextLives);
       setFeedback({ ok: false, text: item.explanation });
@@ -674,11 +540,8 @@ const SpeedTfRunner: React.FC<{
           Sprint Pièges d’Examen — Vrai / Faux
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          60 secondes, 3 vies, 30 affirmations truffées des pièges préférés des profs (MIPS, CF vs OF,
-          Base 3, Load-Use, Décodeur vs MUX, Fonction feuille…). Chaque bonne série augmente ton multiplicateur !
-        </p>
-        <p className="font-mono text-xs font-bold text-amber-600 dark:text-amber-400">
-          Meilleur score actuel : {bestScore} pts
+          60 secondes, 3 vies, 30 affirmations truffées des pièges classiques d’examen (MIPS, CF vs OF,
+          Base 3, Load-Use, Décodeur vs MUX, Fonction feuille…).
         </p>
         <button
           onClick={start}
@@ -696,10 +559,10 @@ const SpeedTfRunner: React.FC<{
         <Trophy className="mx-auto h-12 w-12 text-amber-500" />
         <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Sprint terminé !</h2>
         <p className="font-mono text-4xl font-extrabold text-indigo-600 dark:text-indigo-400">
-          {score} pts
+          {score} bonnes réponses
         </p>
         <p className="text-xs text-slate-500">
-          {lives === 0 ? 'Plus de vies restantes.' : 'Temps écoulé !'} Record : {Math.max(bestScore, score)} pts.
+          {lives === 0 ? 'Plus de vies restantes.' : 'Temps écoulé !'}
         </p>
         <button
           onClick={start}
@@ -726,14 +589,9 @@ const SpeedTfRunner: React.FC<{
           <Clock className="h-4 w-4 text-amber-500" />
           <span className={timeLeft <= 10 ? 'text-rose-500' : ''}>{timeLeft}s</span>
         </div>
-        <div className="flex items-center gap-3 font-mono text-sm">
-          {combo > 1 && (
-            <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-bold text-amber-600 dark:text-amber-400">
-              ×{combo}
-            </span>
-          )}
-          <span className="font-bold text-indigo-600 dark:text-indigo-400">{score} pts</span>
-        </div>
+        <span className="font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400">
+          {score} ok
+        </span>
       </div>
 
       <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-6">
@@ -798,10 +656,7 @@ const SpeedTfRunner: React.FC<{
 /* =====================================================================
  * 4. ASSOCIATION ECLAIR (MATCH PAIRS)
  * ===================================================================== */
-const MatchRunner: React.FC<{
-  bestTimes: Record<string, number>;
-  onUpdateBestTime: (deckId: string, sec: number) => void;
-}> = ({ bestTimes, onUpdateBestTime }) => {
+const MatchRunner: React.FC = () => {
   const [deckId, setDeckId] = useState(MATCH_DECKS[0].id);
   const deck = MATCH_DECKS.find((d) => d.id === deckId) || MATCH_DECKS[0];
 
@@ -833,12 +688,6 @@ const MatchRunner: React.FC<{
     return () => clearInterval(t);
   }, [started, isComplete]);
 
-  useEffect(() => {
-    if (isComplete && elapsed > 0) {
-      onUpdateBestTime(deck.id, elapsed);
-    }
-  }, [isComplete, elapsed, deck.id, onUpdateBestTime]);
-
   const pickRight = (rightId: string) => {
     if (!selLeft || matched.includes(rightId)) return;
     if (!started) setStarted(true);
@@ -865,9 +714,6 @@ const MatchRunner: React.FC<{
             }`}
           >
             {d.title}
-            {bestTimes[d.id] && (
-              <span className="ml-1.5 opacity-75 font-mono">({bestTimes[d.id]}s)</span>
-            )}
           </button>
         ))}
       </div>
@@ -896,13 +742,13 @@ const MatchRunner: React.FC<{
           <div className="rounded-2xl border border-emerald-500/30 bg-emerald-50/60 dark:bg-emerald-950/30 p-6 text-center space-y-3">
             <Sparkles className="mx-auto h-8 w-8 text-emerald-500" />
             <h3 className="text-lg font-bold text-emerald-900 dark:text-emerald-200">
-              Deck complété en {elapsed.toFixed(1)} secondes ! (+30 XP)
+              Deck complété en {elapsed.toFixed(1)} secondes !
             </h3>
             <button
               onClick={() => resetDeck(deck.id)}
               className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white cursor-pointer"
             >
-              Rebattre mon record
+              Rejouer ce deck
             </button>
           </div>
         ) : (
@@ -971,10 +817,7 @@ const MatchRunner: React.FC<{
 /* =====================================================================
  * 5. CONSTRUCTEUR C++ -> RISC-V
  * ===================================================================== */
-const RiscvBuilderRunner: React.FC<{
-  completed: string[];
-  onMarkDone: (id: string) => void;
-}> = ({ completed, onMarkDone }) => {
+const RiscvBuilderRunner: React.FC = () => {
   const [activeId, setActiveId] = useState(RISCV_CHALLENGES[0].id);
   const challenge = RISCV_CHALLENGES.find((c) => c.id === activeId) || RISCV_CHALLENGES[0];
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -991,39 +834,27 @@ const RiscvBuilderRunner: React.FC<{
   }, [challenge]);
 
   const allFilled = challenge.lines.every((_, idx) => Boolean(answers[idx]));
-  const allCorrect =
-    checked && challenge.lines.every((l, idx) => answers[idx] === l.blank);
-
-  const verify = () => {
-    setChecked(true);
-    const ok = challenge.lines.every((l, idx) => answers[idx] === l.blank);
-    if (ok) onMarkDone(challenge.id);
-  };
+  const allCorrect = checked && challenge.lines.every((l, idx) => answers[idx] === l.blank);
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap gap-2">
-        {RISCV_CHALLENGES.map((c, i) => {
-          const isDone = completed.includes(c.id);
-          return (
-            <button
-              key={c.id}
-              onClick={() => selectChallenge(c.id)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer ${
-                c.id === challenge.id
-                  ? 'border-rose-500 bg-rose-600 text-white'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300'
-              }`}
-            >
-              <span>#{i + 1} {c.title}</span>
-              {isDone && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />}
-            </button>
-          );
-        })}
+        {RISCV_CHALLENGES.map((c, i) => (
+          <button
+            key={c.id}
+            onClick={() => selectChallenge(c.id)}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer ${
+              c.id === challenge.id
+                ? 'border-rose-500 bg-rose-600 text-white'
+                : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300'
+            }`}
+          >
+            <span>#{i + 1} {c.title}</span>
+          </button>
+        ))}
       </div>
 
       <div className="grid gap-5 lg:grid-cols-5">
-        {/* C++ Source */}
         <div className="lg:col-span-2 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3 h-fit">
           <span className="rounded-md bg-rose-500/12 px-2 py-0.5 text-[11px] font-bold uppercase text-rose-600 dark:text-rose-400">
             {challenge.subtitle} · {challenge.difficulty}
@@ -1040,7 +871,6 @@ const RiscvBuilderRunner: React.FC<{
           </div>
         </div>
 
-        {/* Assembly Puzzle */}
         <div className="lg:col-span-3 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
           <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
             Assemble chaque ligne RISC-V
@@ -1100,7 +930,7 @@ const RiscvBuilderRunner: React.FC<{
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <button
               disabled={!allFilled}
-              onClick={verify}
+              onClick={() => setChecked(true)}
               className="rounded-xl bg-rose-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-rose-700 disabled:opacity-40 cursor-pointer"
             >
               Vérifier le programme RISC-V
@@ -1108,7 +938,7 @@ const RiscvBuilderRunner: React.FC<{
 
             {allCorrect && (
               <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                <CheckCircle2 className="h-4 w-4" /> Traduction parfaite ! (+40 XP)
+                <CheckCircle2 className="h-4 w-4" /> Traduction parfaite !
               </span>
             )}
           </div>
@@ -1127,10 +957,7 @@ const RiscvBuilderRunner: React.FC<{
 /* =====================================================================
  * 6. EXAMEN BLANC CHRONOMETRE (20 Q / 20 MIN)
  * ===================================================================== */
-const MockExamRunner: React.FC<{
-  onRecordAnswer: QuizSuiteViewProps['onRecordAnswer'];
-  onRecordExamResult: (entry: ExamHistoryEntry) => void;
-}> = ({ onRecordAnswer, onRecordExamResult }) => {
+const MockExamRunner: React.FC = () => {
   const EXAM_SECONDS = 20 * 60;
   const [phase, setPhase] = useState<'intro' | 'running' | 'report'>('intro');
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
@@ -1139,7 +966,6 @@ const MockExamRunner: React.FC<{
   const [timeLeft, setTimeLeft] = useState(EXAM_SECONDS);
 
   const startExam = () => {
-    // 14 curated (2 per module) + 6 fresh procedural
     const curated: QuizQuestion[] = [];
     MODULES.forEach((m) => {
       const pool = shuffleArr(QUIZ_QUESTIONS.filter((q) => q.moduleId === m.id));
@@ -1158,58 +984,13 @@ const MockExamRunner: React.FC<{
     setPhase('running');
   };
 
-  const finishExam = () => {
-    let score = 0;
-    const byModule: ExamHistoryEntry['byModule'] = {
-      m1: { correct: 0, total: 0 },
-      m2: { correct: 0, total: 0 },
-      m3: { correct: 0, total: 0 },
-      m4: { correct: 0, total: 0 },
-      m5: { correct: 0, total: 0 },
-      m6: { correct: 0, total: 0 },
-      m7: { correct: 0, total: 0 },
-    };
-
-    questions.forEach((q, i) => {
-      const ans = answers[i];
-      const ok = ans === q.correctIndex;
-      byModule[q.moduleId].total += 1;
-      if (ok) {
-        score += 1;
-        byModule[q.moduleId].correct += 1;
-      }
-      onRecordAnswer(
-        q.moduleId,
-        ok,
-        15,
-        ok
-          ? undefined
-          : {
-              moduleId: q.moduleId,
-              question: q.question,
-              yourAnswer: ans !== undefined ? q.options[ans] : '(Non répondu)',
-              correctAnswer: q.options[q.correctIndex],
-              explanation: q.explanation,
-            }
-      );
-    });
-
-    onRecordExamResult({
-      date: Date.now(),
-      score,
-      total: questions.length,
-      durationSec: EXAM_SECONDS - timeLeft,
-      byModule,
-    });
-    setPhase('report');
-  };
-
   useEffect(() => {
     if (phase !== 'running') return;
     const t = setInterval(() => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
           clearInterval(t);
+          setPhase('report');
           return 0;
         }
         return prev - 1;
@@ -1217,13 +998,6 @@ const MockExamRunner: React.FC<{
     }, 1000);
     return () => clearInterval(t);
   }, [phase]);
-
-  useEffect(() => {
-    if (phase === 'running' && timeLeft === 0) {
-      finishExam();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [timeLeft, phase]);
 
   if (phase === 'intro') {
     return (
@@ -1235,9 +1009,8 @@ const MockExamRunner: React.FC<{
           Examen Blanc — XLG5IE290 (Sans Notes)
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          20 questions couvrant les 7 modules (14 questions ciblées + 6 calculs générés aléatoirement).
-          Chrono de 20 minutes, aucune correction en direct : tu découvriras ta note sur 20 et ton
-          diagnostic détaillé à la remise de la copie.
+          20 questions couvrant les 7 modules (14 questions de cours + 6 calculs aléatoires).
+          Chrono de 20 minutes, aucune correction avant la remise de la copie.
         </p>
         <button
           onClick={startExam}
@@ -1277,44 +1050,6 @@ const MockExamRunner: React.FC<{
           </button>
         </div>
 
-        {/* Breakdown by module */}
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-            Bilan par module
-          </h3>
-          <div className="grid gap-2.5 sm:grid-cols-2">
-            {MODULES.map((m) => {
-              const modQs = questions
-                .map((q, i) => ({ q, i }))
-                .filter((x) => x.q.moduleId === m.id);
-              const ok = modQs.filter((x) => answers[x.i] === x.q.correctIndex).length;
-              const pct = modQs.length > 0 ? Math.round((ok / modQs.length) * 100) : 0;
-              return (
-                <div
-                  key={m.id}
-                  className="rounded-xl border border-slate-200/70 dark:border-slate-800 p-3 space-y-1.5"
-                >
-                  <div className="flex justify-between text-xs font-semibold">
-                    <span>
-                      M{m.number} · {m.shortTitle}
-                    </span>
-                    <span className="font-mono">
-                      {ok}/{modQs.length} ({pct}%)
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                    <div
-                      className={`h-full ${pct >= 70 ? 'bg-emerald-500' : pct >= 40 ? 'bg-amber-500' : 'bg-rose-500'}`}
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Full correction */}
         <div className="space-y-3">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">
             Correction détaillée
@@ -1357,7 +1092,6 @@ const MockExamRunner: React.FC<{
 
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      {/* Exam Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3">
         <span className="font-mono text-xs font-bold text-slate-600 dark:text-slate-300">
           Répondues : {answeredCount} / {questions.length}
@@ -1369,14 +1103,13 @@ const MockExamRunner: React.FC<{
           </span>
         </div>
         <button
-          onClick={finishExam}
+          onClick={() => setPhase('report')}
           className="rounded-xl bg-rose-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-rose-700 cursor-pointer"
         >
           Rendre la copie
         </button>
       </div>
 
-      {/* Question Navigator Pills */}
       <div className="flex flex-wrap gap-1.5">
         {questions.map((_, i) => (
           <button
@@ -1451,7 +1184,7 @@ const MockExamRunner: React.FC<{
               </button>
             ) : (
               <button
-                onClick={finishExam}
+                onClick={() => setPhase('report')}
                 className="rounded-xl bg-emerald-600 px-5 py-2 text-xs font-bold text-white cursor-pointer"
               >
                 Terminer et corriger

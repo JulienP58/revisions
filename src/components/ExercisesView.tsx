@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
-import { CheckCircle2, ChevronDown, ChevronRight, Cpu, Eye, RotateCcw } from 'lucide-react';
-import { LabId, ModuleId } from '../types';
+import { BookOpen, CheckCircle2, ChevronDown, ChevronRight, Eye, RotateCcw } from 'lucide-react';
+import { ModuleId } from '../types';
 import { MODULE_COLORS, MODULE_MAP } from '../data/modules';
 import { MathFormula } from './MathText';
 
 interface ExercisesViewProps {
-  completedExercises: string[];
-  onMarkDone: (id: string) => void;
-  onOpenLab: (lab: LabId) => void;
+  onOpenModuleFiche: (id: ModuleId) => void;
 }
 
 interface WorkedStep {
@@ -21,8 +19,6 @@ interface WorkedExercise {
   ref: string;
   title: string;
   prompt: React.ReactNode;
-  labId: LabId;
-  labCta: string;
   steps: WorkedStep[];
 }
 
@@ -32,8 +28,6 @@ const EXERCISES: WorkedExercise[] = [
     moduleId: 'm1',
     ref: 'TD 1 · Ex 1.3',
     title: 'Comparaison de performances : Machine A vs Machine B',
-    labId: 'cpu',
-    labCta: 'Simuler dans le Lab CPU',
     prompt: (
       <p>
         Pour un même programme (même nombre d’instructions <MathFormula tex="N" />), la machine{' '}
@@ -74,8 +68,6 @@ const EXERCISES: WorkedExercise[] = [
     moduleId: 'm4',
     ref: 'TD 4 · Ex 4.2',
     title: 'Compteur Cyclique (Johnson) avec Bascules D et T',
-    labId: 'fsm',
-    labCta: 'Simuler le compteur de Johnson',
     prompt: (
       <p>
         Réaliser un circuit cyclique sans entrée dont les 3 sorties <MathFormula tex="(x, y, z)" />{' '}
@@ -150,8 +142,6 @@ const EXERCISES: WorkedExercise[] = [
     moduleId: 'm6',
     ref: 'TD 5 · Ex 5.1, 5.6 & 5.9',
     title: 'Traductions C++ → RISC-V (Arithmétique, impair & multrusse)',
-    labId: 'pipeline',
-    labCta: 'Tester RISC-V dans le Pipeline',
     prompt: (
       <p>
         Traduire en RISC-V sans <code className="font-mono">mul</code>/<code className="font-mono">div</code> :
@@ -213,8 +203,6 @@ fin_while:
     moduleId: 'm7',
     ref: 'TD 7 · Ex 7.2',
     title: 'Détection d’Aléas de Données (RAW) dans le Pipeline',
-    labId: 'pipeline',
-    labCta: 'Visualiser ce code dans le Lab Pipeline',
     prompt: (
       <div className="space-y-2">
         <p>Trouver tous les aléas RAW et le nombre de suspensions (sans puis avec forwarding) pour :</p>
@@ -262,8 +250,6 @@ I5: slt x1, x6, x7`}</pre>
     moduleId: 'm7',
     ref: 'TD 7 · Ex 7.5',
     title: 'Trace complète d’un Cache Direct-Mapped (8 blocs × 1 mot)',
-    labId: 'cache',
-    labCta: 'Rejouer cette trace dans le Lab Cache',
     prompt: (
       <p>
         Cache à correspondance directe de <strong>8 blocs de 1 mot</strong>, initialement vide.
@@ -340,40 +326,27 @@ I5: slt x1, x6, x7`}</pre>
   },
 ];
 
-export const ExercisesView: React.FC<ExercisesViewProps> = ({
-  completedExercises,
-  onMarkDone,
-  onOpenLab,
-}) => {
+export const ExercisesView: React.FC<ExercisesViewProps> = ({ onOpenModuleFiche }) => {
   const [revealedCount, setRevealedCount] = useState<Record<string, number>>({});
 
   const revealNext = (id: string, max: number) => {
-    setRevealedCount((prev) => {
-      const next = Math.min(max, (prev[id] || 0) + 1);
-      if (next === max) onMarkDone(id);
-      return { ...prev, [id]: next };
-    });
-  };
-
-  const resetEx = (id: string) => {
-    setRevealedCount((prev) => ({ ...prev, [id]: 0 }));
+    setRevealedCount((prev) => ({ ...prev, [id]: Math.min(max, (prev[id] || 0) + 1) }));
   };
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-          Exercices Corrigés Pas à Pas (Module 8)
+          Exercices Corrigés Pas à Pas (Annales & TD)
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Cherche chaque étape sur feuille avant de la débloquer, puis vérifie ta démarche dans le laboratoire associé.
+          Cherche chaque étape sur feuille avant de la débloquer pour ancrer la méthodologie d’examen.
         </p>
       </div>
 
       <div className="space-y-5">
         {EXERCISES.map((ex) => {
           const count = revealedCount[ex.id] || 0;
-          const done = completedExercises.includes(ex.id);
           const colors = MODULE_COLORS[ex.moduleId];
           return (
             <section
@@ -382,24 +355,17 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className={`rounded-lg border px-2 py-0.5 font-mono text-xs font-bold ${colors.badge}`}>
-                      {ex.ref} · {MODULE_MAP[ex.moduleId].shortTitle}
-                    </span>
-                    {done && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                        <CheckCircle2 className="h-3.5 w-3.5" /> Maîtrisé (+35 XP)
-                      </span>
-                    )}
-                  </div>
+                  <span className={`inline-flex rounded-lg border px-2.5 py-0.5 font-mono text-xs font-bold ${colors.badge}`}>
+                    {ex.ref} · {MODULE_MAP[ex.moduleId].shortTitle}
+                  </span>
                   <h2 className="text-lg font-bold text-slate-900 dark:text-white">{ex.title}</h2>
                 </div>
 
                 <button
-                  onClick={() => onOpenLab(ex.labId)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer ${colors.badge}`}
+                  onClick={() => onOpenModuleFiche(ex.moduleId)}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
                 >
-                  <Cpu className="h-3.5 w-3.5" /> {ex.labCta}
+                  <BookOpen className="h-3.5 w-3.5" /> Revoir Fiche M{MODULE_MAP[ex.moduleId].number}
                 </button>
               </div>
 
@@ -407,7 +373,6 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                 {ex.prompt}
               </div>
 
-              {/* Revealed steps */}
               {count > 0 && (
                 <div className="space-y-3">
                   {ex.steps.slice(0, count).map((step, idx) => (
@@ -424,7 +389,6 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                 </div>
               )}
 
-              {/* Action bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <div className="flex items-center gap-2">
                   {count < ex.steps.length ? (
@@ -446,10 +410,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
 
                   {count < ex.steps.length && (
                     <button
-                      onClick={() => {
-                        setRevealedCount((prev) => ({ ...prev, [ex.id]: ex.steps.length }));
-                        onMarkDone(ex.id);
-                      }}
+                      onClick={() => setRevealedCount((prev) => ({ ...prev, [ex.id]: ex.steps.length }))}
                       className="rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
                     >
                       Tout révéler
@@ -459,7 +420,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
 
                 {count > 0 && (
                   <button
-                    onClick={() => resetEx(ex.id)}
+                    onClick={() => setRevealedCount((prev) => ({ ...prev, [ex.id]: 0 }))}
                     className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" /> Remasquer
