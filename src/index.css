@@ -47,6 +47,19 @@
   background-size: 28px 28px;
 }
 
+/* Subtle mathematical dot-paper background for TLP subject */
+.bg-math-dots {
+  background-color: #f3faf8;
+  background-image: radial-gradient(rgba(13, 148, 136, 0.14) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+}
+
+.dark .bg-math-dots {
+  background-color: #071316;
+  background-image: radial-gradient(rgba(45, 212, 191, 0.12) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+}
+
 /* 3D Flashcard Flip */
 .perspective-1000 {
   perspective: 1200px;
