@@ -48,7 +48,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
             Tout le programme de TD 1 à TD 7, Processeur Hamilton PC-8, Assembleur RISC-V,
-            Pipelines, Mémoires Caches et l’Annale 2024/2025. Des fiches ultra-détaillées, 23 exercices
+            Pipelines, Mémoires Caches et l’Annale 2024/2025. Des fiches ultra-détaillées, 32 exercices
             officiels corrigés pas à pas, le Formulaire RISC-V officiel, une mini calculatrice et 6 modes de quiz.
           </p>
 
@@ -94,7 +94,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
           >
             <ClipboardCheck className="h-3.5 w-3.5" />
-            Voir les 23 exercices corrigés (TD 1–7 & Annale) →
+            Voir les 32 exercices corrigés (TD 1–7 & Annale) →
           </button>
         </div>
 

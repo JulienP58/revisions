@@ -30,7 +30,7 @@ const NAV_ITEMS: {
 }[] = [
   { id: 'home', label: 'Accueil', sub: 'Sommaire & Accès rapide', icon: Home },
   { id: 'fiches', label: 'Fiches de cours', sub: 'M1–M7 détaillées + Exos', icon: BookOpen },
-  { id: 'exercices', label: 'Exercices corrigés', sub: '23 exos TD 1–7 + Annale', icon: ClipboardCheck },
+  { id: 'exercices', label: 'Exercices corrigés', sub: '32 exos TD 1–7 + Annale', icon: ClipboardCheck },
   { id: 'flashcards', label: 'Flashcards', sub: '64 cartes recto/verso', icon: Layers },
   { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Examen blanc', icon: Gamepad2 },
 ];
