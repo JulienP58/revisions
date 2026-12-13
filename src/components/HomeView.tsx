@@ -48,8 +48,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
             Tout le programme de TD 1 à TD 7, Processeur Hamilton PC-8, Assembleur RISC-V,
-            Pipelines et Mémoires Caches. Des fiches ultra-détaillées remplies d’exemples chiffrés,
-            un mode « Sans Notes » à trous, 52 flashcards et 6 formats de quiz pour tout retenir.
+            Pipelines, Mémoires Caches et l’Annale 2024/2025. Des fiches ultra-détaillées, 23 exercices
+            officiels corrigés pas à pas, le Formulaire RISC-V officiel, une mini calculatrice et 6 modes de quiz.
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">
@@ -94,7 +94,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
           >
             <ClipboardCheck className="h-3.5 w-3.5" />
-            Voir les 5 grands exercices corrigés →
+            Voir les 23 exercices corrigés (TD 1–7 & Annale) →
           </button>
         </div>
 
@@ -177,7 +177,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             {
               icon: Flame,
               title: 'Sprint Pièges Vrai / Faux',
-              desc: '60 secondes et 3 vies pour déjouer 30 pièges classiques d’examen (MIPS, CF/OF, Load-Use…).',
+              desc: '60 secondes et 3 vies pour déjouer 40 pièges classiques d’examen (MIPS, CF/OF, size_t, Load-Use…).',
               accent: 'text-amber-600 dark:text-amber-400 bg-amber-500/10',
               onClick: () => onStartQuizMode('speed-tf'),
             },
@@ -191,7 +191,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             {
               icon: Code2,
               title: 'Constructeur C++ → RISC-V',
-              desc: 'Assemble ligne par ligne les 7 patrons d’examen (arithmétique, .data, if/else, for, pile, multrusse).',
+              desc: 'Assemble ligne par ligne les 10 patrons d’examen (n-ième bit, dét 2×2, pile, multrusse, hasard…).',
               accent: 'text-rose-600 dark:text-rose-400 bg-rose-500/10',
               onClick: () => onStartQuizMode('riscv-builder'),
             },

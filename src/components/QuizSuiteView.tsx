@@ -89,7 +89,7 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
               id: 'speed-tf' as QuizMode,
               icon: Flame,
               title: 'Sprint Pièges Vrai / Faux',
-              badge: '30 pièges · 60s',
+              badge: `${TRUE_FALSE_ITEMS.length} pièges · 60s`,
               desc: '60 secondes et 3 vies : déjoue les pièges les plus classiques de l’examen (MIPS, CF/OF, Base 3, Load-Use…).',
               color: 'text-amber-600 dark:text-amber-400 bg-amber-500/10',
             },
@@ -596,8 +596,8 @@ const SpeedTfRunner: React.FC<{ onOpenRiscvFormula: () => void }> = ({
           Sprint Pièges d’Examen — Vrai / Faux
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          60 secondes, 3 vies, 30 affirmations truffées des pièges classiques d’examen (MIPS, CF vs OF,
-          Base 3, Load-Use, Décodeur vs MUX, Fonction feuille…).
+          60 secondes, 3 vies, {TRUE_FALSE_ITEMS.length} affirmations truffées des pièges classiques d’examen (MIPS, CF vs OF,
+          size_t, Base 3/13, Load-Use, Décodeur vs MUX, Fonction feuille…).
         </p>
         <button
           onClick={start}
