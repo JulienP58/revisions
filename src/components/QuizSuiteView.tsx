@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Clock,
   Code2,
+  FileText,
   Flame,
   GraduationCap,
   Heart,
@@ -27,6 +28,7 @@ interface QuizSuiteViewProps {
   mode: QuizMode;
   initialModuleFilter: ModuleId | 'all';
   onChangeMode: (mode: QuizMode) => void;
+  onOpenRiscvFormula: () => void;
 }
 
 function shuffleArr<T>(arr: T[]): T[] {
@@ -42,6 +44,7 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
   mode,
   initialModuleFilter,
   onChangeMode,
+  onOpenRiscvFormula,
 }) => {
   const [modFilter, setModFilter] = useState<ModuleId | 'all'>(initialModuleFilter);
 
@@ -148,19 +151,42 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
 
   return (
     <div className="space-y-5">
-      <button
-        onClick={() => onChangeMode('hub')}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" /> Retour aux 6 modes de Quiz
-      </button>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button
+          onClick={() => onChangeMode('hub')}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" /> Retour aux 6 modes de Quiz
+        </button>
 
-      {mode === 'qcm' && <QcmRunner modFilter={modFilter} setModFilter={setModFilter} />}
-      {mode === 'procedural' && <ProceduralRunner modFilter={modFilter} setModFilter={setModFilter} />}
-      {mode === 'speed-tf' && <SpeedTfRunner />}
-      {mode === 'match' && <MatchRunner />}
-      {mode === 'riscv-builder' && <RiscvBuilderRunner />}
-      {mode === 'mock-exam' && <MockExamRunner />}
+        {(mode === 'riscv-builder' || modFilter === 'm6') && (
+          <button
+            onClick={onOpenRiscvFormula}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/12 px-3.5 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
+          >
+            <FileText className="h-3.5 w-3.5" /> Ouvrir le Formulaire RISC-V
+          </button>
+        )}
+      </div>
+
+      {mode === 'qcm' && (
+        <QcmRunner
+          modFilter={modFilter}
+          setModFilter={setModFilter}
+          onOpenRiscvFormula={onOpenRiscvFormula}
+        />
+      )}
+      {mode === 'procedural' && (
+        <ProceduralRunner
+          modFilter={modFilter}
+          setModFilter={setModFilter}
+          onOpenRiscvFormula={onOpenRiscvFormula}
+        />
+      )}
+      {mode === 'speed-tf' && <SpeedTfRunner onOpenRiscvFormula={onOpenRiscvFormula} />}
+      {mode === 'match' && <MatchRunner onOpenRiscvFormula={onOpenRiscvFormula} />}
+      {mode === 'riscv-builder' && <RiscvBuilderRunner onOpenRiscvFormula={onOpenRiscvFormula} />}
+      {mode === 'mock-exam' && <MockExamRunner onOpenRiscvFormula={onOpenRiscvFormula} />}
     </div>
   );
 };
@@ -171,7 +197,8 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
 const QcmRunner: React.FC<{
   modFilter: ModuleId | 'all';
   setModFilter: (id: ModuleId | 'all') => void;
-}> = ({ modFilter, setModFilter }) => {
+  onOpenRiscvFormula: () => void;
+}> = ({ modFilter, setModFilter, onOpenRiscvFormula }) => {
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [idx, setIdx] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -270,6 +297,7 @@ const QcmRunner: React.FC<{
           selected={selected}
           onSelect={choose}
           onNext={next}
+          onOpenRiscvFormula={onOpenRiscvFormula}
         />
       ) : null}
     </div>
@@ -282,7 +310,8 @@ const QcmRunner: React.FC<{
 const ProceduralRunner: React.FC<{
   modFilter: ModuleId | 'all';
   setModFilter: (id: ModuleId | 'all') => void;
-}> = ({ modFilter, setModFilter }) => {
+  onOpenRiscvFormula: () => void;
+}> = ({ modFilter, setModFilter, onOpenRiscvFormula }) => {
   const [question, setQuestion] = useState<QuizQuestion>(() =>
     generateProceduralQuestion(modFilter)
   );
@@ -347,6 +376,7 @@ const ProceduralRunner: React.FC<{
         onSelect={(i) => selected === null && setSelected(i)}
         onNext={() => loadNew(modFilter)}
         nextLabel="Générer un nouvel exercice"
+        onOpenRiscvFormula={onOpenRiscvFormula}
       />
     </div>
   );
@@ -360,7 +390,8 @@ const QuestionCard: React.FC<{
   onSelect: (idx: number) => void;
   onNext: () => void;
   nextLabel?: string;
-}> = ({ question, index, total, selected, onSelect, onNext, nextLabel }) => {
+  onOpenRiscvFormula: () => void;
+}> = ({ question, index, total, selected, onSelect, onNext, nextLabel, onOpenRiscvFormula }) => {
   const colors = MODULE_COLORS[question.moduleId];
   const isAnswered = selected !== null;
   const isRight = selected === question.correctIndex;
@@ -381,9 +412,19 @@ const QuestionCard: React.FC<{
             </span>
           )}
         </div>
-        <span className="font-mono text-xs font-semibold text-slate-400">
-          {total > 0 ? `Q ${index + 1} / ${total}` : `Exo #${index + 1}`}
-        </span>
+        <div className="flex items-center gap-2">
+          {question.moduleId === 'm6' && (
+            <button
+              onClick={onOpenRiscvFormula}
+              className="inline-flex items-center gap-1 rounded-lg border border-rose-500/35 bg-rose-500/10 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 cursor-pointer"
+            >
+              <FileText className="h-3 w-3" /> Formulaire RISC-V
+            </button>
+          )}
+          <span className="font-mono text-xs font-semibold text-slate-400">
+            {total > 0 ? `Q ${index + 1} / ${total}` : `Exo #${index + 1}`}
+          </span>
+        </div>
       </div>
 
       <div className="space-y-3">
@@ -474,7 +515,9 @@ const QuestionCard: React.FC<{
 /* =====================================================================
  * 3. SPRINT VRAI / FAUX (60s + 3 VIES)
  * ===================================================================== */
-const SpeedTfRunner: React.FC = () => {
+const SpeedTfRunner: React.FC<{ onOpenRiscvFormula: () => void }> = ({
+  onOpenRiscvFormula,
+}) => {
   const [phase, setPhase] = useState<'ready' | 'playing' | 'over'>('ready');
   const [deck, setDeck] = useState(() => shuffleArr(TRUE_FALSE_ITEMS));
   const [idx, setIdx] = useState(0);
@@ -595,15 +638,25 @@ const SpeedTfRunner: React.FC = () => {
       </div>
 
       <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <span className={`rounded-lg border px-2 py-0.5 font-mono text-xs font-bold ${MODULE_COLORS[item.moduleId].badge}`}>
             {MODULE_MAP[item.moduleId].code} · {MODULE_MAP[item.moduleId].shortTitle}
           </span>
-          {item.trapLabel && (
-            <span className="rounded-full bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400">
-              Attention piège
-            </span>
-          )}
+          <div className="flex items-center gap-2">
+            {item.moduleId === 'm6' && (
+              <button
+                onClick={onOpenRiscvFormula}
+                className="inline-flex items-center gap-1 rounded-lg border border-rose-500/35 bg-rose-500/10 px-2 py-0.5 text-[11px] font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 cursor-pointer"
+              >
+                <FileText className="h-3 w-3" /> Formulaire
+              </button>
+            )}
+            {item.trapLabel && (
+              <span className="rounded-full bg-rose-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+                Attention piège
+              </span>
+            )}
+          </div>
         </div>
 
         <p className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug text-center py-3">
@@ -656,7 +709,7 @@ const SpeedTfRunner: React.FC = () => {
 /* =====================================================================
  * 4. ASSOCIATION ECLAIR (MATCH PAIRS)
  * ===================================================================== */
-const MatchRunner: React.FC = () => {
+const MatchRunner: React.FC<{ onOpenRiscvFormula: () => void }> = ({ onOpenRiscvFormula }) => {
   const [deckId, setDeckId] = useState(MATCH_DECKS[0].id);
   const deck = MATCH_DECKS.find((d) => d.id === deckId) || MATCH_DECKS[0];
 
@@ -725,6 +778,14 @@ const MatchRunner: React.FC = () => {
             <p className="text-xs text-slate-500">{deck.subtitle}</p>
           </div>
           <div className="flex items-center gap-3">
+            {deck.moduleId === 'm6' && (
+              <button
+                onClick={onOpenRiscvFormula}
+                className="inline-flex items-center gap-1 rounded-lg border border-rose-500/35 bg-rose-500/10 px-2.5 py-1 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 cursor-pointer"
+              >
+                <FileText className="h-3.5 w-3.5" /> Formulaire RISC-V
+              </button>
+            )}
             <span className="font-mono text-sm font-bold text-violet-600 dark:text-violet-400">
               {elapsed.toFixed(1)} s
             </span>
@@ -817,7 +878,9 @@ const MatchRunner: React.FC = () => {
 /* =====================================================================
  * 5. CONSTRUCTEUR C++ -> RISC-V
  * ===================================================================== */
-const RiscvBuilderRunner: React.FC = () => {
+const RiscvBuilderRunner: React.FC<{ onOpenRiscvFormula: () => void }> = ({
+  onOpenRiscvFormula,
+}) => {
   const [activeId, setActiveId] = useState(RISCV_CHALLENGES[0].id);
   const challenge = RISCV_CHALLENGES.find((c) => c.id === activeId) || RISCV_CHALLENGES[0];
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -869,6 +932,12 @@ const RiscvBuilderRunner: React.FC = () => {
               <code>{challenge.cppCode}</code>
             </pre>
           </div>
+          <button
+            onClick={onOpenRiscvFormula}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 py-2.5 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
+          >
+            <FileText className="h-4 w-4" /> Consulter le Formulaire Officiel RISC-V
+          </button>
         </div>
 
         <div className="lg:col-span-3 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
@@ -957,7 +1026,9 @@ const RiscvBuilderRunner: React.FC = () => {
 /* =====================================================================
  * 6. EXAMEN BLANC CHRONOMETRE (20 Q / 20 MIN)
  * ===================================================================== */
-const MockExamRunner: React.FC = () => {
+const MockExamRunner: React.FC<{ onOpenRiscvFormula: () => void }> = ({
+  onOpenRiscvFormula,
+}) => {
   const EXAM_SECONDS = 20 * 60;
   const [phase, setPhase] = useState<'intro' | 'running' | 'report'>('intro');
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
@@ -1130,13 +1201,23 @@ const MockExamRunner: React.FC = () => {
 
       {q && (
         <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <span className={`rounded-lg border px-2 py-0.5 font-mono text-xs font-bold ${MODULE_COLORS[q.moduleId].badge}`}>
               {MODULE_MAP[q.moduleId].code} · {MODULE_MAP[q.moduleId].shortTitle}
             </span>
-            <span className="font-mono text-xs text-slate-400">
-              Question {idx + 1} / {questions.length}
-            </span>
+            <div className="flex items-center gap-2">
+              {q.moduleId === 'm6' && (
+                <button
+                  onClick={onOpenRiscvFormula}
+                  className="inline-flex items-center gap-1 rounded-lg border border-rose-500/35 bg-rose-500/10 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 cursor-pointer"
+                >
+                  <FileText className="h-3 w-3" /> Formulaire RISC-V
+                </button>
+              )}
+              <span className="font-mono text-xs text-slate-400">
+                Question {idx + 1} / {questions.length}
+              </span>
+            </div>
           </div>
 
           <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">

@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { BookOpen, CheckCircle2, ChevronDown, ChevronRight, Eye, RotateCcw } from 'lucide-react';
+import { BookOpen, CheckCircle2, ChevronDown, ChevronRight, Eye, FileText, RotateCcw } from 'lucide-react';
 import { ModuleId } from '../types';
 import { MODULE_COLORS, MODULE_MAP } from '../data/modules';
 import { MathFormula } from './MathText';
 
 interface ExercisesViewProps {
   onOpenModuleFiche: (id: ModuleId) => void;
+  onOpenRiscvFormula: () => void;
 }
 
 interface WorkedStep {
@@ -326,7 +327,10 @@ I5: slt x1, x6, x7`}</pre>
   },
 ];
 
-export const ExercisesView: React.FC<ExercisesViewProps> = ({ onOpenModuleFiche }) => {
+export const ExercisesView: React.FC<ExercisesViewProps> = ({
+  onOpenModuleFiche,
+  onOpenRiscvFormula,
+}) => {
   const [revealedCount, setRevealedCount] = useState<Record<string, number>>({});
 
   const revealNext = (id: string, max: number) => {
@@ -361,12 +365,22 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({ onOpenModuleFiche 
                   <h2 className="text-lg font-bold text-slate-900 dark:text-white">{ex.title}</h2>
                 </div>
 
-                <button
-                  onClick={() => onOpenModuleFiche(ex.moduleId)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
-                >
-                  <BookOpen className="h-3.5 w-3.5" /> Revoir Fiche M{MODULE_MAP[ex.moduleId].number}
-                </button>
+                <div className="flex flex-wrap gap-2 shrink-0">
+                  {(ex.moduleId === 'm6' || ex.id === 'ex-7-2') && (
+                    <button
+                      onClick={onOpenRiscvFormula}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
+                    >
+                      <FileText className="h-3.5 w-3.5" /> Formulaire RISC-V
+                    </button>
+                  )}
+                  <button
+                    onClick={() => onOpenModuleFiche(ex.moduleId)}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
+                  >
+                    <BookOpen className="h-3.5 w-3.5" /> Revoir Fiche M{MODULE_MAP[ex.moduleId].number}
+                  </button>
+                </div>
               </div>
 
               <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 text-sm text-slate-800 dark:text-slate-200 leading-relaxed">

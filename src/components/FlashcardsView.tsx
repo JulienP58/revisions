@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Eye,
+  FileText,
   Keyboard,
   Shuffle,
 } from 'lucide-react';
@@ -12,7 +13,9 @@ import { FLASHCARDS } from '../data/flashcards';
 import { MODULE_COLORS, MODULE_MAP, MODULES } from '../data/modules';
 import { MathFormula } from './MathText';
 
-export const FlashcardsView: React.FC = () => {
+export const FlashcardsView: React.FC<{ onOpenRiscvFormula: () => void }> = ({
+  onOpenRiscvFormula,
+}) => {
   const [moduleFilter, setModuleFilter] = useState<ModuleId | 'all'>('all');
   const [reverseMode, setReverseMode] = useState(false);
   const [shuffleSeed, setShuffleSeed] = useState(0);
@@ -75,6 +78,14 @@ export const FlashcardsView: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap gap-2">
+          {(moduleFilter === 'm6' || current?.moduleId === 'm6') && (
+            <button
+              onClick={onOpenRiscvFormula}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 cursor-pointer"
+            >
+              <FileText className="h-3.5 w-3.5" /> Formulaire RISC-V
+            </button>
+          )}
           <button
             onClick={() => {
               setReverseMode((r) => !r);

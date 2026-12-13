@@ -4,6 +4,7 @@ import {
   ChevronRight,
   Eye,
   EyeOff,
+  FileText,
   Hash,
   Play,
 } from 'lucide-react';
@@ -21,6 +22,7 @@ interface StudySheetsViewProps {
   selectedModule: ModuleId;
   onSelectModule: (id: ModuleId) => void;
   onStartModuleQuiz: (id: ModuleId) => void;
+  onOpenRiscvFormula: () => void;
 }
 
 const MODULE_TOC: Record<ModuleId, { id: string; label: string }[]> = {
@@ -73,6 +75,7 @@ export const StudySheetsView: React.FC<StudySheetsViewProps> = ({
   selectedModule,
   onSelectModule,
   onStartModuleQuiz,
+  onOpenRiscvFormula,
 }) => {
   const [clozeMode, setClozeMode] = useState(false);
   const mod = MODULE_MAP[selectedModule];
@@ -151,12 +154,22 @@ export const StudySheetsView: React.FC<StudySheetsViewProps> = ({
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{mod.subtitle}</p>
             </div>
 
-            <button
-              onClick={() => onStartModuleQuiz(mod.id)}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-900 dark:bg-white px-4 py-2 text-xs font-bold text-white dark:text-slate-900 hover:opacity-90 transition cursor-pointer"
-            >
-              <Play className="h-3.5 w-3.5" /> Tester avec le QCM M{mod.number}
-            </button>
+            <div className="flex flex-wrap gap-2 shrink-0">
+              {(selectedModule === 'm6' || selectedModule === 'm5' || selectedModule === 'm7') && (
+                <button
+                  onClick={onOpenRiscvFormula}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/12 px-3.5 py-2 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
+                >
+                  <FileText className="h-3.5 w-3.5" /> Formulaire RISC-V
+                </button>
+              )}
+              <button
+                onClick={() => onStartModuleQuiz(mod.id)}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-900 dark:bg-white px-4 py-2 text-xs font-bold text-white dark:text-slate-900 hover:opacity-90 transition cursor-pointer"
+              >
+                <Play className="h-3.5 w-3.5" /> Tester avec le QCM M{mod.number}
+              </button>
+            </div>
           </div>
 
           {/* Sommaire rapide */}

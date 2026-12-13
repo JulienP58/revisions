@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   BookOpen,
   ClipboardCheck,
+  FileText,
   Gamepad2,
   Home,
   Layers,
@@ -17,6 +18,7 @@ import { StudySheetsView } from './components/StudySheetsView';
 import { ExercisesView } from './components/ExercisesView';
 import { FlashcardsView } from './components/FlashcardsView';
 import { QuizSuiteView } from './components/QuizSuiteView';
+import { RiscvFormulaDrawer } from './components/RiscvFormulaDrawer';
 
 const NAV_ITEMS: {
   id: NavSection;
@@ -38,6 +40,7 @@ export function App() {
   const [quizMode, setQuizMode] = useState<QuizMode>('hub');
   const [quizModuleFilter, setQuizModuleFilter] = useState<ModuleId | 'all'>('all');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [formulaOpen, setFormulaOpen] = useState(false);
 
   const navigate = (next: NavSection) => {
     setSection(next);
@@ -79,6 +82,13 @@ export function App() {
         </button>
 
         <div className="flex items-center gap-2">
+          <button
+            onClick={() => setFormulaOpen(true)}
+            className="inline-flex items-center gap-1 rounded-xl border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-[11px] font-bold text-rose-700 dark:text-rose-300 cursor-pointer"
+            title="Ouvrir le Formulaire RISC-V"
+          >
+            <FileText className="h-3.5 w-3.5" /> RISC-V
+          </button>
           <button
             onClick={toggleDarkMode}
             className="rounded-xl border border-slate-200 dark:border-slate-800 p-2 text-slate-600 dark:text-slate-300 cursor-pointer"
@@ -174,11 +184,15 @@ export function App() {
           </nav>
         </div>
 
-        {/* Bottom Theme Toggle */}
-        <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2.5">
-          <p className="text-[11px] text-slate-400 px-1">
-            Programme complet TD 1 à TD 7, Hamilton PC-8, RISC-V, Pipeline & Caches.
-          </p>
+        {/* Bottom Actions */}
+        <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2">
+          <button
+            onClick={() => setFormulaOpen(true)}
+            className="flex w-full items-center justify-between rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
+          >
+            <span>Formulaire RISC-V</span>
+            <FileText className="h-4 w-4" />
+          </button>
           <button
             onClick={toggleDarkMode}
             className="flex w-full items-center justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
@@ -205,24 +219,33 @@ export function App() {
               selectedModule={selectedModule}
               onSelectModule={setSelectedModule}
               onStartModuleQuiz={(id) => startQuizMode('qcm', id)}
+              onOpenRiscvFormula={() => setFormulaOpen(true)}
             />
           )}
 
           {section === 'exercices' && (
-            <ExercisesView onOpenModuleFiche={openModuleFiche} />
+            <ExercisesView
+              onOpenModuleFiche={openModuleFiche}
+              onOpenRiscvFormula={() => setFormulaOpen(true)}
+            />
           )}
 
-          {section === 'flashcards' && <FlashcardsView />}
+          {section === 'flashcards' && (
+            <FlashcardsView onOpenRiscvFormula={() => setFormulaOpen(true)} />
+          )}
 
           {section === 'quiz' && (
             <QuizSuiteView
               mode={quizMode}
               initialModuleFilter={quizModuleFilter}
               onChangeMode={setQuizMode}
+              onOpenRiscvFormula={() => setFormulaOpen(true)}
             />
           )}
         </div>
       </main>
+
+      <RiscvFormulaDrawer open={formulaOpen} onClose={() => setFormulaOpen(false)} />
     </div>
   );
 }
