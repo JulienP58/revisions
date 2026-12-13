@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   AlertTriangle,
   BookMarked,
+  Calculator,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
@@ -90,8 +91,9 @@ export const Callout: React.FC<{
 export const WorkedExample: React.FC<{
   tag?: string;
   title: string;
+  prompt?: React.ReactNode;
   children: React.ReactNode;
-}> = ({ tag = 'Exemple résolu', title, children }) => (
+}> = ({ tag = 'Exemple résolu', title, prompt, children }) => (
   <div className="rounded-2xl border border-sky-500/25 bg-sky-50/35 dark:bg-sky-950/15 overflow-hidden">
     <div className="flex flex-wrap items-center gap-2 border-b border-sky-500/20 bg-sky-500/10 px-4 py-2.5">
       <BookMarked className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400 shrink-0" />
@@ -102,8 +104,23 @@ export const WorkedExample: React.FC<{
         — {title}
       </span>
     </div>
-    <div className="p-4 sm:p-5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-3 leading-relaxed">
-      {children}
+    <div className="p-4 sm:p-5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-3.5 leading-relaxed">
+      {prompt && (
+        <div className="rounded-xl border border-sky-500/25 bg-white/90 dark:bg-slate-900/90 px-4 py-3 space-y-1">
+          <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+            Énoncé
+          </p>
+          <div className="text-slate-800 dark:text-slate-200 font-medium">{prompt}</div>
+        </div>
+      )}
+      <div className="space-y-2.5">
+        {prompt && (
+          <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            Correction pas à pas
+          </p>
+        )}
+        {children}
+      </div>
     </div>
   </div>
 );
@@ -112,22 +129,39 @@ export const MiniExercise: React.FC<{
   title: string;
   prompt: React.ReactNode;
   solution: React.ReactNode;
-}> = ({ title, prompt, solution }) => {
+  onOpenCalc?: () => void;
+}> = ({ title, prompt, solution, onOpenCalc }) => {
   const [open, setOpen] = useState(false);
 
   return (
     <div className="rounded-2xl border border-emerald-500/30 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
-      <div className="flex items-center gap-2 border-b border-emerald-500/20 bg-emerald-500/10 px-4 py-2.5">
-        <PenTool className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
-        <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-          À toi de jouer
-        </span>
-        <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-          — {title}
-        </span>
+      <div className="flex items-center justify-between gap-2 border-b border-emerald-500/20 bg-emerald-500/10 px-4 py-2.5">
+        <div className="flex items-center gap-2 min-w-0">
+          <PenTool className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          <span className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 shrink-0">
+            À toi de jouer
+          </span>
+          <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
+            — {title}
+          </span>
+        </div>
+        {onOpenCalc && (
+          <button
+            type="button"
+            onClick={onOpenCalc}
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-indigo-500/30 bg-white/90 dark:bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 cursor-pointer"
+          >
+            <Calculator className="h-3 w-3" /> Calculatrice
+          </button>
+        )}
       </div>
       <div className="p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-        <div>{prompt}</div>
+        <div className="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 px-4 py-3">
+          <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
+            Énoncé
+          </p>
+          <div>{prompt}</div>
+        </div>
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}

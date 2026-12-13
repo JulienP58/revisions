@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Calculator,
   ChevronLeft,
   ChevronRight,
   Eye,
@@ -23,6 +24,7 @@ interface StudySheetsViewProps {
   onSelectModule: (id: ModuleId) => void;
   onStartModuleQuiz: (id: ModuleId) => void;
   onOpenRiscvFormula: () => void;
+  onToggleCalc: () => void;
 }
 
 const MODULE_TOC: Record<ModuleId, { id: string; label: string }[]> = {
@@ -76,6 +78,7 @@ export const StudySheetsView: React.FC<StudySheetsViewProps> = ({
   onSelectModule,
   onStartModuleQuiz,
   onOpenRiscvFormula,
+  onToggleCalc,
 }) => {
   const [clozeMode, setClozeMode] = useState(false);
   const mod = MODULE_MAP[selectedModule];
@@ -155,6 +158,14 @@ export const StudySheetsView: React.FC<StudySheetsViewProps> = ({
             </div>
 
             <div className="flex flex-wrap gap-2 shrink-0">
+              {(selectedModule === 'm1' || selectedModule === 'm2' || selectedModule === 'm7') && (
+                <button
+                  onClick={onToggleCalc}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/10 px-3.5 py-2 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20 transition cursor-pointer"
+                >
+                  <Calculator className="h-3.5 w-3.5" /> Calculatrice
+                </button>
+              )}
               {(selectedModule === 'm6' || selectedModule === 'm5' || selectedModule === 'm7') && (
                 <button
                   onClick={onOpenRiscvFormula}
@@ -190,13 +201,13 @@ export const StudySheetsView: React.FC<StudySheetsViewProps> = ({
         </header>
 
         {/* Sheet Body */}
-        {selectedModule === 'm1' && <SheetM1 cloze={clozeMode} />}
-        {selectedModule === 'm2' && <SheetM2 cloze={clozeMode} />}
+        {selectedModule === 'm1' && <SheetM1 cloze={clozeMode} onOpenCalc={onToggleCalc} />}
+        {selectedModule === 'm2' && <SheetM2 cloze={clozeMode} onOpenCalc={onToggleCalc} />}
         {selectedModule === 'm3' && <SheetM3 cloze={clozeMode} />}
         {selectedModule === 'm4' && <SheetM4 cloze={clozeMode} />}
         {selectedModule === 'm5' && <SheetM5 cloze={clozeMode} />}
         {selectedModule === 'm6' && <SheetM6 cloze={clozeMode} />}
-        {selectedModule === 'm7' && <SheetM7 cloze={clozeMode} />}
+        {selectedModule === 'm7' && <SheetM7 cloze={clozeMode} onOpenCalc={onToggleCalc} />}
 
         {/* Footer Module Navigation */}
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800 pt-6">

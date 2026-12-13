@@ -10,7 +10,10 @@ import {
   WorkedExample,
 } from './SheetPrimitives';
 
-export const SheetM7: React.FC<{ cloze: boolean }> = ({ cloze }) => (
+export const SheetM7: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> = ({
+  cloze,
+  onOpenCalc,
+}) => (
   <div className="space-y-8 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
     {/* 01 - Pipeline 5 étages */}
     <SectionHeading
@@ -64,7 +67,15 @@ export const SheetM7: React.FC<{ cloze: boolean }> = ({ cloze }) => (
     />
 
     <div className="space-y-4">
-      <WorkedExample tag="Chronogramme 1 · Piège Load-Use" title="Pourquoi lw suivi de add impose 1 bulle MÊME avec forwarding">
+      <WorkedExample
+        tag="Chronogramme 1 · Piège Load-Use"
+        title="Pourquoi lw suivi de add impose 1 bulle MÊME avec forwarding"
+        prompt={
+          <p>
+            Tracer l’exécution sur un pipeline 5 étages <strong>avec forwarding activé</strong> de la séquence <code className="font-mono">I1: lw x2, 0(x1)</code> suivie de <code className="font-mono">I2: add x4, x2, x5</code>. Combien de bulles (<code className="font-mono">nop</code>) sont nécessaires et comment les éviter à la compilation ?
+          </p>
+        }
+      >
         <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 font-mono text-xs">
           <table className="w-full text-center">
             <thead>
@@ -97,7 +108,15 @@ export const SheetM7: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         </p>
       </WorkedExample>
 
-      <WorkedExample tag="Chronogramme 2 · TD 7 Ex 7.2" title="sub / and / or / add / slt — Sans vs Avec Forwarding">
+      <WorkedExample
+        tag="Chronogramme 2 · TD 7 Ex 7.2"
+        title="sub / and / or / add / slt — Sans vs Avec Forwarding"
+        prompt={
+          <p>
+            Identifier tous les aléas de données (RAW) dans la séquence RISC-V ci-dessous, puis indiquer le nombre total de <code className="font-mono">nop</code> (et de cycles) nécessaires <strong>sans forwarding</strong> puis <strong>avec forwarding</strong>.
+          </p>
+        }
+      >
         <pre className="rounded-xl bg-slate-950 p-3 font-mono text-xs text-slate-100">{`I1: sub x2, x1, x3   # écrit x2
 I2: and x4, x2, x5   # lit x2 (dist 1 -> ALÉA)  & écrit x4
 I3: or  x8, x2, x6   # lit x2 (dist 2 -> ALÉA)
@@ -134,7 +153,15 @@ I5: slt x1, x6, x7   # indépendant`}</pre>
       />
     </div>
 
-    <WorkedExample tag="Exemple chiffré · Wait States & L1/L2" title="Bus 133 MHz, RAM 25 ns, L1=90 %, L2=80 %">
+    <WorkedExample
+      tag="Exemple chiffré · Wait States & L1/L2"
+      title="Bus 133 MHz, RAM 25 ns, L1=90 %, L2=80 %"
+      prompt={
+        <p>
+          Un processeur dispose d’un bus mémoire à <strong>133 MHz</strong>, d’une RAM de temps d’accès <strong>25 ns</strong>, d’un cache L1 (taux de succès <strong>90 %</strong>) et d’un cache L2 (taux de succès <strong>80 %</strong>). Calculer : 1) le nombre de cycles et d’états d’attente (Wait States) par accès RAM ; 2) la proportion d’accès qui atteignent finalement la RAM.
+        </p>
+      }
+    >
       <ul className="space-y-1">
         <li>1. Période du bus : <MathFormula tex="T_{\text{bus}} = \frac{1000}{133} \approx 7{,}52\text{ ns}" />.</li>
         <li>2. Cycles par accès RAM : <MathFormula tex="\lceil 25 / 7{,}52 \rceil = \lceil 3{,}32 \rceil = \mathbf{4\text{ cycles}}" /> ⇒ <MathFormula tex="4 - 1 = \mathbf{3\text{ Wait States}}" />.</li>
@@ -163,7 +190,15 @@ I5: slt x1, x6, x7   # indépendant`}</pre>
     />
 
     <div className="space-y-4">
-      <WorkedExample tag="Exemple 1 · TD 7 Ex 7.5 (K = 1 mot)" title="Cache 8 blocs de 1 mot — Séquence 22, 26, 22, 26, 16, 4, 16, 18">
+      <WorkedExample
+        tag="Exemple 1 · TD 7 Ex 7.5 (K = 1 mot)"
+        title="Cache 8 blocs de 1 mot — Séquence 22, 26, 22, 26, 16, 4, 16, 18"
+        prompt={
+          <p>
+            On considère un cache à correspondance directe de <strong>8 blocs de 1 mot</strong>, initialement vide. Pour la séquence d’adresses mots <code className="font-mono font-bold">22, 26, 22, 26, 16, 4, 16, 18</code>, déterminer l’Index, le Tag, le résultat (Hit/Miss/Conflit) à chaque accès ainsi que le taux de succès global.
+          </p>
+        }
+      >
         <SheetTable
           headers={['Adresse', 'Index (mod 8)', 'Tag (÷ 8)', 'Résultat', 'Action']}
           monoCols={[0, 1, 2, 3]}
@@ -183,10 +218,15 @@ I5: slt x1, x6, x7   # indépendant`}</pre>
         </p>
       </WorkedExample>
 
-      <WorkedExample tag="Exemple 2 · Blocs multi-mots (K = 4 mots)" title="Comprendre la localité spatiale (4 blocs de 4 mots)">
-        <p>
-          <strong>Énoncé :</strong> Cache direct de <strong>4 blocs de 4 mots</strong> (<MathFormula tex="N=4, K=4" />), vide au départ. Séquence : <code className="font-mono font-bold">0, 1, 2, 3, 16, 17, 0</code>.
-        </p>
+      <WorkedExample
+        tag="Exemple 2 · Blocs multi-mots (K = 4 mots)"
+        title="Comprendre la localité spatiale (4 blocs de 4 mots)"
+        prompt={
+          <p>
+            Soit un cache direct de <strong>4 blocs de 4 mots</strong> (<MathFormula tex="N=4, K=4" />), initialement vide. Simuler la séquence d’accès mots <code className="font-mono font-bold">0, 1, 2, 3, 16, 17, 0</code> et calculer le taux de succès.
+          </p>
+        }
+      >
         <SheetTable
           headers={['Adr', 'Bloc = ⌊Adr/4⌋', 'Index (mod 4)', 'Tag (÷ 4)', 'Résultat', 'Mots chargés dans la ligne']}
           monoCols={[0, 1, 2, 3, 4, 5]}
@@ -208,6 +248,7 @@ I5: slt x1, x6, x7   # indépendant`}</pre>
 
     <MiniExercise
       title="Cache multi-mots : trouver Bloc, Index, Tag et détecter un conflit"
+      onOpenCalc={onOpenCalc}
       prompt={
         <p>
           Dans un cache direct de <strong>4 blocs de 2 mots</strong> (<MathFormula tex="N_{\text{blocs}}=4,\; K=2" />), on accède successivement aux adresses mots <strong>10, 11, 26, 10</strong>.

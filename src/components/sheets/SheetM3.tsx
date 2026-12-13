@@ -30,7 +30,18 @@ export const SheetM3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       ]}
     />
 
-    <WorkedExample tag="Exemples · Simplifications" title="3 simplifications algébriques classiques pas à pas">
+    <WorkedExample
+      tag="Exemple 1 · Simplifications"
+      title="Simplifier 3 expressions booléennes algébriquement"
+      prompt={
+        <p>
+          À l’aide des lois de Boole (factorisation, absorption, De Morgan), simplifier au maximum :{' '}
+          1) <MathFormula tex="F_1 = A\cdot B + A\cdot \overline{B}" /> ·{' '}
+          2) <MathFormula tex="F_2 = A + \overline{A}\cdot B + A\cdot C" /> ·{' '}
+          3) <MathFormula tex="F_3 = \overline{A\cdot(B + \overline{C})}" />.
+        </p>
+      }
+    >
       <ul className="space-y-2">
         <li>
           1. <MathFormula tex="F_1 = A\cdot B + A\cdot \overline{B} = A\cdot(B + \overline{B}) = A\cdot 1 = \mathbf{A}" /> <em>(factorisation + complément)</em>.
@@ -51,8 +62,15 @@ export const SheetM3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       title="Formes canoniques : FND (Mintermes) vs FNC (Maxtermes)"
     />
 
-    <WorkedExample tag="Exemple comparatif" title="Écrire FND et FNC à partir de la même table de vérité">
-      <p>Soit une fonction à 2 variables <MathFormula tex="(A, B)" /> qui vaut <strong>1</strong> sur <code className="font-mono">01</code> et <code className="font-mono">11</code>, et <strong>0</strong> sur <code className="font-mono">00</code> et <code className="font-mono">10</code> :</p>
+    <WorkedExample
+      tag="Exemple 2 · FND vs FNC"
+      title="Écrire FND et FNC à partir de la même table de vérité"
+      prompt={
+        <p>
+          Soit une fonction booléenne <MathFormula tex="F(A, B)" /> qui vaut <strong>1</strong> pour <code className="font-mono">(0,1)</code> et <code className="font-mono">(1,1)</code>, et <strong>0</strong> pour <code className="font-mono">(0,0)</code> et <code className="font-mono">(1,0)</code>. Écrire sa 1re forme canonique (<strong>FND</strong> / Mintermes) et sa 2e forme canonique (<strong>FNC</strong> / Maxtermes).
+        </p>
+      }
+    >
       <div className="grid gap-3 md:grid-cols-2">
         <div className="rounded-xl border border-emerald-500/25 bg-white dark:bg-slate-900 p-3.5 space-y-1">
           <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">FND — Somme de produits (lignes où F = 1)</p>
@@ -82,7 +100,15 @@ export const SheetM3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       <p>4. <strong>Élimination :</strong> un groupe de <MathFormula tex="2^k" /> cases élimine <strong>k</strong> variables (1→0, 2→1, 4→2, 8→3). On ne garde que les variables <strong>constantes</strong> dans le groupe. Les <code className="font-mono">X</code> servent uniquement s’ils agrandissent un bloc de <code className="font-mono">1</code>.</p>
     </Callout>
 
-    <WorkedExample tag="Exemple visuel · Karnaugh Torique" title="Regroupement des 4 coins + utilisation d’un X">
+    <WorkedExample
+      tag="Exemple 3 · Karnaugh Torique"
+      title="Regroupement des 4 coins + utilisation d’un don’t-care X"
+      prompt={
+        <p>
+          Simplifier la fonction à 4 variables <MathFormula tex="F(A,B,C,D)" /> donnée par le tableau de Karnaugh ci-dessous, sachant que la case <code className="font-mono">(AB=01, CD=11)</code> est un état impossible (<code className="font-mono">X</code>).
+        </p>
+      }
+    >
       <div className="grid gap-4 md:grid-cols-2 items-center">
         <div className="overflow-x-auto">
           <table className="mx-auto text-center font-mono text-xs border-collapse">
@@ -176,7 +202,15 @@ export const SheetM3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       </div>
     </div>
 
-    <WorkedExample tag="Méthode · Portes Universelles" title="Convertir F = A·B + C·D en tout-NAND (zéro erreur !)">
+    <WorkedExample
+      tag="Exemple 4 · Portes Universelles"
+      title="Convertir F = A·B + C·D en circuit tout-NAND"
+      prompt={
+        <p>
+          Réaliser la fonction combinatoire <MathFormula tex="F = A\cdot B + C\cdot D" /> en utilisant <strong>uniquement des portes NAND à 2 entrées</strong> (nombre minimal de portes).
+        </p>
+      }
+    >
       <p className="text-xs">
         <strong>Briques de base tout-NAND :</strong>{' '}
         <MathFormula tex="\overline{X} = X \text{ NAND } X" /> ·{' '}

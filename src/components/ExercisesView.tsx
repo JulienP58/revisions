@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, CheckCircle2, ChevronDown, ChevronRight, Eye, FileText, RotateCcw } from 'lucide-react';
+import { BookOpen, Calculator, CheckCircle2, ChevronDown, ChevronRight, Eye, FileText, RotateCcw } from 'lucide-react';
 import { ModuleId } from '../types';
 import { MODULE_COLORS, MODULE_MAP } from '../data/modules';
 import { MathFormula } from './MathText';
@@ -7,6 +7,7 @@ import { MathFormula } from './MathText';
 interface ExercisesViewProps {
   onOpenModuleFiche: (id: ModuleId) => void;
   onOpenRiscvFormula: () => void;
+  onToggleCalc: () => void;
 }
 
 interface WorkedStep {
@@ -330,6 +331,7 @@ I5: slt x1, x6, x7`}</pre>
 export const ExercisesView: React.FC<ExercisesViewProps> = ({
   onOpenModuleFiche,
   onOpenRiscvFormula,
+  onToggleCalc,
 }) => {
   const [revealedCount, setRevealedCount] = useState<Record<string, number>>({});
 
@@ -366,6 +368,14 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                 </div>
 
                 <div className="flex flex-wrap gap-2 shrink-0">
+                  {(ex.moduleId === 'm1' || ex.id === 'ex-7-5') && (
+                    <button
+                      onClick={onToggleCalc}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/10 px-3 py-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20 transition cursor-pointer"
+                    >
+                      <Calculator className="h-3.5 w-3.5" /> Calculatrice
+                    </button>
+                  )}
                   {(ex.moduleId === 'm6' || ex.id === 'ex-7-2') && (
                     <button
                       onClick={onOpenRiscvFormula}

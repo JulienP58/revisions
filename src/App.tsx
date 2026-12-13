@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   BookOpen,
+  Calculator,
   ClipboardCheck,
   FileText,
   Gamepad2,
@@ -19,6 +20,7 @@ import { ExercisesView } from './components/ExercisesView';
 import { FlashcardsView } from './components/FlashcardsView';
 import { QuizSuiteView } from './components/QuizSuiteView';
 import { RiscvFormulaDrawer } from './components/RiscvFormulaDrawer';
+import { MiniCalculator } from './components/MiniCalculator';
 
 const NAV_ITEMS: {
   id: NavSection;
@@ -41,6 +43,7 @@ export function App() {
   const [quizModuleFilter, setQuizModuleFilter] = useState<ModuleId | 'all'>('all');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [formulaOpen, setFormulaOpen] = useState(false);
+  const [calcOpen, setCalcOpen] = useState(false);
 
   const navigate = (next: NavSection) => {
     setSection(next);
@@ -81,7 +84,14 @@ export function App() {
           </div>
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setCalcOpen((v) => !v)}
+            className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-2 text-indigo-700 dark:text-indigo-300 cursor-pointer"
+            title="Mini Calculatrice"
+          >
+            <Calculator className="h-4 w-4" />
+          </button>
           <button
             onClick={() => setFormulaOpen(true)}
             className="inline-flex items-center gap-1 rounded-xl border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-[11px] font-bold text-rose-700 dark:text-rose-300 cursor-pointer"
@@ -187,6 +197,17 @@ export function App() {
         {/* Bottom Actions */}
         <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2">
           <button
+            onClick={() => setCalcOpen((v) => !v)}
+            className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
+              calcOpen
+                ? 'border-indigo-600 bg-indigo-600 text-white'
+                : 'border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20'
+            }`}
+          >
+            <span>Mini Calculatrice</span>
+            <Calculator className="h-4 w-4" />
+          </button>
+          <button
             onClick={() => setFormulaOpen(true)}
             className="flex w-full items-center justify-between rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
           >
@@ -220,6 +241,7 @@ export function App() {
               onSelectModule={setSelectedModule}
               onStartModuleQuiz={(id) => startQuizMode('qcm', id)}
               onOpenRiscvFormula={() => setFormulaOpen(true)}
+              onToggleCalc={() => setCalcOpen((v) => !v)}
             />
           )}
 
@@ -227,6 +249,7 @@ export function App() {
             <ExercisesView
               onOpenModuleFiche={openModuleFiche}
               onOpenRiscvFormula={() => setFormulaOpen(true)}
+              onToggleCalc={() => setCalcOpen((v) => !v)}
             />
           )}
 
@@ -240,12 +263,14 @@ export function App() {
               initialModuleFilter={quizModuleFilter}
               onChangeMode={setQuizMode}
               onOpenRiscvFormula={() => setFormulaOpen(true)}
+              onToggleCalc={() => setCalcOpen((v) => !v)}
             />
           )}
         </div>
       </main>
 
       <RiscvFormulaDrawer open={formulaOpen} onClose={() => setFormulaOpen(false)} />
+      <MiniCalculator open={calcOpen} onClose={() => setCalcOpen(false)} />
     </div>
   );
 }

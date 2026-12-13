@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  Calculator,
   CheckCircle2,
   Clock,
   Code2,
@@ -29,6 +30,7 @@ interface QuizSuiteViewProps {
   initialModuleFilter: ModuleId | 'all';
   onChangeMode: (mode: QuizMode) => void;
   onOpenRiscvFormula: () => void;
+  onToggleCalc: () => void;
 }
 
 function shuffleArr<T>(arr: T[]): T[] {
@@ -45,6 +47,7 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
   initialModuleFilter,
   onChangeMode,
   onOpenRiscvFormula,
+  onToggleCalc,
 }) => {
   const [modFilter, setModFilter] = useState<ModuleId | 'all'>(initialModuleFilter);
 
@@ -159,14 +162,24 @@ export const QuizSuiteView: React.FC<QuizSuiteViewProps> = ({
           <ArrowLeft className="h-3.5 w-3.5" /> Retour aux 6 modes de Quiz
         </button>
 
-        {(mode === 'riscv-builder' || modFilter === 'm6') && (
-          <button
-            onClick={onOpenRiscvFormula}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/12 px-3.5 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
-          >
-            <FileText className="h-3.5 w-3.5" /> Ouvrir le Formulaire RISC-V
-          </button>
-        )}
+        <div className="flex flex-wrap items-center gap-2">
+          {(mode === 'procedural' || mode === 'mock-exam' || mode === 'qcm') && (
+            <button
+              onClick={onToggleCalc}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/10 px-3 py-1.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20 transition cursor-pointer"
+            >
+              <Calculator className="h-3.5 w-3.5" /> Calculatrice
+            </button>
+          )}
+          {(mode === 'riscv-builder' || modFilter === 'm6') && (
+            <button
+              onClick={onOpenRiscvFormula}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/12 px-3.5 py-1.5 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
+            >
+              <FileText className="h-3.5 w-3.5" /> Ouvrir le Formulaire RISC-V
+            </button>
+          )}
+        </div>
       </div>
 
       {mode === 'qcm' && (

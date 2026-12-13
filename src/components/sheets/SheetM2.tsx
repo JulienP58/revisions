@@ -9,7 +9,10 @@ import {
   WorkedExample,
 } from './SheetPrimitives';
 
-export const SheetM2: React.FC<{ cloze: boolean }> = ({ cloze }) => (
+export const SheetM2: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> = ({
+  cloze,
+  onOpenCalc,
+}) => (
   <div className="space-y-8 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
     {/* 01 - Bases & Conversions */}
     <SectionHeading
@@ -45,7 +48,17 @@ export const SheetM2: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       ]}
     />
 
-    <WorkedExample tag="Exemple 1 · Conversions & Base 3" title="Bin → Oct/Hex, 45₁₀ → Base 2, et parité de (21201)₃">
+    <WorkedExample
+      tag="Exemple 1 · Conversions & Base 3"
+      title="Bin → Oct/Hex, 45₁₀ → Base 2, et parité de (21201)₃"
+      prompt={
+        <p>
+          1) Convertir <code className="font-mono font-bold">11010110₂</code> en hexadécimal et en octal.{' '}
+          2) Convertir <code className="font-mono font-bold">45₁₀</code> en binaire.{' '}
+          3) Sans le convertir en base 10, dire si <code className="font-mono font-bold">(21201)₃</code> est pair ou impair.
+        </p>
+      }
+    >
       <ul className="space-y-1.5">
         <li>
           • <strong>Binaire → Hexa :</strong> <code className="font-mono">1101 0110</code>₂ → <code className="font-mono">1101</code> = 13 = <strong>D</strong>, <code className="font-mono">0110</code> = <strong>6</strong> ⇒ <code className="font-mono font-bold">0xD6</code>.
@@ -81,7 +94,15 @@ export const SheetM2: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       ]}
     />
 
-    <WorkedExample tag="Astuce rapide · C2" title="Calculer -x en 3 secondes sans erreur de retenue">
+    <WorkedExample
+      tag="Exemple 2 · Astuce Complément à 2"
+      title="Calculer −12, −40 et −1 sur 8 bits en 3 secondes"
+      prompt={
+        <p>
+          À partir des écritures binaires de <strong>+12</strong> (<code className="font-mono">0000 1100</code>), <strong>+40</strong> (<code className="font-mono">0010 1000</code>) et <strong>+1</strong> (<code className="font-mono">0000 0001</code>), déterminer le codage de <strong>−12</strong>, <strong>−40</strong> et <strong>−1</strong> en complément à 2 sur 8 bits.
+        </p>
+      }
+    >
       <p>
         <strong>Méthode :</strong> partir de la <strong>droite</strong>, recopier tous les bits jusqu’au{' '}
         <Cloze active={cloze}><strong>premier `1` INCLUS</strong></Cloze>, puis <strong>inverser</strong> tous les bits situés à gauche.
@@ -119,7 +140,15 @@ export const SheetM2: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       ))}
     </div>
 
-    <WorkedExample tag="Exemples · 3 Cas Pièges ALU" title="Comparer CF et OF sur 3 additions 8 bits">
+    <WorkedExample
+      tag="Exemple 3 · 3 Cas Pièges ALU"
+      title="Déterminer CF, OF, SF et ZF sur 3 additions 8 bits"
+      prompt={
+        <p>
+          Effectuer sur 8 bits les trois additions <code className="font-mono">0110 0000 + 0100 0000</code>, <code className="font-mono">1100 1000 + 0110 0100</code> et <code className="font-mono">1000 0000 + 1000 0000</code>. Pour chacune, déterminer les drapeaux <strong>CF, OF, SF, ZF</strong> et indiquer s’il y a débordement en non-signé et/ou en signé (C2).
+        </p>
+      }
+    >
       <SheetTable
         headers={['Addition 8 bits', 'Résultat 8b', 'Non-signé', 'Signé (C2)', 'CF / OF / SF / ZF']}
         monoCols={[0, 1, 4]}
@@ -153,7 +182,15 @@ export const SheetM2: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       ]}
     />
 
-    <WorkedExample tag="Exemple complet · UTF-8" title="Encoder l’emoji 😀 (U+1F600) sur 4 octets">
+    <WorkedExample
+      tag="Exemple 4 · UTF-8"
+      title="Encoder l’emoji 😀 (U+1F600) sur 4 octets"
+      prompt={
+        <p>
+          Déterminer la séquence d’octets UTF-8 (en binaire puis en hexadécimal) qui code le caractère Unicode <code className="font-mono font-bold">U+1F600</code> (😀).
+        </p>
+      }
+    >
       <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm">
         <li>
           Convertir <code className="font-mono font-bold">1F600₁₆</code> en binaire (4 bits par chiffre hexa) :
@@ -184,7 +221,15 @@ export const SheetM2: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       <p>3. <strong>Piège n°1 :</strong> la taille totale de la <code className="font-mono">struct</code> doit être un <strong>multiple du plus grand alignement</strong> présent dans la struct (padding final), afin qu’un tableau <code className="font-mono">struct S tab[N]</code> reste aligné !</p>
     </Callout>
 
-    <WorkedExample tag="Exemple · Avant / Après optimisation" title="Impact de l’ordre des champs sur sizeof">
+    <WorkedExample
+      tag="Exemple 5 · Alignement struct C"
+      title="Impact de l’ordre des champs sur sizeof"
+      prompt={
+        <p>
+          En supposant l’alignement naturel (<code className="font-mono">char: 1, int: 4</code>), calculer <code className="font-mono font-bold">sizeof(struct Bad)</code> pour <code className="font-mono">{'struct Bad { char a; int b; char c; }'}</code>, puis montrer comment réordonner les champs pour réduire sa taille mémoire.
+        </p>
+      }
+    >
       <div className="grid gap-4 md:grid-cols-2">
         <div className="rounded-xl border border-rose-500/30 bg-white dark:bg-slate-900 p-3.5 space-y-2">
           <p className="font-mono text-xs font-bold text-rose-600 dark:text-rose-400">
@@ -232,6 +277,7 @@ export const SheetM2: React.FC<{ cloze: boolean }> = ({ cloze }) => (
 
     <MiniExercise
       title="Double + Short + Char : taille actuelle vs optimale"
+      onOpenCalc={onOpenCalc}
       prompt={
         <p>
           Calculer <code className="font-mono font-bold">sizeof(struct M)</code> pour{' '}

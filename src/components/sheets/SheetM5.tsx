@@ -76,7 +76,15 @@ export const SheetM5: React.FC<{ cloze: boolean }> = ({ cloze }) => (
     />
 
     <div className="space-y-4">
-      <WorkedExample tag="Exemple rédigé 1 · Hamilton PC-8" title="Ajouter clr i (opcode 101, met $ri à 0) en 5 étapes">
+      <WorkedExample
+        tag="Exemple rédigé 1 · Hamilton PC-8"
+        title="Ajouter clr i (opcode 101, met $ri à 0) en 5 étapes"
+        prompt={
+          <p>
+            On souhaite enrichir le jeu d’instructions du processeur <strong>Hamilton PC-8</strong> avec l’instruction <code className="font-mono font-bold">clr $ri</code> (opcode <code className="font-mono">101</code>) qui remet à zéro le registre <code className="font-mono">$ri</code> et passe à l’instruction suivante. Détailler le codage binaire, les blocs inchangés et les modifications matérielles exactes.
+          </p>
+        }
+      >
         <ol className="list-decimal list-inside space-y-2">
           <li>
             <strong>Format binaire :</strong> format R sur 8 bits : <code className="font-mono font-bold">op = 101 | ri (3 bits) | 00</code>.
@@ -102,7 +110,15 @@ export const SheetM5: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         </ol>
       </WorkedExample>
 
-      <WorkedExample tag="Exemple rédigé 2 · TD 6 RISC-V mono-cycle" title="Ajouter jal rd, Imm20 sur un processeur RISC-V">
+      <WorkedExample
+        tag="Exemple rédigé 2 · TD 6 RISC-V mono-cycle"
+        title="Ajouter jal rd, Imm20 sur un processeur RISC-V"
+        prompt={
+          <p>
+            Un processeur RISC-V mono-cycle sait déjà exécuter <code className="font-mono">add, lw, sw, beq</code>. Quelles modifications matérielles minimales faut-il apporter au chemin de données et à l’unité de contrôle pour supporter <code className="font-mono font-bold">jal rd, Imm20</code> ?
+          </p>
+        }
+      >
         <p>
           <strong>Ce que fait `jal rd, Imm20` en un seul cycle (2 actions simultanées) :</strong>
         </p>

@@ -81,11 +81,17 @@ export const SheetM4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
     />
 
     <div className="space-y-5">
-      <WorkedExample tag="Exemple complet 1 · TD 4 Ex 4.1" title="Le Digicode ABD (Moore, 4 états, D vs JK)">
-        <p>
-          <strong>Cahier des charges :</strong> 4 touches <code className="font-mono">A=00, B=01, C=10, D=11</code>.
-          La porte s’ouvre (<MathFormula tex="S=1" />) uniquement après la séquence <code className="font-mono font-bold">A → B → D</code>.
-          4 états : <MathFormula tex="E_0(00, S=0)" /> rien, <MathFormula tex="E_1(01, S=0)" /> reçu A, <MathFormula tex="E_2(10, S=0)" /> reçu AB, <MathFormula tex="E_3(11, S=1)" /> porte ouverte.
+      <WorkedExample
+        tag="Exemple complet 1 · TD 4 Ex 4.1"
+        title="Le Digicode ABD (Moore, 4 états, D vs JK)"
+        prompt={
+          <p>
+            On conçoit un digicode à 4 touches (<code className="font-mono">A=00, B=01, C=10, D=11</code>) qui ouvre une porte (<MathFormula tex="S=1" />) uniquement lorsque la séquence <code className="font-mono font-bold">A → B → D</code> vient d’être saisie. Donner la table de transitions de l’automate de Moore à 4 états, l’équation de sortie <MathFormula tex="S" />, puis les équations d’entrée en bascules <strong>D</strong> et en bascules <strong>JK</strong>.
+          </p>
+        }
+      >
+        <p className="text-xs text-slate-600 dark:text-slate-400">
+          <strong>Codage des 4 états :</strong> <MathFormula tex="E_0(00, S=0)" /> rien · <MathFormula tex="E_1(01, S=0)" /> reçu A · <MathFormula tex="E_2(10, S=0)" /> reçu AB · <MathFormula tex="E_3(11, S=1)" /> porte ouverte.
         </p>
 
         <SheetTable
@@ -122,11 +128,18 @@ export const SheetM4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         </div>
       </WorkedExample>
 
-      <WorkedExample tag="Exemple complet 2 · TD 4 Ex 4.2" title="Compteur de Johnson 3 bits (Bascules D et T)">
-        <p>
-          <strong>Séquence cyclique (sans entrée) :</strong>{' '}
-          <code className="font-mono font-bold">000 → 100 → 110 → 111 → 011 → 001 → 000</code>.
-          Les états <code className="font-mono">010</code> et <code className="font-mono">101</code> sont impossibles ⇒ ils deviennent des <code className="font-mono">X</code> dans Karnaugh !
+      <WorkedExample
+        tag="Exemple complet 2 · TD 4 Ex 4.2"
+        title="Compteur de Johnson 3 bits (Bascules D et T)"
+        prompt={
+          <p>
+            Synthétiser un circuit séquentiel autonome (sans entrée) dont les 3 sorties <MathFormula tex="(x, y, z)" /> parcourent en boucle les 6 états :{' '}
+            <code className="font-mono font-bold">000 → 100 → 110 → 111 → 011 → 001 → 000</code>. Déterminer les équations des bascules en version <strong>D</strong> puis en version <strong>T</strong>.
+          </p>
+        }
+      >
+        <p className="text-xs text-slate-500">
+          Les états <code className="font-mono">010</code> et <code className="font-mono">101</code> ne sont jamais atteints ⇒ ils deviennent des <code className="font-mono">X</code> dans Karnaugh.
         </p>
         <SheetTable
           headers={['Actuel (x y z)', 'Suivant (x\' y\' z\')', 'Bascules D (D_x D_y D_z)', 'Bascules T (q ⊕ q\')']}

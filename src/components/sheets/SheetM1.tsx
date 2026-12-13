@@ -10,7 +10,10 @@ import {
   WorkedExample,
 } from './SheetPrimitives';
 
-export const SheetM1: React.FC<{ cloze: boolean }> = ({ cloze }) => (
+export const SheetM1: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> = ({
+  cloze,
+  onOpenCalc,
+}) => (
   <div className="space-y-8 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
     {/* 01 - Formules */}
     <SectionHeading
@@ -106,11 +109,16 @@ export const SheetM1: React.FC<{ cloze: boolean }> = ({ cloze }) => (
     />
 
     <div className="space-y-4">
-      <WorkedExample tag="Exemple 1 · Temps CPU" title="Calculer T_exec et N_cycles depuis f et CPI">
-        <p>
-          <strong>Énoncé :</strong> Un processeur cadencé à <strong>2 GHz</strong> exécute un programme de{' '}
-          <MathFormula tex="4 \times 10^8" /> instructions avec un <strong>CPI = 2,5</strong>. Quel est le temps d’exécution ?
-        </p>
+      <WorkedExample
+        tag="Exemple 1 · Temps CPU"
+        title="Calculer T_exec et N_cycles depuis f et CPI"
+        prompt={
+          <p>
+            Un processeur cadencé à <strong>2 GHz</strong> exécute un programme de{' '}
+            <MathFormula tex="4 \times 10^8" /> instructions avec un <strong>CPI = 2,5</strong>. Calculer le nombre total de cycles puis le temps d’exécution CPU.
+          </p>
+        }
+      >
         <ol className="list-decimal list-inside space-y-1">
           <li>
             Nombre total de cycles :{' '}
@@ -121,28 +129,38 @@ export const SheetM1: React.FC<{ cloze: boolean }> = ({ cloze }) => (
           </li>
           <li>
             Temps d’exécution :{' '}
-            <MathFormula tex="T_{\text{exec}} = \frac{10^9}{2 \times 10^9} = 0{,}5\text{ s}" /> (soit 500 ms).
+            <MathFormula tex="T_{\text{exec}} = \frac{10^9}{2 \times 10^9} = \mathbf{0{,}5\text{ s}}" /> (soit 500 ms).
           </li>
         </ol>
       </WorkedExample>
 
-      <WorkedExample tag="Exemple 2 · CPI pondéré" title="Programme à 3 classes d’instructions">
-        <p>
-          <strong>Énoncé :</strong> Un programme comporte <strong>50 %</strong> d’instructions ALU (CPI = 1),{' '}
-          <strong>30 %</strong> d’accès mémoire (CPI = 4) et <strong>20 %</strong> de branchements (CPI = 2). Calculer{' '}
-          <MathFormula tex="\text{CPI}_{\text{moy}}" />.
-        </p>
-        <MathFormula block tex="\text{CPI}_{\text{moy}} = (0{,}50 \times 1) + (0{,}30 \times 4) + (0{,}20 \times 2) = 0{,}5 + 1{,}2 + 0{,}4 = 2{,}1" />
+      <WorkedExample
+        tag="Exemple 2 · CPI pondéré"
+        title="Programme à 3 classes d’instructions"
+        prompt={
+          <p>
+            Un programme comporte <strong>50 %</strong> d’instructions ALU (CPI = 1),{' '}
+            <strong>30 %</strong> d’accès mémoire (CPI = 4) et <strong>20 %</strong> de branchements (CPI = 2). Calculer le <MathFormula tex="\text{CPI}_{\text{moy}}" />.
+          </p>
+        }
+      >
+        <MathFormula block tex="\text{CPI}_{\text{moy}} = (0{,}50 \times 1) + (0{,}30 \times 4) + (0{,}20 \times 2) = 0{,}5 + 1{,}2 + 0{,}4 = \mathbf{2{,}1}" />
         <p className="text-xs text-slate-500">
           <em>Piège évité :</em> la moyenne simple <MathFormula tex="(1+4+2)/3 = 2{,}33" /> est <strong>FAUSSE</strong> car les classes n’ont pas le même poids.
         </p>
       </WorkedExample>
 
-      <WorkedExample tag="Exemple 3 · TD 1 Ex 1.3" title="Comparer 2 machines (même programme N)">
-        <p>
-          <strong>Énoncé :</strong> Machine A : <MathFormula tex="T_{\text{clk}} = 10\text{ ns}" />, CPI = 2. Machine B :{' '}
-          <MathFormula tex="T_{\text{clk}} = 20\text{ ns}" />, CPI = 1,2. Laquelle est la plus rapide et de combien ?
-        </p>
+      <WorkedExample
+        tag="Exemple 3 · TD 1 Ex 1.3"
+        title="Comparer 2 machines (même programme N)"
+        prompt={
+          <p>
+            Pour un même programme de <MathFormula tex="N" /> instructions, la machine A a{' '}
+            <MathFormula tex="T_{\text{clk}} = 10\text{ ns}" /> et CPI = 2, tandis que la machine B a{' '}
+            <MathFormula tex="T_{\text{clk}} = 20\text{ ns}" /> et CPI = 1,2. Quelle machine est la plus rapide et de combien ?
+          </p>
+        }
+      >
         <MathFormula block tex="T_A = N \times 2 \times 10 = 20\,N\text{ ns} \qquad ; \qquad T_B = N \times 1{,}2 \times 20 = 24\,N\text{ ns}" />
         <MathFormula block tex="\text{Accélération}(A/B) = \frac{T_B}{T_A} = \frac{24\,N}{20\,N} = 1{,}2" />
         <p className="font-semibold text-emerald-700 dark:text-emerald-400">
@@ -150,11 +168,15 @@ export const SheetM1: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         </p>
       </WorkedExample>
 
-      <WorkedExample tag="Exemple 4 · Rentabilité" title="Machine la plus rapide ≠ la plus rentable">
-        <p>
-          <strong>Énoncé :</strong> Machine A : <MathFormula tex="T_A = 5\text{ s}" />, coût = 1000 €. Machine B :{' '}
-          <MathFormula tex="T_B = 2{,}5\text{ s}" />, coût = 2500 €. Quelle machine a la meilleure rentabilité ?
-        </p>
+      <WorkedExample
+        tag="Exemple 4 · Rentabilité"
+        title="Machine la plus rapide ≠ la plus rentable"
+        prompt={
+          <p>
+            La machine A exécute un benchmark en <MathFormula tex="5\text{ s}" /> et coûte <strong>1000 €</strong>. La machine B met <MathFormula tex="2{,}5\text{ s}" /> mais coûte <strong>2500 €</strong>. Laquelle offre la meilleure rentabilité (Perf / Coût) ?
+          </p>
+        }
+      >
         <ul className="space-y-1">
           <li>• B est <strong>2× plus rapide</strong> que A (<MathFormula tex="5 / 2{,}5 = 2" />), mais coûte <strong>2,5× plus cher</strong> !</li>
           <li>• <MathFormula tex="\text{Rentabilité}_A = \frac{1}{5 \times 1000} = \frac{1}{5000}" /> et <MathFormula tex="\text{Rentabilité}_B = \frac{1}{2{,}5 \times 2500} = \frac{1}{6250}" />.</li>
@@ -162,10 +184,15 @@ export const SheetM1: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         </ul>
       </WorkedExample>
 
-      <WorkedExample tag="Exemple 5 · Piège classique" title="Contre-exemple chiffré du paradoxe des MIPS">
-        <p>
-          <strong>Énoncé :</strong> Sur un même processeur à <strong>1 GHz</strong> (1000 MHz), on compile le même code C++ avec deux compilateurs :
-        </p>
+      <WorkedExample
+        tag="Exemple 5 · Piège classique"
+        title="Contre-exemple chiffré du paradoxe des MIPS"
+        prompt={
+          <p>
+            Sur un même CPU à <strong>1 GHz</strong> (1000 MHz), le compilateur A produit <strong>100 M</strong> d’instructions (CPI = 2,0) et le compilateur B produit <strong>180 M</strong> d’instructions plus simples (CPI = 1,5). Comparer leur temps d’exécution et leur score MIPS.
+          </p>
+        }
+      >
         <SheetTable
           headers={['Compilateur', 'N_inst', 'CPI moyen', 'T_exec = N·CPI / f', 'MIPS = f(MHz) / CPI']}
           monoCols={[1, 2, 3, 4]}
@@ -191,6 +218,7 @@ export const SheetM1: React.FC<{ cloze: boolean }> = ({ cloze }) => (
     <div className="space-y-4">
       <MiniExercise
         title="Objectif de fréquence après optimisation"
+        onOpenCalc={onOpenCalc}
         prompt={
           <p>
             Un programme tourne en <strong>10 s</strong> sur un processeur A à <strong>2 GHz</strong>.
@@ -209,6 +237,7 @@ export const SheetM1: React.FC<{ cloze: boolean }> = ({ cloze }) => (
 
       <MiniExercise
         title="Amélioration ciblée d’une classe d’instructions"
+        onOpenCalc={onOpenCalc}
         prompt={
           <p>
             Un programme (10⁶ instructions, 1 GHz) a 60 % d’instructions ALU (CPI=1) et 40 % d’instructions mémoire (CPI=5).
