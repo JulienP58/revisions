@@ -60,6 +60,25 @@
   background-size: 22px 22px;
 }
 
+/* Subtle violet ledger-crosshatch background for BD3 subject */
+.bg-db-grid {
+  background-color: #f8f5ff;
+  background-image:
+    linear-gradient(to right, rgba(124, 58, 237, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(192, 38, 211, 0.1) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 16px 16px;
+}
+
+.dark .bg-db-grid {
+  background-color: #0d0a1a;
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.065) 1px, transparent 1px),
+    radial-gradient(rgba(217, 70, 239, 0.09) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 16px 16px;
+}
+
 /* 3D Flashcard Flip */
 .perspective-1000 {
   perspective: 1200px;

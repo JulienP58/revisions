@@ -5,6 +5,7 @@ import {
   Calculator,
   ClipboardCheck,
   Cpu,
+  Database,
   FileText,
   Gamepad2,
   Home,
@@ -16,6 +17,8 @@ import {
   X,
 } from 'lucide-react';
 import {
+  Bd3ModuleId,
+  Bd3QuizMode,
   ModuleId,
   NavSection,
   QuizMode,
@@ -41,45 +44,114 @@ import { TlpMemoDrawer } from './components/tlp/TlpMemoDrawer';
 import { TLP_WORKED_EXERCISES } from './data/tlp/workedExercises';
 import { TLP_FLASHCARDS } from './data/tlp/flashcards';
 
-const ARCHI_NAV: {
-  id: NavSection;
-  label: string;
-  sub: string;
-  icon: React.ComponentType<{ className?: string }>;
-}[] = [
-  { id: 'home', label: 'Accueil', sub: 'Sommaire & Accès rapide', icon: Home },
-  { id: 'fiches', label: 'Fiches de cours', sub: 'M1–M7 détaillées + Exos', icon: BookOpen },
-  { id: 'exercices', label: 'Exercices corrigés', sub: '32 exos TD 1–7 + Annale', icon: ClipboardCheck },
-  { id: 'flashcards', label: 'Flashcards', sub: '64 cartes recto/verso', icon: Layers },
-  { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Examen blanc', icon: Gamepad2 },
-];
+import { Bd3HomeView } from './components/bd3/Bd3HomeView';
+import { Bd3SheetsView } from './components/bd3/Bd3SheetsView';
+import { Bd3ExercisesView } from './components/bd3/Bd3ExercisesView';
+import { Bd3FlashcardsView } from './components/bd3/Bd3FlashcardsView';
+import { Bd3QuizSuiteView } from './components/bd3/Bd3QuizSuiteView';
+import { Bd3MemoDrawer } from './components/bd3/Bd3MemoDrawer';
+import { BD3_WORKED_EXERCISES } from './data/bd3/workedExercises';
+import { BD3_FLASHCARDS } from './data/bd3/flashcards';
 
-const TLP_NAV: {
+type NavEntry = {
   id: NavSection;
   label: string;
   sub: string;
   icon: React.ComponentType<{ className?: string }>;
-}[] = [
-  { id: 'home', label: 'Accueil', sub: 'Programme TD 1–4', icon: Home },
-  { id: 'fiches', label: 'Fiches de cours', sub: '4 chapitres + Hasse/Newman', icon: BookOpen },
+};
+
+const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
+  archi: [
+    { id: 'home', label: 'Accueil', sub: 'Sommaire & Accès rapide', icon: Home },
+    { id: 'fiches', label: 'Fiches de cours', sub: 'M1–M7 détaillées + Exos', icon: BookOpen },
+    { id: 'exercices', label: 'Exercices corrigés', sub: '32 exos TD 1–7 + Annale', icon: ClipboardCheck },
+    { id: 'flashcards', label: 'Flashcards', sub: '64 cartes recto/verso', icon: Layers },
+    { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Examen blanc', icon: Gamepad2 },
+  ],
+  tlp: [
+    { id: 'home', label: 'Accueil', sub: 'Programme TD 1–4', icon: Home },
+    { id: 'fiches', label: 'Fiches de cours', sub: '4 chapitres + Hasse/Newman', icon: BookOpen },
+    { id: 'exercices', label: 'Exercices corrigés', sub: `${TLP_WORKED_EXERCISES.length} exos officiels TD 1–4`, icon: ClipboardCheck },
+    { id: 'flashcards', label: 'Flashcards', sub: `${TLP_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
+    { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier Unif/Rééc', icon: Gamepad2 },
+  ],
+  bd3: [
+    { id: 'home', label: 'Accueil', sub: 'Programme Cours 1–4 & TD 1–6', icon: Home },
+    { id: 'fiches', label: 'Fiches de cours', sub: '6 chapitres + Venn/B+/2PL', icon: BookOpen },
+    { id: 'exercices', label: 'Exercices corrigés', sub: `${BD3_WORKED_EXERCISES.length} exos Cours & TD 1–6`, icon: ClipboardCheck },
+    { id: 'flashcards', label: 'Flashcards', sub: `${BD3_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
+    { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier BD 3', icon: Gamepad2 },
+  ],
+};
+
+const SUBJECT_META: Record<
+  SubjectId,
   {
-    id: 'exercices',
-    label: 'Exercices corrigés',
-    sub: `${TLP_WORKED_EXERCISES.length} exos officiels TD 1–4`,
-    icon: ClipboardCheck,
+    short: string;
+    title: string;
+    code: string;
+    glyph: string;
+    bgClass: string;
+    badgeBg: string;
+    activeNav: string;
+    activeSub: string;
+    activeTab: string;
+    moonColor: string;
+    pageTitle: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }
+> = {
+  archi: {
+    short: 'Archi',
+    title: 'ARCHI L3',
+    code: 'XLG5IE290 · Archi',
+    glyph: 'XL',
+    bgClass: 'bg-blueprint',
+    badgeBg: 'bg-indigo-600 shadow-indigo-500/25',
+    activeNav: 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/25',
+    activeSub: 'text-indigo-100',
+    activeTab: 'border-indigo-600 bg-indigo-600 text-white shadow-xs',
+    moonColor: 'text-indigo-500',
+    pageTitle: 'Archi L3 · XLG5IE290 — Révisions Nantes Université',
+    icon: Cpu,
   },
-  {
-    id: 'flashcards',
-    label: 'Flashcards',
-    sub: `${TLP_FLASHCARDS.length} cartes recto/verso`,
-    icon: Layers,
+  tlp: {
+    short: 'TLP',
+    title: 'TLP L3',
+    code: 'XLG5IU140 · Langages',
+    glyph: 'λ',
+    bgClass: 'bg-math-dots',
+    badgeBg: 'bg-gradient-to-br from-teal-600 to-emerald-600 shadow-teal-500/25',
+    activeNav: 'bg-teal-600 text-white shadow-sm shadow-teal-500/25',
+    activeSub: 'text-teal-100',
+    activeTab: 'border-teal-600 bg-teal-600 text-white shadow-xs',
+    moonColor: 'text-teal-600',
+    pageTitle: 'TLP L3 · XLG5IU140 — Révisions Nantes Université',
+    icon: Sigma,
   },
-  { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier Unif/Rééc', icon: Gamepad2 },
-];
+  bd3: {
+    short: 'BD 3',
+    title: 'BD 3 · L3',
+    code: 'XLG5IU280 · Bases de Données',
+    glyph: '⋈',
+    bgClass: 'bg-db-grid',
+    badgeBg: 'bg-gradient-to-br from-violet-600 to-fuchsia-600 shadow-violet-500/25',
+    activeNav: 'bg-violet-600 text-white shadow-sm shadow-violet-500/25',
+    activeSub: 'text-violet-100',
+    activeTab: 'border-violet-600 bg-violet-600 text-white shadow-xs',
+    moonColor: 'text-violet-600',
+    pageTitle: 'BD 3 L3 · XLG5IU280 — Révisions Nantes Université',
+    icon: Database,
+  },
+};
+
+const SUBJECT_ORDER: SubjectId[] = ['archi', 'tlp', 'bd3'];
 
 function getInitialSubject(): SubjectId {
-  if (typeof window !== 'undefined' && window.location.hash.toLowerCase().includes('tlp')) {
-    return 'tlp';
+  if (typeof window !== 'undefined') {
+    const h = window.location.hash.toLowerCase();
+    if (h.includes('bd3') || h.includes('bdd')) return 'bd3';
+    if (h.includes('tlp')) return 'tlp';
   }
   return 'archi';
 }
@@ -99,20 +171,25 @@ export function App() {
   const [tlpQuizMode, setTlpQuizMode] = useState<TlpQuizMode>('hub');
   const [tlpQuizFilter, setTlpQuizFilter] = useState<TlpModuleId | 'all'>('all');
 
+  // BD3 state
+  const [selectedBd3Module, setSelectedBd3Module] = useState<Bd3ModuleId>('b1');
+  const [bd3QuizMode, setBd3QuizMode] = useState<Bd3QuizMode>('hub');
+  const [bd3QuizFilter, setBd3QuizFilter] = useState<Bd3ModuleId | 'all'>('all');
+
   // Drawers & overlays
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [formulaOpen, setFormulaOpen] = useState(false);
   const [tlpMemoOpen, setTlpMemoOpen] = useState(false);
+  const [bd3MemoOpen, setBd3MemoOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
 
-  const isTlp = subject === 'tlp';
-  const navItems = isTlp ? TLP_NAV : ARCHI_NAV;
+  const meta = SUBJECT_META[subject];
+  const navItems = NAV_BY_SUBJECT[subject];
+  const showCalc = subject === 'archi' || subject === 'bd3';
 
   useEffect(() => {
-    document.title = isTlp
-      ? 'TLP L3 · XLG5IU140 — Révisions Nantes Université'
-      : 'Archi L3 · XLG5IE290 — Révisions Nantes Université';
-  }, [isTlp]);
+    document.title = meta.pageTitle;
+  }, [meta.pageTitle]);
 
   const switchSubject = (next: SubjectId) => {
     if (next === subject) {
@@ -123,8 +200,10 @@ export function App() {
     setSection('home');
     setQuizMode('hub');
     setTlpQuizMode('hub');
+    setBd3QuizMode('hub');
     setFormulaOpen(false);
     setTlpMemoOpen(false);
+    setBd3MemoOpen(false);
     setMobileMenuOpen(false);
     if (typeof window !== 'undefined') {
       window.history.replaceState(null, '', `#${next}`);
@@ -137,89 +216,56 @@ export function App() {
     if (next === 'quiz') {
       setQuizMode('hub');
       setTlpQuizMode('hub');
+      setBd3QuizMode('hub');
     }
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const openModuleFiche = (id: ModuleId) => {
-    setSelectedModule(id);
-    setSection('fiches');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const startQuizMode = (mode: QuizMode, modFilter: ModuleId | 'all' = 'all') => {
-    setQuizModuleFilter(modFilter);
-    setQuizMode(mode);
-    setSection('quiz');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const openTlpFiche = (id: TlpModuleId) => {
-    setSelectedTlpModule(id);
-    setSection('fiches');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const startTlpQuizMode = (mode: TlpQuizMode, modFilter: TlpModuleId | 'all' = 'all') => {
-    setTlpQuizFilter(modFilter);
-    setTlpQuizMode(mode);
-    setSection('quiz');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
-    <div
-      className={`min-h-screen flex flex-col lg:flex-row transition-colors duration-300 ${
-        isTlp ? 'bg-math-dots' : 'bg-blueprint'
-      }`}
-    >
+    <div className={`min-h-screen flex flex-col lg:flex-row transition-colors duration-300 ${meta.bgClass}`}>
       {/* Mobile Header */}
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur px-3.5 py-2.5 lg:hidden">
-        <button
-          onClick={() => navigate('home')}
-          className="flex items-center gap-2.5 text-left cursor-pointer"
-        >
-          <div
-            className={`flex h-8 w-8 items-center justify-center rounded-xl text-white font-mono text-xs font-extrabold shadow-sm ${
-              isTlp ? 'bg-teal-600' : 'bg-indigo-600'
-            }`}
-          >
-            {isTlp ? 'λ' : 'XL'}
+        <button onClick={() => navigate('home')} className="flex items-center gap-2.5 text-left cursor-pointer">
+          <div className={`flex h-8 w-8 items-center justify-center rounded-xl text-white font-mono text-xs font-extrabold shadow-sm ${meta.badgeBg}`}>
+            {meta.glyph}
           </div>
           <div>
-            <p className="font-display text-sm font-bold text-slate-900 dark:text-white leading-none">
-              {isTlp ? 'TLP L3' : 'ARCHI L3'}
-            </p>
-            <p className="font-mono text-[10px] text-slate-500">
-              {isTlp ? 'XLG5IU140 · Langages' : 'XLG5IE290 · Archi'}
-            </p>
+            <p className="font-display text-sm font-bold text-slate-900 dark:text-white leading-none">{meta.title}</p>
+            <p className="font-mono text-[10px] text-slate-500">{meta.code}</p>
           </div>
         </button>
 
         <div className="flex items-center gap-1.5">
-          {!isTlp ? (
-            <>
-              <button
-                onClick={() => setCalcOpen((v) => !v)}
-                className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-2 text-indigo-700 dark:text-indigo-300 cursor-pointer"
-                title="Mini Calculatrice"
-              >
-                <Calculator className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => setFormulaOpen(true)}
-                className="inline-flex items-center gap-1 rounded-xl border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-[11px] font-bold text-rose-700 dark:text-rose-300 cursor-pointer"
-                title="Ouvrir le Formulaire RISC-V"
-              >
-                <FileText className="h-3.5 w-3.5" /> RISC-V
-              </button>
-            </>
-          ) : (
+          {showCalc && (
+            <button
+              onClick={() => setCalcOpen((v) => !v)}
+              className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-2 text-indigo-700 dark:text-indigo-300 cursor-pointer"
+              title="Mini Calculatrice"
+            >
+              <Calculator className="h-4 w-4" />
+            </button>
+          )}
+          {subject === 'archi' && (
+            <button
+              onClick={() => setFormulaOpen(true)}
+              className="inline-flex items-center gap-1 rounded-xl border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-[11px] font-bold text-rose-700 dark:text-rose-300 cursor-pointer"
+            >
+              <FileText className="h-3.5 w-3.5" /> RISC-V
+            </button>
+          )}
+          {subject === 'tlp' && (
             <button
               onClick={() => setTlpMemoOpen(true)}
               className="inline-flex items-center gap-1 rounded-xl border border-amber-500/35 bg-amber-500/12 px-2.5 py-1.5 text-[11px] font-bold text-amber-800 dark:text-amber-300 cursor-pointer"
-              title="Ouvrir le Mémo Règles TLP"
+            >
+              <BookMarked className="h-3.5 w-3.5" /> Mémo
+            </button>
+          )}
+          {subject === 'bd3' && (
+            <button
+              onClick={() => setBd3MemoOpen(true)}
+              className="inline-flex items-center gap-1 rounded-xl border border-fuchsia-500/35 bg-fuchsia-500/12 px-2.5 py-1.5 text-[11px] font-bold text-fuchsia-800 dark:text-fuchsia-300 cursor-pointer"
             >
               <BookMarked className="h-3.5 w-3.5" /> Mémo
             </button>
@@ -241,46 +287,33 @@ export function App() {
         </div>
       </header>
 
-      {/* Mobile Nav Drawer (includes Subject Switcher) */}
+      {/* Mobile Nav Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-x-0 top-[53px] z-20 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 shadow-xl lg:hidden space-y-4">
           <div className="space-y-1.5">
             <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
               Choisir une matière
             </p>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                onClick={() => switchSubject('archi')}
-                className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
-                  !isTlp
-                    ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300'
-                }`}
-              >
-                <Cpu className="h-4 w-4 shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-xs font-bold truncate">Archi L3</p>
-                  <p className={`font-mono text-[10px] truncate ${!isTlp ? 'text-indigo-100' : 'text-slate-400'}`}>
-                    XLG5IE290
-                  </p>
-                </div>
-              </button>
-              <button
-                onClick={() => switchSubject('tlp')}
-                className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
-                  isTlp
-                    ? 'border-teal-600 bg-teal-600 text-white shadow-xs'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300'
-                }`}
-              >
-                <Sigma className="h-4 w-4 shrink-0" />
-                <div className="min-w-0">
-                  <p className="text-xs font-bold truncate">TLP L3</p>
-                  <p className={`font-mono text-[10px] truncate ${isTlp ? 'text-teal-100' : 'text-slate-400'}`}>
-                    XLG5IU140
-                  </p>
-                </div>
-              </button>
+            <div className="grid grid-cols-3 gap-1.5">
+              {SUBJECT_ORDER.map((id) => {
+                const sm = SUBJECT_META[id];
+                const Icon = sm.icon;
+                const active = subject === id;
+                return (
+                  <button
+                    key={id}
+                    onClick={() => switchSubject(id)}
+                    className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-2 text-center transition cursor-pointer ${
+                      active
+                        ? sm.activeTab
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span className="text-xs font-bold">{sm.short}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -293,23 +326,13 @@ export function App() {
                   key={item.id}
                   onClick={() => navigate(item.id)}
                   className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-left transition cursor-pointer ${
-                    active
-                      ? isTlp
-                        ? 'bg-teal-600 text-white'
-                        : 'bg-indigo-600 text-white'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900'
+                    active ? meta.activeNav : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
                   <div>
                     <p className="text-xs font-bold">{item.label}</p>
-                    <p
-                      className={`text-[10px] ${
-                        active ? (isTlp ? 'text-teal-100' : 'text-indigo-100') : 'text-slate-400'
-                      }`}
-                    >
-                      {item.sub}
-                    </p>
+                    <p className={`text-[10px] ${active ? meta.activeSub : 'text-slate-400'}`}>{item.sub}</p>
                   </div>
                 </button>
               );
@@ -319,36 +342,33 @@ export function App() {
       )}
 
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-68 lg:shrink-0 lg:flex-col lg:justify-between border-r border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur sticky top-0 h-screen p-5">
+      <aside className="hidden lg:flex lg:w-72 lg:shrink-0 lg:flex-col lg:justify-between border-r border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur sticky top-0 h-screen p-5">
         <div className="space-y-5">
-          {/* Subject Switcher Menu */}
+          {/* 3-Subject Switcher Menu */}
           <div className="space-y-2">
             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400 px-1">
-              Matières L3 · Nantes
+              Matières L3 · Nantes (3 UE)
             </p>
-            <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80 p-1">
-              <button
-                onClick={() => switchSubject('archi')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition cursor-pointer ${
-                  !isTlp
-                    ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/25'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                <Cpu className="h-3.5 w-3.5 shrink-0" />
-                <span>Archi</span>
-              </button>
-              <button
-                onClick={() => switchSubject('tlp')}
-                className={`flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-bold transition cursor-pointer ${
-                  isTlp
-                    ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/25'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                }`}
-              >
-                <Sigma className="h-3.5 w-3.5 shrink-0" />
-                <span>TLP</span>
-              </button>
+            <div className="grid grid-cols-3 gap-1 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80 p-1">
+              {SUBJECT_ORDER.map((id) => {
+                const sm = SUBJECT_META[id];
+                const Icon = sm.icon;
+                const active = subject === id;
+                return (
+                  <button
+                    key={id}
+                    onClick={() => switchSubject(id)}
+                    className={`flex flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[11px] font-bold transition cursor-pointer ${
+                      active
+                        ? sm.activeNav
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
+                    <span>{sm.short}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -357,22 +377,14 @@ export function App() {
             onClick={() => navigate('home')}
             className="flex items-center gap-3 text-left w-full group cursor-pointer"
           >
-            <div
-              className={`flex h-10 w-10 items-center justify-center rounded-2xl text-white font-mono text-sm font-extrabold shadow-md group-hover:scale-105 transition ${
-                isTlp
-                  ? 'bg-gradient-to-br from-teal-600 to-emerald-600 shadow-teal-500/25'
-                  : 'bg-indigo-600 shadow-indigo-500/25'
-              }`}
-            >
-              {isTlp ? 'λ' : 'XL'}
+            <div className={`flex h-10 w-10 items-center justify-center rounded-2xl text-white font-mono text-sm font-extrabold shadow-md group-hover:scale-105 transition ${meta.badgeBg}`}>
+              {meta.glyph}
             </div>
             <div className="min-w-0">
               <p className="font-display text-base font-bold text-slate-900 dark:text-white leading-tight truncate">
-                {isTlp ? 'TLP L3' : 'ARCHI L3'}
+                {meta.title}
               </p>
-              <p className="font-mono text-[11px] text-slate-500 truncate">
-                {isTlp ? 'XLG5IU140 · Langages' : 'XLG5IE290 · Révisions'}
-              </p>
+              <p className="font-mono text-[11px] text-slate-500 truncate">{meta.code}</p>
             </div>
           </button>
 
@@ -386,21 +398,13 @@ export function App() {
                   key={item.id}
                   onClick={() => navigate(item.id)}
                   className={`flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left transition cursor-pointer ${
-                    active
-                      ? isTlp
-                        ? 'bg-teal-600 text-white shadow-sm shadow-teal-500/25'
-                        : 'bg-indigo-600 text-white shadow-sm shadow-indigo-500/25'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900'
+                    active ? meta.activeNav : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
                   <div className="min-w-0">
                     <p className="text-xs font-bold truncate">{item.label}</p>
-                    <p
-                      className={`text-[10px] truncate ${
-                        active ? (isTlp ? 'text-teal-100' : 'text-indigo-100') : 'text-slate-400'
-                      }`}
-                    >
+                    <p className={`text-[10px] truncate ${active ? meta.activeSub : 'text-slate-400'}`}>
                       {item.sub}
                     </p>
                   </div>
@@ -410,35 +414,45 @@ export function App() {
           </nav>
         </div>
 
-        {/* Bottom Subject-Specific Tools + Theme */}
+        {/* Bottom Subject Tools + Dark Mode */}
         <div className="border-t border-slate-100 dark:border-slate-800 pt-4 space-y-2">
-          {!isTlp ? (
-            <>
-              <button
-                onClick={() => setCalcOpen((v) => !v)}
-                className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
-                  calcOpen
-                    ? 'border-indigo-600 bg-indigo-600 text-white'
-                    : 'border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20'
-                }`}
-              >
-                <span>Mini Calculatrice</span>
-                <Calculator className="h-4 w-4" />
-              </button>
-              <button
-                onClick={() => setFormulaOpen(true)}
-                className="flex w-full items-center justify-between rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
-              >
-                <span>Formulaire RISC-V</span>
-                <FileText className="h-4 w-4" />
-              </button>
-            </>
-          ) : (
+          {showCalc && (
+            <button
+              onClick={() => setCalcOpen((v) => !v)}
+              className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-xs font-bold transition cursor-pointer ${
+                calcOpen
+                  ? 'border-indigo-600 bg-indigo-600 text-white'
+                  : 'border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20'
+              }`}
+            >
+              <span>Mini Calculatrice</span>
+              <Calculator className="h-4 w-4" />
+            </button>
+          )}
+          {subject === 'archi' && (
+            <button
+              onClick={() => setFormulaOpen(true)}
+              className="flex w-full items-center justify-between rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
+            >
+              <span>Formulaire RISC-V</span>
+              <FileText className="h-4 w-4" />
+            </button>
+          )}
+          {subject === 'tlp' && (
             <button
               onClick={() => setTlpMemoOpen(true)}
               className="flex w-full items-center justify-between rounded-xl border border-amber-500/35 bg-amber-500/12 px-3 py-2 text-xs font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-500/20 transition cursor-pointer"
             >
               <span>Mémo Règles TLP</span>
+              <BookMarked className="h-4 w-4" />
+            </button>
+          )}
+          {subject === 'bd3' && (
+            <button
+              onClick={() => setBd3MemoOpen(true)}
+              className="flex w-full items-center justify-between rounded-xl border border-fuchsia-500/35 bg-fuchsia-500/12 px-3 py-2 text-xs font-bold text-fuchsia-800 dark:text-fuchsia-300 hover:bg-fuchsia-500/20 transition cursor-pointer"
+            >
+              <span>Mémo Express BD 3</span>
               <BookMarked className="h-4 w-4" />
             </button>
           )}
@@ -448,11 +462,7 @@ export function App() {
             className="flex w-full items-center justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer"
           >
             <span>{darkMode ? 'Thème Sombre' : 'Thème Clair'}</span>
-            {darkMode ? (
-              <Sun className="h-4 w-4 text-amber-400" />
-            ) : (
-              <Moon className={`h-4 w-4 ${isTlp ? 'text-teal-600' : 'text-indigo-500'}`} />
-            )}
+            {darkMode ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className={`h-4 w-4 ${meta.moonColor}`} />}
           </button>
         </div>
       </aside>
@@ -460,62 +470,75 @@ export function App() {
       {/* Main Content */}
       <main className="flex-1 min-w-0 px-4 py-6 sm:px-8 sm:py-8">
         <div className="mx-auto max-w-5xl">
-          {/* Quick Subject Bar on Mobile (always 1-tap visible without opening drawer!) */}
-          <div className="mb-5 flex items-center gap-2 lg:hidden">
-            <button
-              onClick={() => switchSubject('archi')}
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition cursor-pointer ${
-                !isTlp
-                  ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
-              }`}
-            >
-              <Cpu className="h-3.5 w-3.5" /> Archi (XLG5IE290)
-            </button>
-            <button
-              onClick={() => switchSubject('tlp')}
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition cursor-pointer ${
-                isTlp
-                  ? 'border-teal-600 bg-teal-600 text-white shadow-xs'
-                  : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
-              }`}
-            >
-              <Sigma className="h-3.5 w-3.5" /> TLP (XLG5IU140)
-            </button>
+          {/* Quick 3-Subject Bar on Mobile */}
+          <div className="mb-5 grid grid-cols-3 gap-1.5 lg:hidden">
+            {SUBJECT_ORDER.map((id) => {
+              const sm = SUBJECT_META[id];
+              const Icon = sm.icon;
+              const active = subject === id;
+              return (
+                <button
+                  key={id}
+                  onClick={() => switchSubject(id)}
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition cursor-pointer ${
+                    active
+                      ? sm.activeTab
+                      : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" /> {sm.short}
+                </button>
+              );
+            })}
           </div>
 
-          {!isTlp ? (
+          {/* ARCHI VIEWS */}
+          {subject === 'archi' && (
             <>
               {section === 'home' && (
                 <HomeView
                   onNavigate={navigate}
-                  onOpenModuleFiche={openModuleFiche}
-                  onStartQuizMode={startQuizMode}
+                  onOpenModuleFiche={(id) => {
+                    setSelectedModule(id);
+                    setSection('fiches');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onStartQuizMode={(mode, filter = 'all') => {
+                    setQuizModuleFilter(filter);
+                    setQuizMode(mode);
+                    setSection('quiz');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                 />
               )}
-
               {section === 'fiches' && (
                 <StudySheetsView
                   selectedModule={selectedModule}
                   onSelectModule={setSelectedModule}
-                  onStartModuleQuiz={(id) => startQuizMode('qcm', id)}
+                  onStartModuleQuiz={(id) => {
+                    setQuizModuleFilter(id);
+                    setQuizMode('qcm');
+                    setSection('quiz');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   onOpenRiscvFormula={() => setFormulaOpen(true)}
                   onToggleCalc={() => setCalcOpen((v) => !v)}
                 />
               )}
-
               {section === 'exercices' && (
                 <ExercisesView
-                  onOpenModuleFiche={openModuleFiche}
+                  onOpenModuleFiche={(id) => {
+                    setSelectedModule(id);
+                    setSection('fiches');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   onOpenRiscvFormula={() => setFormulaOpen(true)}
                   onToggleCalc={() => setCalcOpen((v) => !v)}
                 />
               )}
-
               {section === 'flashcards' && (
                 <FlashcardsView onOpenRiscvFormula={() => setFormulaOpen(true)} />
               )}
-
               {section === 'quiz' && (
                 <QuizSuiteView
                   mode={quizMode}
@@ -526,37 +549,54 @@ export function App() {
                 />
               )}
             </>
-          ) : (
+          )}
+
+          {/* TLP VIEWS */}
+          {subject === 'tlp' && (
             <>
               {section === 'home' && (
                 <TlpHomeView
                   onNavigate={navigate}
-                  onOpenModuleFiche={openTlpFiche}
-                  onStartQuizMode={startTlpQuizMode}
+                  onOpenModuleFiche={(id) => {
+                    setSelectedTlpModule(id);
+                    setSection('fiches');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onStartQuizMode={(mode, filter = 'all') => {
+                    setTlpQuizFilter(filter);
+                    setTlpQuizMode(mode);
+                    setSection('quiz');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   onOpenMemo={() => setTlpMemoOpen(true)}
                 />
               )}
-
               {section === 'fiches' && (
                 <TlpSheetsView
                   selectedModule={selectedTlpModule}
                   onSelectModule={setSelectedTlpModule}
-                  onStartModuleQuiz={(id) => startTlpQuizMode('qcm', id)}
+                  onStartModuleQuiz={(id) => {
+                    setTlpQuizFilter(id);
+                    setTlpQuizMode('qcm');
+                    setSection('quiz');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   onOpenMemo={() => setTlpMemoOpen(true)}
                 />
               )}
-
               {section === 'exercices' && (
                 <TlpExercisesView
-                  onOpenModuleFiche={openTlpFiche}
+                  onOpenModuleFiche={(id) => {
+                    setSelectedTlpModule(id);
+                    setSection('fiches');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   onOpenMemo={() => setTlpMemoOpen(true)}
                 />
               )}
-
               {section === 'flashcards' && (
                 <TlpFlashcardsView onOpenMemo={() => setTlpMemoOpen(true)} />
               )}
-
               {section === 'quiz' && (
                 <TlpQuizSuiteView
                   mode={tlpQuizMode}
@@ -567,12 +607,73 @@ export function App() {
               )}
             </>
           )}
+
+          {/* BD3 VIEWS */}
+          {subject === 'bd3' && (
+            <>
+              {section === 'home' && (
+                <Bd3HomeView
+                  onNavigate={navigate}
+                  onOpenModuleFiche={(id) => {
+                    setSelectedBd3Module(id);
+                    setSection('fiches');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onStartQuizMode={(mode, filter = 'all') => {
+                    setBd3QuizFilter(filter);
+                    setBd3QuizMode(mode);
+                    setSection('quiz');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onOpenMemo={() => setBd3MemoOpen(true)}
+                />
+              )}
+              {section === 'fiches' && (
+                <Bd3SheetsView
+                  selectedModule={selectedBd3Module}
+                  onSelectModule={setSelectedBd3Module}
+                  onStartModuleQuiz={(id) => {
+                    setBd3QuizFilter(id);
+                    setBd3QuizMode('qcm');
+                    setSection('quiz');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onOpenMemo={() => setBd3MemoOpen(true)}
+                  onToggleCalc={() => setCalcOpen((v) => !v)}
+                />
+              )}
+              {section === 'exercices' && (
+                <Bd3ExercisesView
+                  onOpenModuleFiche={(id) => {
+                    setSelectedBd3Module(id);
+                    setSection('fiches');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onOpenMemo={() => setBd3MemoOpen(true)}
+                  onToggleCalc={() => setCalcOpen((v) => !v)}
+                />
+              )}
+              {section === 'flashcards' && (
+                <Bd3FlashcardsView onOpenMemo={() => setBd3MemoOpen(true)} />
+              )}
+              {section === 'quiz' && (
+                <Bd3QuizSuiteView
+                  mode={bd3QuizMode}
+                  initialModuleFilter={bd3QuizFilter}
+                  onChangeMode={setBd3QuizMode}
+                  onOpenMemo={() => setBd3MemoOpen(true)}
+                  onToggleCalc={() => setCalcOpen((v) => !v)}
+                />
+              )}
+            </>
+          )}
         </div>
       </main>
 
       <RiscvFormulaDrawer open={formulaOpen} onClose={() => setFormulaOpen(false)} />
       <TlpMemoDrawer open={tlpMemoOpen} onClose={() => setTlpMemoOpen(false)} />
-      <MiniCalculator open={calcOpen && !isTlp} onClose={() => setCalcOpen(false)} />
+      <Bd3MemoDrawer open={bd3MemoOpen} onClose={() => setBd3MemoOpen(false)} />
+      <MiniCalculator open={calcOpen && showCalc} onClose={() => setCalcOpen(false)} />
     </div>
   );
 }
