@@ -88,8 +88,8 @@ export const GlSheetsView: React.FC<GlSheetsViewProps> = ({
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Fiches de Cours — Génie Logiciel &amp; Patrons GoF
+          <h1 className="text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white tracking-tight">
+            Fiches de Cours — CEL (Patrons GoF, Tests &amp; Évolution)
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Code Java du cours, diagrammes UML SVG, tableaux de synthèse et pièges d’examen.
@@ -131,7 +131,7 @@ export const GlSheetsView: React.FC<GlSheetsViewProps> = ({
       </div>
 
       {/* Sheet */}
-      <article className="rounded-3xl border border-rose-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-9 shadow-sm space-y-7">
+      <article className="studio-card rounded-2xl p-6 sm:p-9 space-y-7">
         <header className="space-y-4 border-b border-slate-100 dark:border-slate-800 pb-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>

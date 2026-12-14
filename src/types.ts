@@ -16,6 +16,7 @@ export type NavSection =
   | 'home'
   | 'fiches'
   | 'exercices'
+  | 'par-coeur'
   | 'flashcards'
   | 'quiz';
 
@@ -66,6 +67,7 @@ export type Asd3QuizMode =
 
 export type GlQuizMode =
   | 'hub'
+  | 'patterns'
   | 'qcm'
   | 'procedural'
   | 'speed-tf'
@@ -372,6 +374,21 @@ export interface PfWorkshopChallenge {
   finalSummary: string;
 }
 
+export interface ParCoeurItem {
+  id: string;
+  subject: SubjectId;
+  category: string;
+  prompt: string;
+  promptLatex?: string;
+  promptCode?: string;
+  answer: string;
+  answerLatex?: string;
+  answerCode?: string;
+  distractors: string[];
+  explanation: string;
+  tag?: string;
+}
+
 export interface Asd3ModuleMeta {
   id: Asd3ModuleId;
   number: number;
@@ -445,6 +462,21 @@ export interface Asd3WorkshopChallenge {
   finalSummary: string;
 }
 
+export interface ParCoeurItem {
+  id: string;
+  subject: SubjectId;
+  category: string;
+  prompt: string;
+  promptLatex?: string;
+  promptCode?: string;
+  answer: string;
+  answerLatex?: string;
+  answerCode?: string;
+  distractors: string[];
+  explanation: string;
+  tag?: string;
+}
+
 export interface GlModuleMeta {
   id: GlModuleId;
   number: number;
@@ -514,4 +546,19 @@ export interface GlWorkshopChallenge {
     explanation: string;
   }[];
   finalSummary: string;
+}
+
+export interface ParCoeurItem {
+  id: string;
+  subject: SubjectId;
+  category: string;
+  prompt: string;
+  promptLatex?: string;
+  promptCode?: string;
+  answer: string;
+  answerLatex?: string;
+  answerCode?: string;
+  distractors: string[];
+  explanation: string;
+  tag?: string;
 }

@@ -29,6 +29,8 @@ import {
   generateGlProceduralBatch,
   generateGlProceduralQuestion,
 } from '../../data/gl/proceduralGenerator';
+import { GlDesignPatternsArena } from './GlDesignPatternsArena';
+import { DESIGN_PATTERN_DUELS, DESIGN_PATTERN_QUESTIONS } from '../../data/gl/designPatternsQuiz';
 
 interface GlQuizSuiteViewProps {
   mode: GlQuizMode;
@@ -62,13 +64,44 @@ export const GlQuizSuiteView: React.FC<GlQuizSuiteViewProps> = ({
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
-            Quiz &amp; Jeux de Mémorisation — Génie Logiciel &amp; Patrons GoF
+          <h1 className="text-2xl font-bold text-zinc-950 dark:text-white">
+            Quiz &amp; Jeux de Mémorisation — CEL (Patrons GoF, Tests &amp; Évolution)
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            6 modes complémentaires sur les 19 supports de cours et le TD : QCM, générateur infini, pièges Vrai/Faux, association, atelier pas à pas et examen blanc.
+          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            7 modes complémentaires sur les 19 supports de cours et le TD, dont l’arène Spécial Design Patterns.
           </p>
         </div>
+
+        {/* Featured Special Design Patterns Banner */}
+        <button
+          onClick={() => onChangeMode('patterns')}
+          className="studio-card studio-card-hover flex w-full flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl p-5 sm:p-6 text-left border-rose-500/35 cursor-pointer relative overflow-hidden"
+        >
+          <div className="flex items-start sm:items-center gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-600 text-white shadow-sm">
+              <Sparkles className="h-6 w-6" />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-md bg-rose-500/12 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-rose-700 dark:text-rose-300">
+                  Nouveau · Spécial Examen
+                </span>
+                <span className="font-mono text-[11px] text-zinc-400">
+                  {DESIGN_PATTERN_QUESTIONS.length} Q + {DESIGN_PATTERN_DUELS.length} Duels + Infini + Catalogue
+                </span>
+              </div>
+              <h2 className="mt-1 text-base sm:text-lg font-bold text-zinc-950 dark:text-white">
+                Arène Spécial Design Patterns (15 Patrons GoF &amp; Double Dispatch)
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                Reconnaître chaque patron par scénario, par code JDK, par UML/limites, et tuer les faux-amis en Duel 1v1 !
+              </p>
+            </div>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white">
+            Ouvrir l’Arène <ArrowRight className="h-3.5 w-3.5" />
+          </span>
+        </button>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[
@@ -175,6 +208,7 @@ export const GlQuizSuiteView: React.FC<GlQuizSuiteViewProps> = ({
         )}
       </div>
 
+      {mode === 'patterns' && <GlDesignPatternsArena />}
       {mode === 'qcm' && <GlQcmRunner modFilter={modFilter} setModFilter={setModFilter} />}
       {mode === 'procedural' && <GlProceduralRunner modFilter={modFilter} setModFilter={setModFilter} />}
       {mode === 'speed-tf' && <GlSpeedTfRunner />}
