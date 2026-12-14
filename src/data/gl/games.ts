@@ -1,0 +1,891 @@
+import { GlMatchDeck, GlTrueFalseItem, GlWorkshopChallenge } from '../../types';
+
+export const GL_TRUE_FALSE_ITEMS: GlTrueFalseItem[] = [
+  /* G1 */
+  {
+    id: 'gl-tf01',
+    moduleId: 'g1',
+    trapLabel: 'JVM -ea',
+    statement: 'En Java, les instructions `assert` sont activées par défaut quand on lance `java Main`.',
+    isTrue: false,
+    explanation: 'FAUX ! Elles sont désactivées par défaut (`-da`). Il faut passer `java -ea Main` (ou `-enableassertions`) pour les activer.',
+  },
+  {
+    id: 'gl-tf02',
+    moduleId: 'g1',
+    trapLabel: 'AssertionError',
+    statement: 'Un bloc `catch (Exception e)` capture une `AssertionError` levée par une instruction `assert`.',
+    isTrue: false,
+    explanation: 'FAUX ! `AssertionError` hérite de `java.lang.Error` (et non `Exception`), donc elle n’est PAS attrapée par `catch (Exception)`.',
+  },
+  {
+    id: 'gl-tf03',
+    moduleId: 'g1',
+    trapLabel: 'Optional.of',
+    statement: '`Optional.of(null)` renvoie `Optional.empty()` sans lever d’exception.',
+    isTrue: false,
+    explanation: 'FAUX ! `Optional.of(t)` lève une `NullPointerException` si `t == null`. Il faut utiliser `Optional.ofNullable(t)` quand `t` peut être nul.',
+  },
+  {
+    id: 'gl-tf04',
+    moduleId: 'g1',
+    trapLabel: 'Null-safe equals',
+    statement: 'Appeler `"end".equals(str)` renvoie `false` sans lever de `NullPointerException`, même si `str == null`.',
+    isTrue: true,
+    explanation: 'VRAI ! La méthode `equals` est invoquée sur la constante non nulle `"end"` ; `String.equals(null)` renvoie proprement `false`.',
+  },
+  {
+    id: 'gl-tf05',
+    moduleId: 'g1',
+    trapLabel: 'Guards vs Assertions',
+    statement: 'Selon le cours, les Assertions s’utilisent plutôt dans les méthodes privées et les Guards plutôt dans les méthodes publiques.',
+    isTrue: true,
+    explanation: 'VRAI ! Les Guards valident les entrées attendues/erronées d’une API publique ; les Assertions vérifient des invariants internes qui ne devraient jamais échouer.',
+  },
+  {
+    id: 'gl-tf06',
+    moduleId: 'g1',
+    trapLabel: 'Logging perfs',
+    statement: 'Filtrer les logs par classe et par niveau (`LOG.setLevel(Level.INFO)`) n’a aucun impact sur les performances.',
+    isTrue: false,
+    explanation: 'FAUX ! Slide 19 Coding Techniques rappelle explicitement : « Les logs peuvent être filtrés par Class et par Level. Tout ça impacte les performances. »',
+  },
+  {
+    id: 'gl-tf07',
+    moduleId: 'g1',
+    trapLabel: 'JSpecify',
+    statement: 'En Java avec JSpecify, on peut écrire `List<@Nullable String>` pour indiquer qu’une liste peut contenir des éléments nuls.',
+    isTrue: true,
+    explanation: 'VRAI ! Les annotations de type JSpecify (`@Nullable`, `@NotNull`) peuvent être placées sur les paramètres génériques (`List<@Nullable String>` vs `List<@NotNull String>`).',
+  },
+  {
+    id: 'gl-tf08',
+    moduleId: 'g1',
+    trapLabel: 'C# Nullable',
+    statement: 'En C#, lire `num.Value` sur `int? num = null;` renvoie automatiquement `0`.',
+    isTrue: false,
+    explanation: 'FAUX ! `num.Value` lève `System.InvalidOperationException`. C’est `num.GetValueOrDefault()` qui renvoie `0`.',
+  },
+
+  /* G2 */
+  {
+    id: 'gl-tf09',
+    moduleId: 'g2',
+    trapLabel: 'Couverture',
+    statement: 'Si tous les tests unitaires et d’intégration passent au vert, cela prouve l’absence totale de bugs dans le programme.',
+    isTrue: false,
+    explanation: 'FAUX ! Il est impossible de tester complètement un programme : les tests ne peuvent jamais prouver l’absence de bugs.',
+  },
+  {
+    id: 'gl-tf10',
+    moduleId: 'g2',
+    trapLabel: 'Flux unique',
+    statement: 'Pour éviter la duplication, il est recommandé d’écrire une boucle `for` ou un `if` à l’intérieur d’une méthode de test unitaire.',
+    isTrue: false,
+    explanation: 'FAUX ! Un test doit avoir un FLUX D’EXÉCUTION UNIQUE (pas de `if`, `switch`, `for`, `while`, `do`). Utiliser des tests séparés ou `@ParameterizedTest`.',
+  },
+  {
+    id: 'gl-tf11',
+    moduleId: 'g2',
+    trapLabel: '@BeforeEach',
+    statement: 'Dans JUnit 5, une méthode annotée `@BeforeEach` n’est exécutée qu’une seule fois pour toute la classe de test.',
+    isTrue: false,
+    explanation: 'FAUX ! Elle est exécutée avant CHAQUE méthode `@Test` (3 méthodes `@Test` = `setup()` exécutée 3 fois) afin de garantir l’isolation.',
+  },
+  {
+    id: 'gl-tf12',
+    moduleId: 'g2',
+    trapLabel: 'Comportements',
+    statement: 'Il vaut mieux tester les comportements (1 scénario par test) plutôt que d’écrire mécaniquement un seul test par méthode.',
+    isTrue: true,
+    explanation: 'VRAI ! Une même méthode (ex. `add()`) possède plusieurs comportements (liste vide, doublon, `null`) et mérite donc plusieurs tests ciblés.',
+  },
+  {
+    id: 'gl-tf13',
+    moduleId: 'g2',
+    trapLabel: 'Maven Surefire',
+    statement: 'Maven Surefire exécute automatiquement une classe nommée `AbstractIntervalTest.java` durant la phase `test`.',
+    isTrue: false,
+    explanation: 'FAUX ! Surefire inclut `**/Test*.java` et `**/*Test.java`, mais IGNORE explicitement `**/*Abstract.java` et `**/Abstract*.java`.',
+  },
+  {
+    id: 'gl-tf14',
+    moduleId: 'g2',
+    trapLabel: 'Maven Failsafe',
+    statement: 'Maven Failsafe (phase `integration-test`) inclut automatiquement les classes correspondant aux motifs `**/IT*.java`, `**/*IT.java` et `**/*ITCase.java`.',
+    isTrue: true,
+    explanation: 'VRAI ! Et il s’exécute après `package`, lors de la phase `integration-test` (avant `verify`).',
+  },
+  {
+    id: 'gl-tf15',
+    moduleId: 'g2',
+    trapLabel: 'Intégration',
+    statement: 'Selon les bonnes pratiques du cours, il faut attendre que 100 % des tests unitaires du projet soient terminés avant de commencer les tests d’intégration.',
+    isTrue: false,
+    explanation: 'FAUX ! Slide 27 Tests Logiciels : « Ne pas attendre la fin complète des tests unitaires pour commencer les tests d’intégration », mais séparer TU et TI et lancer les TU en premier.',
+  },
+  {
+    id: 'gl-tf16',
+    moduleId: 'g2',
+    trapLabel: 'JUnit portée',
+    statement: 'JUnit sert exclusivement aux tests unitaires et ne peut pas être utilisé pour des tests d’intégration ou système.',
+    isTrue: false,
+    explanation: 'FAUX ! Slide 35 : « JUnit ne sert pas uniquement aux tests unitaires. C’est un framework d’exécution automatique de méthodes : il peut servir aux tests système, d’intégration, unitaires, etc. »',
+  },
+
+  /* G3 */
+  {
+    id: 'gl-tf17',
+    moduleId: 'g3',
+    trapLabel: 'Bugs & Refactoring',
+    statement: 'Une opération de refactoring bien réalisée préserve le comportement visible du programme, y compris ses éventuels bugs.',
+    isTrue: true,
+    explanation: 'VRAI ! Slide 23 : « Le refactoring préserve le comportement, et donc aussi les mauvais comportements. » On peut donc refactoriser pour clarifier avant de déboguer.',
+  },
+  {
+    id: 'gl-tf18',
+    moduleId: 'g3',
+    trapLabel: 'Composition',
+    statement: 'La composition de deux opérations de refactoring valides préserve toujours le comportement visible.',
+    isTrue: true,
+    explanation: 'VRAI ! Puisque chaque opération élémentaire préserve le comportement (sous ses préconditions), leur composition le préserve aussi.',
+  },
+  {
+    id: 'gl-tf19',
+    moduleId: 'g3',
+    trapLabel: 'Tests & Refactoring',
+    statement: 'Les tests automatisés doivent réussir AVANT et APRÈS chaque opération de refactoring.',
+    isTrue: true,
+    explanation: 'VRAI ! Un refactoring sûr s’appuie sur un filet de sécurité de tests verts avant et après la transformation.',
+  },
+  {
+    id: 'gl-tf20',
+    moduleId: 'g3',
+    trapLabel: 'Généralité spéculative',
+    statement: 'Créer par avance des classes abstraites vides et des paramètres inutilisés « au cas où on en aurait besoin un jour » est une bonne pratique recommandée.',
+    isTrue: false,
+    explanation: 'FAUX ! C’est le Code Smell « Généralité spéculative » (slide 37) : il faut supprimer ces abstractions inutiles et les paramètres non utilisés.',
+  },
+  {
+    id: 'gl-tf21',
+    moduleId: 'g3',
+    trapLabel: 'Refactoriser pour comprendre',
+    statement: 'Lorsqu’on applique la stratégie « Refactoriser pour comprendre », on doit prioritairement optimiser les performances d’exécution.',
+    isTrue: false,
+    explanation: 'FAUX ! Slide 24 : scinder les longues méthodes, nommer les nombres magiques, clarifier les noms et « Ne pas se soucier des performances ».',
+  },
+  {
+    id: 'gl-tf22',
+    moduleId: 'g3',
+    trapLabel: 'Move Method',
+    statement: 'Lorsqu’on déplace une méthode `check()` d’une classe `C` vers une classe `D` (référencée par `d`), on peut laisser `public void check() { d.check(); }` dans `C` pour préserver les appelants.',
+    isTrue: true,
+    explanation: 'VRAI ! C’est exactement le schéma de la slide 16 Refactorings : `C.check()` délègue à `d.check()`.',
+  },
+  {
+    id: 'gl-tf23',
+    moduleId: 'g3',
+    trapLabel: 'Méthode fabrique',
+    statement: 'En Java, deux méthodes fabrique statiques peuvent avoir exactement la même liste de types de paramètres, contrairement à deux constructeurs.',
+    isTrue: true,
+    explanation: 'VRAI ! Car elles portent des noms différents (ex. `createTermLoan(double, int, Date)` vs `createRevolver(double, int, Date)`), ce qui clarifie l’intention.',
+  },
+
+  /* G4 */
+  {
+    id: 'gl-tf24',
+    moduleId: 'g4',
+    trapLabel: 'Patrons = code ?',
+    statement: 'Un patron de conception est une bibliothèque de code toute prête à copier-coller telle quelle dans n’importe quel projet.',
+    isTrue: false,
+    explanation: 'FAUX ! Slide 13 & 21 : les patrons ne sont pas du code mais de la documentation / micro-architectures à adapter au contexte, et ne doivent pas être utilisés à tout prix.',
+  },
+  {
+    id: 'gl-tf25',
+    moduleId: 'g4',
+    trapLabel: 'Auteur d’un patron',
+    statement: 'L’auteur qui documente un patron de conception est généralement celui qui l’a inventé le premier.',
+    isTrue: false,
+    explanation: 'FAUX ! Slide 14 : « L’auteur d’un patron est rarement son inventeur » — un patron recense des solutions déjà éprouvées dans des systèmes réels.',
+  },
+  {
+    id: 'gl-tf26',
+    moduleId: 'g4',
+    trapLabel: 'Abstract Factory',
+    statement: 'Avec le patron Abstract Factory, passer d’une famille de produits à une autre est simple, mais ajouter un nouveau type de produit à l’interface est difficile.',
+    isTrue: true,
+    explanation: 'VRAI ! Changer de fabrique concrète change toute la famille d’un coup, mais ajouter une nouvelle méthode `createButton()` impacte `AbstractFactory` et toutes ses sous-classes.',
+  },
+  {
+    id: 'gl-tf27',
+    moduleId: 'g4',
+    trapLabel: 'Immuable',
+    statement: 'En Java, `String` est une classe mutable et `StringBuilder` est une classe immuable.',
+    isTrue: false,
+    explanation: 'FAUX ! C’est l’exact inverse : `String` est IMMUABLE (`message = message + ...` crée un nouvel objet), tandis que `StringBuilder` est MUTABLE (`append` modifie l’instance en place).',
+  },
+  {
+    id: 'gl-tf28',
+    moduleId: 'g4',
+    trapLabel: 'Clé de Map',
+    statement: 'Les objets immuables sont sûrs pour les threads (thread-safe) et constituent de bonnes clés pour une `Map`.',
+    isTrue: true,
+    explanation: 'VRAI ! Leur état (et donc leur `hashCode()`/`equals()`) ne change jamais après construction.',
+  },
+  {
+    id: 'gl-tf29',
+    moduleId: 'g4',
+    trapLabel: 'Flyweight',
+    statement: 'Dans le patron Flyweight (`FabriqueCaractere`), la position `(x, y)` de chaque caractère dans le texte est stockée comme champ intrinsèque dans `Caractere`.',
+    isTrue: false,
+    explanation: 'FAUX ! Si la position était stockée dans `Caractere`, on ne pourrait pas partager l’unique instance de `a` ! La position est un état EXTRINSÈQUE passé à `afficher(g, position)`.',
+  },
+  {
+    id: 'gl-tf30',
+    moduleId: 'g4',
+    trapLabel: 'UML {nonunique, ordered}',
+    statement: 'Un attribut UML `nicknames: String [*] {nonunique, ordered}` se traduit naturellement en Java par `List<String>`.',
+    isTrue: true,
+    explanation: 'VRAI ! `List<T>` autorise les doublons (`nonunique`) et conserve l’ordre d’insertion/indexation (`ordered`).',
+  },
+  {
+    id: 'gl-tf31',
+    moduleId: 'g4',
+    trapLabel: 'Factory Method',
+    statement: 'Dans le patron Factory Method, la classe `Creator` doit OBLIGATOIREMENT être une classe abstraite sans implémentation par défaut.',
+    isTrue: false,
+    explanation: 'FAUX ! Slide 4 Factory Method présente 2 variantes : 1) `Creator` abstrait sans implémentation ; 2) `Creator` concret fournissant une implémentation par défaut de la méthode fabrique.',
+  },
+
+  /* G5 */
+  {
+    id: 'gl-tf32',
+    moduleId: 'g5',
+    trapLabel: 'Façade',
+    statement: 'Introduire une Façade (`Compiler`) empêche techniquement les clients d’instancier directement `Scanner` ou `Parser`.',
+    isTrue: false,
+    explanation: 'FAUX ! Slide 5 Façade : « La Façade seule ne peut pas empêcher les clients d’accéder directement aux classes d’implémentation du sous-système. »',
+  },
+  {
+    id: 'gl-tf33',
+    moduleId: 'g5',
+    trapLabel: 'Décorateur identité',
+    statement: 'Avec le patron Décorateur, le composant décoré et son décorateur possèdent exactement la même identité objet (`decorator == component`).',
+    isTrue: false,
+    explanation: 'FAUX ! Ce sont deux objets distincts en mémoire : les comparaisons d’identité (`==`) peuvent ne pas fonctionner comme prévu.',
+  },
+  {
+    id: 'gl-tf34',
+    moduleId: 'g5',
+    trapLabel: 'Composite',
+    statement: 'Dans `java.awt`, la relation entre `Component`, `Button`/`Canvas` et `Container` est un exemple du patron Composite.',
+    isTrue: true,
+    explanation: 'VRAI ! Slide 9 Composite : `Component` = component, `Button`/`Canvas`/`Checkbox` = leaves, `Container` = composite.',
+  },
+  {
+    id: 'gl-tf35',
+    moduleId: 'g5',
+    trapLabel: 'Décorateur abstrait',
+    statement: 'Dans le patron Décorateur, la classe abstraite `Decorator` peut parfois être omise (quand il n’y a qu’un décorateur ou des décorateurs directs de l’interface).',
+    isTrue: true,
+    explanation: 'VRAI ! Slide 6 Décorateur le précise explicitement — et c’est le cas dans le JCF (`SynchronizedCollection` implémente directement `Collection`) et dans `SizeLimitedList` !',
+  },
+  {
+    id: 'gl-tf36',
+    moduleId: 'g5',
+    trapLabel: 'Proxy virtuel',
+    statement: 'Un Proxy virtuel (`ImageProxy`) doit toujours charger l’objet réel (`Image`) dès sa construction pour pouvoir répondre à `getExtent()`.',
+    isTrue: false,
+    explanation: 'FAUX ! Le but même d’`ImageProxy` est de DIFFÉRER le chargement jusqu’au premier `draw()` ; tant que `image == null`, `getExtent()` renvoie l’attribut `extent` déjà connu.',
+  },
+  {
+    id: 'gl-tf37',
+    moduleId: 'g5',
+    trapLabel: 'Composite add()',
+    statement: 'Placer `add(Component)` dans `Composite` plutôt que dans `Component` améliore la sécurité de typage, mais oblige le client à vérifier le type avant d’ajouter un enfant.',
+    isTrue: true,
+    explanation: 'VRAI ! C’est le compromis exact de la slide 7 Composite (sécurité dans `Composite` vs transparence dans `Component`).',
+  },
+
+  /* G6 */
+  {
+    id: 'gl-tf38',
+    moduleId: 'g6',
+    trapLabel: 'Java Dispatch',
+    statement: 'Java est un langage à Double Dispatch natif : il sélectionne une méthode surchargée selon le type dynamique du receveur ET le type dynamique de chaque argument.',
+    isTrue: false,
+    explanation: 'FAUX ! Java utilise le type DYNAMIQUE du receveur mais le type STATIQUE des arguments (d’où `d.display(gb)` qui affiche `Displaying a Graphic` même si `gb = new Shape()`).',
+  },
+  {
+    id: 'gl-tf39',
+    moduleId: 'g6',
+    trapLabel: 'État partagé',
+    statement: 'Les instances des sous-classes d’état du patron État peuvent être partagées entre plusieurs contextes lorsqu’elles ne possèdent pas d’attributs propres.',
+    isTrue: true,
+    explanation: 'VRAI ! Si une classe d’état est sans état interne (stateless), une instance partagée (Singleton/Flyweight) suffit pour tous les contextes.',
+  },
+  {
+    id: 'gl-tf40',
+    moduleId: 'g6',
+    trapLabel: 'Template Method',
+    statement: 'Dans le patron Template Method, plus il y a d’opérations primitives abstraites à redéfinir, plus le framework est agréable à utiliser.',
+    isTrue: false,
+    explanation: 'FAUX ! Slide 5 Template Method : « Réduire au minimum les opérations primitives : plus le nombre d’opérations à redéfinir est élevé, plus l’utilisation devient fastidieuse pour les classes clientes. »',
+  },
+  {
+    id: 'gl-tf41',
+    moduleId: 'g6',
+    trapLabel: 'Commande & Composite',
+    statement: 'Le patron Commande peut être combiné avec le patron Composite pour implémenter des macros (`Macro` exécutant une liste de `Command`).',
+    isTrue: true,
+    explanation: 'VRAI ! Slide 4 & 8 Commande : les commandes peuvent être composées (une `Macro` contient une `List<Command>` et appelle `cmds.forEach(Command::execute)`).',
+  },
+  {
+    id: 'gl-tf42',
+    moduleId: 'g6',
+    trapLabel: 'Itérateur interne',
+    statement: 'Un itérateur interne est plus facile à implémenter qu’un itérateur externe pour parcourir un agrégat récursif (comme un Composite), car la pile d’appels conserve le chemin.',
+    isTrue: true,
+    explanation: 'VRAI ! Slide 13 Itérateur : les appels récursifs dans un itérateur interne évitent de gérer manuellement une pile explicite de curseurs.',
+  },
+  {
+    id: 'gl-tf43',
+    moduleId: 'g6',
+    trapLabel: 'modCount Java',
+    statement: 'Les itérateurs standard du JCF (`ArrayList.iterator()`) copient toute la collection à leur création afin de résister aux modifications concurrentes.',
+    isTrue: false,
+    explanation: 'FAUX ! Ils copient uniquement l’entier `modCount` (compteur de modifications) et le comparent à chaque itération pour échouer rapidement (fail-fast).',
+  },
+  {
+    id: 'gl-tf44',
+    moduleId: 'g6',
+    trapLabel: 'Accès privilégié',
+    statement: 'En Java, un itérateur concret obtient souvent un accès privilégié aux champs privés de son agrégat en étant déclaré comme classe interne de cet agrégat.',
+    isTrue: true,
+    explanation: 'VRAI ! Slide 12 Itérateur : classe interne implémentant une interface externe en Java (équivalent du `friend` en C++).',
+  },
+];
+
+export const GL_MATCH_DECKS: GlMatchDeck[] = [
+  {
+    id: 'gl-m1',
+    title: 'Variabilité → Patron GoF (Slide 26)',
+    subtitle: 'Associe chaque point de variabilité aux patrons correspondants.',
+    moduleId: 'g3',
+    pairs: [
+      { id: 'v1', left: 'Algorithmes', right: 'Strategy, Visitor' },
+      { id: 'v2', left: 'Actions / Requêtes', right: 'Command' },
+      { id: 'v3', left: 'Objet créé', right: 'Factory Method, Abstract Factory, Prototype' },
+      { id: 'v4', left: 'Structure créée', right: 'Builder' },
+      { id: 'v5', left: 'Comportement d’objet', right: 'Decorator, State' },
+      { id: 'v6', left: 'Interfaces d’objet', right: 'Adapter' },
+    ],
+  },
+  {
+    id: 'gl-m2',
+    title: 'Code Smells → Remèdes de Refactoring',
+    subtitle: 'Associe chaque symptôme à l’opération recommandée.',
+    moduleId: 'g3',
+    pairs: [
+      { id: 's1', left: 'Méthode trop longue (commentaires au milieu)', right: 'Extract Method (Méthode Composée)' },
+      { id: 's2', left: 'Classe trop grande', right: 'Extract Class / Extract Subclass (composition)' },
+      { id: 's3', left: 'Liste de paramètres trop longue', right: 'Créer un objet regroupant les paramètres liés' },
+      { id: 's4', left: 'Conditions sur getClass() / instanceof', right: 'Polymorphisme (méthode dans la classe)' },
+      { id: 's5', left: 'Conditions répétées sur null / isEmpty()', right: 'Patron Objet nul (Null Object)' },
+      { id: 's6', left: 'Généralité spéculative', right: 'Inline Class + supprimer classes abstraites vides' },
+    ],
+  },
+  {
+    id: 'gl-m3',
+    title: 'UML → Types Java & JCF (Tableaux 26–27)',
+    subtitle: 'Correspondance exacte entre modèle de domaine UML et Java.',
+    moduleId: 'g4',
+    pairs: [
+      { id: 'u1', left: 'AnyType [*] {unique, unordered}', right: 'Set<T> (HashSet)', isCode: true },
+      { id: 'u2', left: 'AnyType [*] {unique, ordered}', right: 'LinkedHashSet<T> / SortedSet<T>', isCode: true },
+      { id: 'u3', left: 'AnyType [*] {nonunique, ordered}', right: 'List<T> (ArrayList)', isCode: true },
+      { id: 'u4', left: 'AnyType [*] {nonunique, unordered}', right: 'Collection<T> (Bag / Multiset)', isCode: true },
+      { id: 'u5', left: 'UnlimitedNatural (UML)', right: 'int / long >= 0 (ou BigInteger)', isCode: true },
+      { id: 'u6', left: 'Visibilités UML : -  +  #  ~', right: 'private, public, protected, package' },
+    ],
+  },
+  {
+    id: 'gl-m4',
+    title: 'Patrons GoF → Exemples JDK & Cours',
+    subtitle: 'Relie chaque patron à son exemple emblématique du cours.',
+    moduleId: 'all',
+    pairs: [
+      { id: 'p1', left: 'Flyweight (Poids-mouche)', right: 'Integer.valueOf / ADN (G,A,T,C) / FabriqueCaractere' },
+      { id: 'p2', left: 'Composite', right: 'java.awt.Component & Container / Graphics / Folder' },
+      { id: 'p3', left: 'Décorateur', right: 'FilterInputStream / Collections.synchronizedCollection / Starbuzz' },
+      { id: 'p4', left: 'Proxy distant', right: 'Java RMI (Remote, Stub, Skeleton, UnicastRemoteObject)' },
+      { id: 'p5', left: 'Façade', right: 'Compiler.Compile() cachant Scanner, Parser, CodeGenerator' },
+      { id: 'p6', left: 'Commande', right: 'Executor + java.lang.Runnable / Macro + editor::open' },
+    ],
+  },
+  {
+    id: 'gl-m5',
+    title: 'Coding Techniques : Null, Guards, Logs & Génération',
+    subtitle: 'Associe chaque outil/méthode à son comportement exact.',
+    moduleId: 'g1',
+    pairs: [
+      { id: 'c1', left: 'java -ea Main', right: 'Active l’évaluation des assertions Java', isCode: true },
+      { id: 'c2', left: 'Optional.of(null)', right: 'Lève immédiatement NullPointerException', isCode: true },
+      { id: 'c3', left: 'Optional.ofNullable(null)', right: 'Retourne Optional.empty() sans exception', isCode: true },
+      { id: 'c4', left: 'JSpecify (@Nullable / @NotNull)', right: 'Annotations statiques pour NullAway / SpotBugs / IDE' },
+      { id: 'c5', left: 'JDK vs Log4j (plus sévère)', right: 'SEVERE (JDK) / FATAL (Log4j)', isCode: true },
+      { id: 'c6', left: 'Protobuf & JFlex', right: 'Génération inter-services & analyseur lexical' },
+    ],
+  },
+  {
+    id: 'gl-m6',
+    title: 'Tests Logiciels, JUnit 5, Truth & Maven',
+    subtitle: 'Relie chaque concept ou outil de test à sa définition.',
+    moduleId: 'g2',
+    pairs: [
+      { id: 't1', left: 'TestCase (3 composants)', right: 'Script + Data + Oracle' },
+      { id: 't2', left: '@BeforeEach (JUnit 5)', right: 'Exécutée avant CHAQUE méthode @Test' },
+      { id: 't3', left: '@ParameterizedTest + @ValueSource', right: 'Exécute 1 test par valeur sans boucle for' },
+      { id: 't4', left: 'Truth (assertThat)', right: 'Messages d’échec clairs (expected / but was)' },
+      { id: 't5', left: 'Maven Surefire (phase test)', right: '**/Test*.java, **/*Test.java (ignore *Abstract*)' },
+      { id: 't6', left: 'Maven Failsafe (integration-test)', right: '**/IT*.java, **/*IT.java, **/*ITCase.java' },
+    ],
+  },
+];
+
+export const GL_WORKSHOP_CHALLENGES: GlWorkshopChallenge[] = [
+  {
+    id: 'gl-w1',
+    moduleId: 'g3',
+    kindLabel: 'TD 3.5.1 · Méthode Composée',
+    title: 'Refactoriser ArrayList.add(Object child) en Méthode Composée (Kerievsky)',
+    difficulty: 'facile',
+    problemCode: `public void add(Object child) {
+    if (!readOnly) {
+        int newSize = size + 1;
+        if (newSize > elements.length) {
+            Object[] newElements = new Object[elements.length + 10];
+            System.arraycopy(elements, 0, newElements, 0, size);
+            elements = newElements;
+        }
+        elements[size] = child;
+        size++;
+    }
+}`,
+    contextNote:
+      'Applique dans l’ordre les 5 refactorings du TD 3.5.1 pour que toutes les opérations de add() soient au même niveau d’abstraction.',
+    steps: [
+      {
+        currentState: 'Étape 1 : Tout le corps de add() est imbriqué dans `if (!readOnly) { ... }`.',
+        prompt: 'Comment transformer la vérification de `readOnly` en clause de garde ?',
+        badge: 'Garde',
+        correctChoice: 'Remplacer `if (!readOnly) { ... }` par `if (readOnly) return;` en début de méthode',
+        choices: [
+          'Remplacer `if (!readOnly) { ... }` par `if (readOnly) return;` en début de méthode',
+          'Supprimer totalement le test `readOnly`',
+          'Transformer `readOnly` en paramètre de la méthode `add`',
+          'Entourer le code d’une boucle `while (!readOnly)`',
+        ],
+        explanation:
+          'Une clause de garde sort immédiatement en cas de cas particulier, réduisant l’indentation de tout le reste de la méthode.',
+      },
+      {
+        currentState: 'Étape 2 : `if (readOnly) return;` est en place. En bas de méthode : `elements[size] = child; size++;`.',
+        prompt: 'Quelle opération applique-t-on à ces deux lignes puis au nombre magique `10` ?',
+        badge: 'Extract Method & Constante',
+        correctChoice: 'Extract Method vers `addElement(child)` et Extract Constant `GROWTH_INCREMENT = 10`',
+        choices: [
+          'Extract Method vers `addElement(child)` et Extract Constant `GROWTH_INCREMENT = 10`',
+          'Inline Method sur `System.arraycopy` et supprimer `size++`',
+          'Passer `elements` en `public static`',
+          'Dupliquer `elements[size] = child` dans le bloc `if`',
+        ],
+        explanation:
+          'Extraire `addElement(child)` donne un nom métier clair et `private static final int GROWTH_INCREMENT = 10;` supprime le nombre magique.',
+      },
+      {
+        currentState: 'Étape 3 : Il reste `int newSize = size + 1; if (newSize > elements.length) { ... }`.',
+        prompt: 'Que fait-on sur `newSize`, la condition et le bloc de redimensionnement ?',
+        badge: 'Inline Variable & Extract Method',
+        correctChoice: 'Inline Variable sur `newSize` → extraire `atCapacity()` (`size + 1 > elements.length`) puis extraire `grow()`',
+        choices: [
+          'Inline Variable sur `newSize` → extraire `atCapacity()` (`size + 1 > elements.length`) puis extraire `grow()`',
+          'Déplacer `newSize` en champ d’instance de `ArrayList`',
+          'Supprimer la vérification de capacité pour gagner du temps',
+          'Remplacer le `if` par un `switch (newSize)`',
+        ],
+        explanation:
+          'En inlinant `newSize`, la condition devient autonome et s’extrait proprement en `atCapacity()`, puis le bloc d’agrandissement devient `grow()`.',
+      },
+    ],
+    finalSummary:
+      'Méthode Composée finale : `if (readOnly) return; if (atCapacity()) grow(); addElement(child);` — lisible en 2 secondes, toutes les étapes au même niveau d’abstraction !',
+  },
+  {
+    id: 'gl-w2',
+    moduleId: 'g3',
+    kindLabel: 'TD 3.5.3 · Factory Methods',
+    title: 'Remplacer les constructeurs de Loan par des Méthodes Fabrique (Kerievsky)',
+    difficulty: 'moyen',
+    problemCode: `// Dans CapitalCalculationTests :
+Loan termLoan = new Loan(commitment, riskRating, maturity);
+// Dans Loan (5 constructeurs surchargés avec null/0.00 implicites)`,
+    contextNote:
+      'Suis la démarche exacte du TD 3.5.3 pour introduire `Loan.createTermLoan(...)` sans casser aucun appelant.',
+    steps: [
+      {
+        currentState: 'Point de départ : un test appelle `new Loan(commitment, riskRating, maturity);`.',
+        prompt: 'Quelle est la 1re opération de refactoring sur cet appel de constructeur ?',
+        badge: 'Étape 1 · Extract Method',
+        correctChoice: 'Extraire une méthode statique publique `createTermLoan(commitment, riskRating, maturity)` autour de `new Loan(...)`',
+        choices: [
+          'Extraire une méthode statique publique `createTermLoan(commitment, riskRating, maturity)` autour de `new Loan(...)`',
+          'Passer immédiatement tous les constructeurs de `Loan` en `private`',
+          'Supprimer `CapitalCalculationTests`',
+          'Créer une classe abstraite `AbstractLoan`',
+        ],
+        explanation:
+          'On extrait d’abord la méthode statique depuis le site d’appel pour conserver les tests verts à chaque micro-étape.',
+      },
+      {
+        currentState: 'La méthode `public static Loan createTermLoan(...)` existe dans la classe de test.',
+        prompt: 'Quelles sont les étapes 2 et 3 ?',
+        badge: 'Move Method + Inline Constructor',
+        correctChoice: 'Move Method de `createTermLoan` vers `Loan`, migrer tous les appelants vers `Loan.createTermLoan(...)`, puis Inline le constructeur intermédiaire',
+        choices: [
+          'Move Method de `createTermLoan` vers `Loan`, migrer tous les appelants vers `Loan.createTermLoan(...)`, puis Inline le constructeur intermédiaire',
+          'Laisser `createTermLoan` dans la classe de test et la rendre privée',
+          'Supprimer le constructeur à 6 paramètres qui fait tout le travail',
+          'Remplacer `Loan` par une interface',
+        ],
+        explanation:
+          'Une fois `createTermLoan` déplacée dans `Loan` et tous les appelants mis à jour, le constructeur intermédiaire à 3 paramètres n’est plus appelé que par elle → on peut l’inliner vers le constructeur général.',
+      },
+      {
+        currentState: 'Toutes les variantes (`createTermLoan`, `createRevolver`, `createRCTL`, …) sont créées dans `Loan`.',
+        prompt: 'Quelle est l’ultime étape du TD 3.5.3 ?',
+        badge: 'Encapsulation finale',
+        correctChoice: 'Passer le(s) constructeur(s) de `Loan` en `private` pour imposer le passage par les méthodes fabrique nommées',
+        choices: [
+          'Passer le(s) constructeur(s) de `Loan` en `private` pour imposer le passage par les méthodes fabrique nommées',
+          'Passer `createTermLoan` en `private`',
+          'Ajouter un constructeur par défaut sans paramètres `public Loan()`',
+          'Dupliquer le champ `capitalStrategy` dans chaque méthode fabrique',
+        ],
+        explanation:
+          'Comme seuls les méthodes fabrique de `Loan` appellent le constructeur, le passer `private` garantit que les clients utilisent les noms explicites !',
+      },
+    ],
+    finalSummary:
+      'Constructeurs `private` + méthodes fabrique `Loan.createTermLoan(...)`, `Loan.createRevolver(...)`, `Loan.createRCTL(...)` : intention claire et signatures identiques autorisées !',
+  },
+  {
+    id: 'gl-w3',
+    moduleId: 'g6',
+    kindLabel: 'TD 3.6.1 · Double Dispatch',
+    title: 'Addition polymorphe MoneyBag + SingleMoney sans instanceof',
+    difficulty: 'examen',
+    problemCode: `Money a = new MoneyBag(new SingleMoney(15, "EUR"), new SingleMoney(5, "GBP"));
+Money b = new SingleMoney(15, "EUR");
+Money res = a.add(b); // Attendu : {30 EUR, 5 GBP}`,
+    contextNote:
+      'Trace les 2 appels successifs du patron Double Dispatch quand on exécute `a.add(b)` (où `a` est un `MoneyBag` et `b` est un `SingleMoney`).',
+    steps: [
+      {
+        currentState: 'Appel initial : `a.add(b)` où le type statique de `a` et `b` est `Money`, mais dynamiquement `a` = `MoneyBag` et `b` = `SingleMoney`.',
+        prompt: 'Quelle méthode Java est exécutée en premier et que doit-elle appeler ?',
+        badge: '1er Dispatch (receveur = a)',
+        correctChoice: '`MoneyBag.add(Money amount)` s’exécute et appelle `return amount.addMoneyBag(this);`',
+        choices: [
+          '`MoneyBag.add(Money amount)` s’exécute et appelle `return amount.addMoneyBag(this);`',
+          '`SingleMoney.add(Money amount)` s’exécute en premier',
+          '`MoneyBag.add(Money amount)` fait `if (amount instanceof SingleMoney)`',
+          '`MoneyBag.add(Money amount)` appelle `this.addMoneyBag(amount)`',
+        ],
+        explanation:
+          'Java fait un 1er dispatch dynamique sur `a` (`MoneyBag`). À l’intérieur de `MoneyBag.add`, on connaît le type exact de `this` (`MoneyBag`) et on passe `this` en argument en faisant de `amount` le nouveau receveur !',
+      },
+      {
+        currentState: 'Dans `MoneyBag.add(amount)`, on exécute `amount.addMoneyBag(this)` avec `amount` de type dynamique `SingleMoney` et `this` de type statique `MoneyBag`.',
+        prompt: 'Quelle implémentation de `addMoneyBag(MoneyBag)` la JVM invoque-t-elle alors ?',
+        badge: '2e Dispatch (receveur = amount)',
+        correctChoice: '`SingleMoney.addMoneyBag(MoneyBag bag)` — les DEUX types dynamiques sont désormais connus !',
+        choices: [
+          '`SingleMoney.addMoneyBag(MoneyBag bag)` — les DEUX types dynamiques sont désormais connus !',
+          '`MoneyBag.addMoneyBag(MoneyBag bag)`',
+          'Cela provoque une récursion infinie',
+          'Java ne compile pas car `Money` ne connaît pas `MoneyBag`',
+        ],
+        explanation:
+          'Le 2e dispatch dynamique sur `amount` (`SingleMoney`) atterrit dans `SingleMoney.addMoneyBag(MoneyBag bag)` : `this` est `SingleMoney(15, EUR)` et `bag` est `MoneyBag({15 EUR, 5 GBP})` !',
+      },
+      {
+        currentState: '`SingleMoney.addMoneyBag(MoneyBag bag)` construit le résultat immuable `{30 EUR, 5 GBP}`.',
+        prompt: 'Quelle conséquence architecturale négative le TD 3.6.1 pointe-t-il sur cette solution ?',
+        badge: 'Compromis',
+        correctChoice: 'L’interface `Money` doit déclarer `addSingleMoney(SingleMoney)` et `addMoneyBag(MoneyBag)` → elle dépend de ses propres implémentations',
+        choices: [
+          'L’interface `Money` doit déclarer `addSingleMoney(SingleMoney)` et `addMoneyBag(MoneyBag)` → elle dépend de ses propres implémentations',
+          'Les objets `SingleMoney` deviennent mutables',
+          'Le calcul prend un temps exponentiel',
+          'Il est impossible d’additionner deux `MoneyBag` ensemble',
+        ],
+        explanation:
+          'C’est la contrepartie classique du Double Dispatch (et du patron Visitor) : ajouter une 3e implémentation de `Money` oblige à modifier l’interface `Money` et toutes les implémentations existantes.',
+      },
+    ],
+    finalSummary:
+      'Double Dispatch = 2 appels polymorphes en inversant receveur et argument (`a.add(b)` → `b.addMoneyBag(a)`). Zéro `instanceof`, mais couplage de l’interface vers ses implémentations !',
+  },
+  {
+    id: 'gl-w4',
+    moduleId: 'g4',
+    kindLabel: 'TD 3.3.5 · Intégrité Référentielle',
+    title: 'Association bidirectionnelle Game ↔ Player : beta.addPlayer(alice)',
+    difficulty: 'examen',
+    problemCode: `// État initial :
+// alpha.players = [alice, bob] ; alice.game = alpha ; bob.game = alpha
+// beta.players = []
+// Le client appelle :
+beta.addPlayer(alice);`,
+    contextNote:
+      'Ordonne exactement les échanges de messages entre `beta`, `alice`, `alpha` et leurs listes pour maintenir l’intégrité référentielle sans récursion infinie.',
+    steps: [
+      {
+        currentState: '`beta.addPlayer(alice)` est appelée. `alice` a déjà un lien vers `alpha` (`alice.getGame() == alpha`).',
+        prompt: 'Avant d’insérer `alice` dans `beta`, que faut-il faire de son ancienne partie `alpha` ?',
+        badge: 'Rupture ancien lien',
+        correctChoice: 'Vérifier si `alice.getGame() != null` (ici `alpha`) et retirer `alice` de `alpha` via `alpha.basicRemovePlayer(alice)`',
+        choices: [
+          'Vérifier si `alice.getGame() != null` (ici `alpha`) et retirer `alice` de `alpha` via `alpha.basicRemovePlayer(alice)`',
+          'Rien : laisser `alice` simultanément dans `alpha.players` et `beta.players`',
+          'Appeler `alpha.addPlayer(beta)`',
+          'Supprimer `bob` de `alpha`',
+        ],
+        explanation:
+          'Puisqu’un joueur ne participe qu’à une seule partie (`Game 1 — 2..6 Player`), laisser `alice` dans `alpha.players` violerait l’intégrité référentielle !',
+      },
+      {
+        currentState: '`alice` a été retirée de `listAlpha` (`alpha.players` ne contient plus que `bob`).',
+        prompt: 'Quelles deux mises à jour atomiques complètent le nouveau lien bidirectionnel `beta ↔ alice` sans boucle infinie ?',
+        badge: 'Création double lien',
+        correctChoice: '`alice.basicSetGame(this)` (vers `beta`) ET `this.players.add(alice)` (dans `listBeta`)',
+        choices: [
+          '`alice.basicSetGame(this)` (vers `beta`) ET `this.players.add(alice)` (dans `listBeta`)',
+          'Appeler `alice.setGame(this)` qui rappelle `beta.addPlayer(alice)` indéfiniment',
+          'Uniquement `this.players.add(alice)` sans toucher à `alice.game`',
+          'Uniquement `alice.basicSetGame(this)` sans modifier `listBeta`',
+        ],
+        explanation:
+          'Utiliser la méthode interne `basicSetGame` évite de reboucler sur `addPlayer`, et les deux sens (`beta → alice` et `alice → beta`) sont désormais cohérents.',
+      },
+      {
+        currentState: 'Même principe pour l’association 1-à-1 `Player [0..1] — [0..1] SecretMission` : `alice ↔ missionA`, et le client appelle `missionB.setPlayer(alice)`.',
+        prompt: 'Attention au piège 1-à-1 : quels anciens liens (potentiellement deux !) faut-il vérifier et rompre avant d’associer `missionB ↔ alice` ?',
+        badge: '1-à-1 · Double garde',
+        correctChoice: '1) Si `missionB` avait déjà un ancien joueur `oldP`, mettre `oldP.basicSetMission(null)` ; 2) Si `alice` avait déjà `missionA`, mettre `missionA.basicSetPlayer(null)`',
+        choices: [
+          '1) Si `missionB` avait déjà un ancien joueur `oldP`, mettre `oldP.basicSetMission(null)` ; 2) Si `alice` avait déjà `missionA`, mettre `missionA.basicSetPlayer(null)`',
+          'Uniquement vérifier si `alice` avait une mission, jamais si `missionB` avait déjà un joueur',
+          'Aucun, car les références Java peuvent valoir null',
+          'Supprimer définitivement `missionA` avec `System.gc()`',
+        ],
+        explanation:
+          'Dans une association `[0..1] — [0..1]`, les DEUX extrémités sont monovaluées et peuvent déjà être liées ! Il faut tester la nullité et nettoyer des deux côtés avant de créer la nouvelle paire.',
+      },
+    ],
+    finalSummary:
+      'Règle d’or bidirectionnelle : toujours vérifier les gardes (`null`, déjà lié), rompre les anciens liens des deux côtés, puis créer le nouveau lien via des helpers `basic*` sans récursion !',
+  },
+  {
+    id: 'gl-w5',
+    moduleId: 'g6',
+    kindLabel: 'TD 3.6.2 · Patron État',
+    title: 'Concevoir la machine à états Connection (Offline / Online)',
+    difficulty: 'moyen',
+    problemCode: `// Opérations de Connection :
+// connect(), disconnect(), setAvailable(), setFreeForChat(), setNotAvailable()
+// État initial : Offline
+// Super-état Online : sous-états Available (initial), FreeForChat, NotAvailable`,
+    contextNote:
+      'Construis l’architecture État complète du TD 3.6.2 (interface `ConnectionState`, classe `Connection` et transitions).',
+    steps: [
+      {
+        currentState: 'On modélise `Connection` (Contexte) et `ConnectionState` (interface d’état).',
+        prompt: 'Dans quel état s’initialise `Connection` et comment délègue-t-elle ses 5 méthodes ?',
+        badge: 'Contexte',
+        correctChoice: '`private ConnectionState state = new OfflineState();` et chaque méthode délègue ex. `state.connect(this);`',
+        choices: [
+          '`private ConnectionState state = new OfflineState();` et chaque méthode délègue ex. `state.connect(this);`',
+          '`private String status = "OFFLINE";` avec un `switch(status)` dans chaque méthode',
+          '`private ConnectionState state = new AvailableState();` dès le départ',
+          '`Connection` hérite directement de `OfflineState` et `OnlineState`',
+        ],
+        explanation:
+          'L’état initial `[*]` pointe sur `Offline`. `Connection` délègue chaque opération à son objet `state` courant (en passant `this` si les états gèrent les transitions).',
+      },
+      {
+        currentState: 'Le client appelle `conn.connect()` alors que `conn` est dans `OfflineState`.',
+        prompt: 'Vers quel état concret `OfflineState.connect(Connection ctx)` doit-elle faire transiter `ctx` ?',
+        badge: 'Transition initiale',
+        correctChoice: 'Vers `AvailableState` (car dans le super-état `Online`, la flèche `[*]` pointe sur `Available`)',
+        choices: [
+          'Vers `AvailableState` (car dans le super-état `Online`, la flèche `[*]` pointe sur `Available`)',
+          'Vers `FreeForChatState`',
+          'Vers une instance abstraite de `OnlineState`',
+          'Elle reste dans `OfflineState`',
+        ],
+        explanation:
+          'Dans le Listing 78 du TD, à l’intérieur de `state Online { [*] -> Available }`, `Available` est l’état initial lors de l’entrée dans `Online`.',
+      },
+      {
+        currentState: 'Tous les sous-états de `Online` (`Available`, `FreeForChat`, `NotAvailable`) partagent les mêmes transitions `disconnect()`, `setAvailable()`, `setFreeForChat()`, `setNotAvailable()`.',
+        prompt: 'Comment factoriser ces transitions communes sans dupliquer le code dans les 3 sous-états ?',
+        badge: 'Hiérarchie d’états',
+        correctChoice: 'Créer une classe abstraite `OnlineState implements ConnectionState` qui factorise les 4 transitions communes, dont héritent `Available`, `FreeForChat` et `NotAvailable`',
+        choices: [
+          'Créer une classe abstraite `OnlineState implements ConnectionState` qui factorise les 4 transitions communes, dont héritent `Available`, `FreeForChat` et `NotAvailable`',
+          'Copier-coller les 5 méthodes dans chaque classe d’état',
+          'Supprimer `ConnectionState` et remettre des `if` dans `Connection`',
+          'Utiliser un `NullIterator` pour changer d’état',
+        ],
+        explanation:
+          'Une classe abstraite `OnlineState` reflète exactement le super-état UML `Online` et élimine toute duplication entre les 3 sous-états !',
+      },
+    ],
+    finalSummary:
+      'Architecture propre : `Connection` ◆→ `ConnectionState` ← (`OfflineState`, `abstract OnlineState` ← `Available`, `FreeForChat`, `NotAvailable`). Zéro `if/switch`, états partageables !',
+  },
+  {
+    id: 'gl-w6',
+    moduleId: 'g5',
+    kindLabel: 'Choix d’Architecture GoF',
+    title: 'Choisir le bon patron de conception face à 4 besoins réels',
+    difficulty: 'moyen',
+    contextNote:
+      'Pour chaque problème d’architecture rencontré sur un vrai projet Java, identifie le patron GoF le plus adapté (et évite les faux amis !).',
+    steps: [
+      {
+        currentState: 'Besoin 1 : Une page web contient 500 images haute définition ; on veut afficher la mise en page instantanément et ne charger les pixels d’une image que lorsqu’elle entre à l’écran.',
+        prompt: 'Quel patron choisis-tu ?',
+        badge: 'Chargement paresseux',
+        correctChoice: 'Proxy virtuel (`ImageProxy` de même interface que `Image`, qui diffère le chargement jusqu’à `draw()`)',
+        choices: [
+          'Proxy virtuel (`ImageProxy` de même interface que `Image`, qui diffère le chargement jusqu’à `draw()`)',
+          'Façade (pour cacher la classe `Image`)',
+          'Template Method (pour définir le squelette de chargement)',
+          'Abstract Factory (pour créer des familles d’images)',
+        ],
+        explanation:
+          'Différer la création coûteuse d’un objet tout en gardant la même interface = cas d’école du Proxy virtuel (slide 2 Proxy).',
+      },
+      {
+        currentState: 'Besoin 2 : Un moteur de rendu affiche 2 millions de brins d’herbe ou de caractères : la géométrie/glyphe est identique, seules les coordonnées `(x, y)` changent.',
+        prompt: 'Quel patron évite l’explosion mémoire ?',
+        badge: 'Optimisation mémoire',
+        correctChoice: 'Flyweight (Poids-mouche) : partager quelques instances intrinsèques via une fabrique et externaliser `(x, y)`',
+        choices: [
+          'Flyweight (Poids-mouche) : partager quelques instances intrinsèques via une fabrique et externaliser `(x, y)`',
+          'Décorateur : empiler un décorateur de position autour de chaque caractère',
+          'Commande : encapsuler chaque caractère dans un `Runnable`',
+          'Itérateur externe : parcourir la mémoire en profondeur',
+        ],
+        explanation:
+          'Partager un grand nombre de petits objets en externalisant l’état extrinsèque = patron Flyweight (ex. ADN, `FabriqueCaractere`, `Integer.valueOf`).',
+      },
+      {
+        currentState: 'Besoin 3 : Un café vend 4 boissons de base et 6 suppléments combinables librement (double moka + chantilly + soja…), sans créer 4 × 2⁶ sous-classes.',
+        prompt: 'Quel patron remplace l’explosion d’héritage ?',
+        badge: 'Composition dynamique',
+        correctChoice: 'Décorateur (`CondimentDecorator` enveloppant dynamiquement un `Beverage`)',
+        choices: [
+          'Décorateur (`CondimentDecorator` enveloppant dynamiquement un `Beverage`)',
+          'Singleton (pour n’avoir qu’un seul café)',
+          'Proxy de protection (pour restreindre l’accès aux suppléments)',
+          'Façade (pour exposer un seul bouton commander)',
+        ],
+        explanation:
+          'C’est l’exemple Starbuzz Coffee (slides 8–10 Décorateur) : chaque condiment décorateur enveloppe un `Beverage` et additionne son prix et sa description.',
+      },
+      {
+        currentState: 'Besoin 4 : Une bibliothèque de compilation expose 18 classes internes (`Scanner`, `Parser`, `ProgramNodeBuilder`, `CodeGenerator`, …), mais 95 % des clients veulent juste appeler `compile(src)`.',
+        prompt: 'Quel patron réduit le couplage des clients ?',
+        badge: 'Point d’entrée simplifié',
+        correctChoice: 'Façade (`Compiler.compile()` offrant une interface unique simplifiée devant le sous-système)',
+        choices: [
+          'Façade (`Compiler.compile()` offrant une interface unique simplifiée devant le sous-système)',
+          'Itérateur (pour parcourir les 18 classes)',
+          'État (pour modéliser la compilation)',
+          'Flyweight (pour partager le compilateur)',
+        ],
+        explanation:
+          'C’est l’exemple `Compiler` des slides 3–5 Façade : interface unique simplifiée qui réduit le couplage sans bloquer les utilisateurs avancés.',
+      },
+    ],
+    finalSummary:
+      'Réflexe examen : Différer/contrôler accès = Proxy · Économiser RAM via partage = Flyweight · Empiler comportements = Décorateur · Simplifier sous-système = Façade !',
+  },
+  {
+    id: 'gl-w7',
+    moduleId: 'g2',
+    kindLabel: 'Audit Tests & Coding',
+    title: 'Auditer et corriger un test JUnit 5 & une méthode Java défaillante',
+    difficulty: 'moyen',
+    problemCode: `@Test
+void testAllIntervals() {
+    Interval<Integer> itv = new Interval<>(0, 10);
+    for (int i = -1; i <= 11; i++) {
+        if (i >= 0 && i <= 10) assertTrue(itv.includes(i));
+        else assertFalse(itv.includes(i));
+    }
+}`,
+    contextNote:
+      'Repère toutes les violations des bonnes pratiques de test (Cours 8) et de robustesse (Cours 2.1) dans cet extrait.',
+    steps: [
+      {
+        currentState: 'Le test `testAllIntervals()` contient une boucle `for`, un `if/else` et mélange deux comportements (dedans et dehors).',
+        prompt: 'Quelle règle fondamentale des scripts de test est violée ici ?',
+        badge: 'Diagnostic Test',
+        correctChoice: 'Flux d’exécution non unique (`for` + `if`) et violation de la responsabilité unique (2 scénarios mélangés dans 1 seul test)',
+        choices: [
+          'Flux d’exécution non unique (`for` + `if`) et violation de la responsabilité unique (2 scénarios mélangés dans 1 seul test)',
+          'La classe `Interval` ne doit jamais utiliser de génériques `<Integer>`',
+          'Il manque un `try / catch (Exception e) {}` autour de la boucle',
+          'Il faudrait utiliser `System.out.println` à la place de `assertTrue`',
+        ],
+        explanation:
+          'Cours 8 : 1 test = 1 scénario (comportement) + flux d’exécution unique (aucun `for`/`if`). Ici on doit scinder en deux `@ParameterizedTest` avec `@ValueSource` !',
+      },
+      {
+        currentState: 'On remplace ce test par deux tests paramétrés JUnit 5 avec `@BeforeEach` pour créer `interval_0_10`.',
+        prompt: 'Quelle écriture JUnit 5 respecte parfaitement le cours (slide 41) ?',
+        badge: 'JUnit 5 Paramétré',
+        correctChoice: 'Un `@ParameterizedTest @ValueSource(ints = {0, 5, 10})` testant `assertTrue(includes)` et un second `@ValueSource(ints = {Integer.MIN_VALUE, -1, 11, Integer.MAX_VALUE})` testant `assertFalse(includes)`',
+        choices: [
+          'Un `@ParameterizedTest @ValueSource(ints = {0, 5, 10})` testant `assertTrue(includes)` et un second `@ValueSource(ints = {Integer.MIN_VALUE, -1, 11, Integer.MAX_VALUE})` testant `assertFalse(includes)`',
+          'Un seul `@Test` qui appelle 13 fois `assert` sans `@DisplayName`',
+          'Renommer la classe en `AbstractIntervalTest` pour que Surefire la lance en priorité',
+          'Mettre `interval_0_10` en variable `static` partagée et modifiée entre les tests',
+        ],
+        explanation:
+          'Les deux `@ParameterizedTest` testent séparément l’inclusion (dont les bornes) et l’exclusion (dont `MIN_VALUE`/`MAX_VALUE`), sans aucune boucle dans le code de test !',
+      },
+      {
+        currentState: 'Bonus Coding Techniques : dans `Interval.includes(T i)`, si un appelant public passe `i == null`, `i.compareTo(begin)` plante sans message clair.',
+        prompt: 'Quel garde défensif propre (méthode publique) ajouter en première ligne de `includes(T i)` ?',
+        badge: 'Defensive Guard',
+        correctChoice: '`Objects.requireNonNull(i, "Value to check must not be null");` (plutôt qu’un `assert` désactivable)',
+        choices: [
+          '`Objects.requireNonNull(i, "Value to check must not be null");` (plutôt qu’un `assert` désactivable)',
+          '`assert i != null;` uniquement (qui sera ignoré sans `-ea`)',
+          '`Optional.of(i);` dans un `catch (Exception e) { return true; }`',
+          '`LOG.finest("null!"); return false;`',
+        ],
+        explanation:
+          'Dans une méthode PUBLIQUE, une entrée invalide attendue se protège par un Guard (`Objects.requireNonNull` / `Guards.checkNotNull`), jamais par un `assert` désactivable.',
+      },
+    ],
+    finalSummary:
+      'Audit complet : 2 `@ParameterizedTest` à flux unique + `@BeforeEach` pour l’isolation + Guard défensif `Objects.requireNonNull` sur l’API publique !',
+  },
+];

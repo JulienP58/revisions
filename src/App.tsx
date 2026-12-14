@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   BookMarked,
   BookOpen,
+  Boxes,
   Calculator,
   ClipboardCheck,
   Code2,
@@ -23,6 +24,8 @@ import {
   Asd3QuizMode,
   Bd3ModuleId,
   Bd3QuizMode,
+  GlModuleId,
+  GlQuizMode,
   ModuleId,
   NavSection,
   PfModuleId,
@@ -77,6 +80,15 @@ import { Asd3MemoDrawer } from './components/asd3/Asd3MemoDrawer';
 import { ASD3_WORKED_EXERCISES } from './data/asd3/workedExercises';
 import { ASD3_FLASHCARDS } from './data/asd3/flashcards';
 
+import { GlHomeView } from './components/gl/GlHomeView';
+import { GlSheetsView } from './components/gl/GlSheetsView';
+import { GlExercisesView } from './components/gl/GlExercisesView';
+import { GlFlashcardsView } from './components/gl/GlFlashcardsView';
+import { GlQuizSuiteView } from './components/gl/GlQuizSuiteView';
+import { GlMemoDrawer } from './components/gl/GlMemoDrawer';
+import { GL_WORKED_EXERCISES } from './data/gl/workedExercises';
+import { GL_FLASHCARDS } from './data/gl/flashcards';
+
 type NavEntry = {
   id: NavSection;
   label: string;
@@ -119,6 +131,13 @@ const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
     { id: 'exercices', label: 'Exercices corrigés', sub: `${ASD3_WORKED_EXERCISES.length} exos officiels F1–F10`, icon: ClipboardCheck },
     { id: 'flashcards', label: 'Flashcards', sub: `${ASD3_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
     { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier ASD 3', icon: Gamepad2 },
+  ],
+  gl: [
+    { id: 'home', label: 'Accueil', sub: 'Patrons GoF, Tests & Refact.', icon: Home },
+    { id: 'fiches', label: 'Fiches de cours', sub: '6 chapitres + Schémas UML', icon: BookOpen },
+    { id: 'exercices', label: 'Exercices corrigés', sub: `${GL_WORKED_EXERCISES.length} exos TD (§3.2–3.6)`, icon: ClipboardCheck },
+    { id: 'flashcards', label: 'Flashcards', sub: `${GL_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
+    { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier Patrons', icon: Gamepad2 },
   ],
 };
 
@@ -209,13 +228,28 @@ const SUBJECT_META: Record<
     pageTitle: 'ASD 3 L3 · Algorithmique & Structures de Données — Révisions Nantes Université',
     icon: Network,
   },
+  gl: {
+    short: 'GL',
+    title: 'GL · Patrons',
+    code: 'LS2N · Patrons, Tests & Refact.',
+    glyph: '◇',
+    bgClass: 'bg-design-grid',
+    badgeBg: 'bg-gradient-to-br from-rose-600 to-pink-600 shadow-rose-500/25',
+    activeNav: 'bg-rose-600 text-white shadow-sm shadow-rose-500/25',
+    activeSub: 'text-rose-100',
+    activeTab: 'border-rose-600 bg-rose-600 text-white shadow-xs',
+    moonColor: 'text-rose-600',
+    pageTitle: 'Génie Logiciel L3 · Patrons GoF, Tests & Refactorings — Révisions Nantes Université',
+    icon: Boxes,
+  },
 };
 
-const SUBJECT_ORDER: SubjectId[] = ['archi', 'tlp', 'bd3', 'pf', 'asd3'];
+const SUBJECT_ORDER: SubjectId[] = ['archi', 'tlp', 'bd3', 'pf', 'asd3', 'gl'];
 
 function getInitialSubject(): SubjectId {
   if (typeof window !== 'undefined') {
     const h = window.location.hash.toLowerCase();
+    if (h.includes('gl') || h.includes('patron')) return 'gl';
     if (h.includes('asd3') || h.includes('algo')) return 'asd3';
     if (h.includes('pf') || h.includes('ocaml')) return 'pf';
     if (h.includes('bd3') || h.includes('bdd')) return 'bd3';
@@ -254,6 +288,11 @@ export function App() {
   const [asd3QuizMode, setAsd3QuizMode] = useState<Asd3QuizMode>('hub');
   const [asd3QuizFilter, setAsd3QuizFilter] = useState<Asd3ModuleId | 'all'>('all');
 
+  // GL state
+  const [selectedGlModule, setSelectedGlModule] = useState<GlModuleId>('g1');
+  const [glQuizMode, setGlQuizMode] = useState<GlQuizMode>('hub');
+  const [glQuizFilter, setGlQuizFilter] = useState<GlModuleId | 'all'>('all');
+
   // Drawers & overlays
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [formulaOpen, setFormulaOpen] = useState(false);
@@ -261,6 +300,7 @@ export function App() {
   const [bd3MemoOpen, setBd3MemoOpen] = useState(false);
   const [pfMemoOpen, setPfMemoOpen] = useState(false);
   const [asd3MemoOpen, setAsd3MemoOpen] = useState(false);
+  const [glMemoOpen, setGlMemoOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
 
   const meta = SUBJECT_META[subject];
@@ -283,11 +323,13 @@ export function App() {
     setBd3QuizMode('hub');
     setPfQuizMode('hub');
     setAsd3QuizMode('hub');
+    setGlQuizMode('hub');
     setFormulaOpen(false);
     setTlpMemoOpen(false);
     setBd3MemoOpen(false);
     setPfMemoOpen(false);
     setAsd3MemoOpen(false);
+    setGlMemoOpen(false);
     setMobileMenuOpen(false);
     if (typeof window !== 'undefined') {
       window.history.replaceState(null, '', `#${next}`);
@@ -303,6 +345,7 @@ export function App() {
       setBd3QuizMode('hub');
       setPfQuizMode('hub');
       setAsd3QuizMode('hub');
+      setGlQuizMode('hub');
     }
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -372,6 +415,14 @@ export function App() {
               <BookMarked className="h-3.5 w-3.5" /> Mémo
             </button>
           )}
+          {subject === 'gl' && (
+            <button
+              onClick={() => setGlMemoOpen(true)}
+              className="inline-flex items-center gap-1 rounded-xl border border-pink-500/35 bg-pink-500/12 px-2.5 py-1.5 text-[11px] font-bold text-pink-800 dark:text-pink-300 cursor-pointer"
+            >
+              <BookMarked className="h-3.5 w-3.5" /> Mémo
+            </button>
+          )}
           <button
             onClick={toggleDarkMode}
             className="rounded-xl border border-slate-200 dark:border-slate-800 p-2 text-slate-600 dark:text-slate-300 cursor-pointer"
@@ -396,17 +447,16 @@ export function App() {
             <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
               Choisir une matière
             </p>
-            <div className="grid grid-cols-6 gap-1.5">
-              {SUBJECT_ORDER.map((id, idx) => {
+            <div className="grid grid-cols-3 gap-1.5">
+              {SUBJECT_ORDER.map((id) => {
                 const sm = SUBJECT_META[id];
                 const Icon = sm.icon;
                 const active = subject === id;
-                const span = idx < 3 ? 'col-span-2' : 'col-span-3';
                 return (
                   <button
                     key={id}
                     onClick={() => switchSubject(id)}
-                    className={`${span} flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-center transition cursor-pointer ${
+                    className={`flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-center transition cursor-pointer ${
                       active
                         ? sm.activeTab
                         : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300'
@@ -447,22 +497,21 @@ export function App() {
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-72 lg:shrink-0 lg:flex-col lg:justify-between border-r border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur sticky top-0 h-screen p-5">
         <div className="space-y-5">
-          {/* 5-Subject Switcher Menu (3 + 2 balanced rows) */}
+          {/* 6-Subject Switcher Menu (Symmetrical 3 × 2 grid) */}
           <div className="space-y-2">
             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400 px-1">
-              Matières L3 · Nantes (5 UE)
+              Matières L3 · Nantes (6 UE)
             </p>
-            <div className="grid grid-cols-6 gap-1 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80 p-1">
-              {SUBJECT_ORDER.map((id, idx) => {
+            <div className="grid grid-cols-3 gap-1 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80 p-1">
+              {SUBJECT_ORDER.map((id) => {
                 const sm = SUBJECT_META[id];
                 const Icon = sm.icon;
                 const active = subject === id;
-                const span = idx < 3 ? 'col-span-2' : 'col-span-3';
                 return (
                   <button
                     key={id}
                     onClick={() => switchSubject(id)}
-                    className={`${span} flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[11px] font-bold transition cursor-pointer ${
+                    className={`flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[11px] font-bold transition cursor-pointer ${
                       active
                         ? sm.activeNav
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
@@ -578,6 +627,15 @@ export function App() {
               <BookMarked className="h-4 w-4" />
             </button>
           )}
+          {subject === 'gl' && (
+            <button
+              onClick={() => setGlMemoOpen(true)}
+              className="flex w-full items-center justify-between rounded-xl border border-pink-500/35 bg-pink-500/12 px-3 py-2 text-xs font-bold text-pink-800 dark:text-pink-300 hover:bg-pink-500/20 transition cursor-pointer"
+            >
+              <span>Mémo Express GL &amp; Patrons</span>
+              <BookMarked className="h-4 w-4" />
+            </button>
+          )}
 
           <button
             onClick={toggleDarkMode}
@@ -592,18 +650,17 @@ export function App() {
       {/* Main Content */}
       <main className="flex-1 min-w-0 px-4 py-6 sm:px-8 sm:py-8">
         <div className="mx-auto max-w-5xl">
-          {/* Quick 5-Subject Bar on Mobile (3 + 2 balanced) */}
-          <div className="mb-5 grid grid-cols-6 gap-1.5 lg:hidden">
-            {SUBJECT_ORDER.map((id, idx) => {
+          {/* Quick 6-Subject Bar on Mobile (3 × 2 symmetrical) */}
+          <div className="mb-5 grid grid-cols-3 gap-1.5 lg:hidden">
+            {SUBJECT_ORDER.map((id) => {
               const sm = SUBJECT_META[id];
               const Icon = sm.icon;
               const active = subject === id;
-              const span = idx < 3 ? 'col-span-2' : 'col-span-3';
               return (
                 <button
                   key={id}
                   onClick={() => switchSubject(id)}
-                  className={`${span} inline-flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition cursor-pointer ${
                     active
                       ? sm.activeTab
                       : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
@@ -907,6 +964,63 @@ export function App() {
               )}
             </>
           )}
+
+          {/* GL VIEWS */}
+          {subject === 'gl' && (
+            <>
+              {section === 'home' && (
+                <GlHomeView
+                  onNavigate={navigate}
+                  onOpenModuleFiche={(id) => {
+                    setSelectedGlModule(id);
+                    setSection('fiches');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onStartQuizMode={(mode, filter = 'all') => {
+                    setGlQuizFilter(filter);
+                    setGlQuizMode(mode);
+                    setSection('quiz');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onOpenMemo={() => setGlMemoOpen(true)}
+                />
+              )}
+              {section === 'fiches' && (
+                <GlSheetsView
+                  selectedModule={selectedGlModule}
+                  onSelectModule={setSelectedGlModule}
+                  onStartModuleQuiz={(id) => {
+                    setGlQuizFilter(id);
+                    setGlQuizMode('qcm');
+                    setSection('quiz');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onOpenMemo={() => setGlMemoOpen(true)}
+                />
+              )}
+              {section === 'exercices' && (
+                <GlExercisesView
+                  onOpenModuleFiche={(id) => {
+                    setSelectedGlModule(id);
+                    setSection('fiches');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onOpenMemo={() => setGlMemoOpen(true)}
+                />
+              )}
+              {section === 'flashcards' && (
+                <GlFlashcardsView onOpenMemo={() => setGlMemoOpen(true)} />
+              )}
+              {section === 'quiz' && (
+                <GlQuizSuiteView
+                  mode={glQuizMode}
+                  initialModuleFilter={glQuizFilter}
+                  onChangeMode={setGlQuizMode}
+                  onOpenMemo={() => setGlMemoOpen(true)}
+                />
+              )}
+            </>
+          )}
         </div>
       </main>
 
@@ -915,6 +1029,7 @@ export function App() {
       <Bd3MemoDrawer open={bd3MemoOpen} onClose={() => setBd3MemoOpen(false)} />
       <PfMemoDrawer open={pfMemoOpen} onClose={() => setPfMemoOpen(false)} />
       <Asd3MemoDrawer open={asd3MemoOpen} onClose={() => setAsd3MemoOpen(false)} />
+      <GlMemoDrawer open={glMemoOpen} onClose={() => setGlMemoOpen(false)} />
       <MiniCalculator open={calcOpen && showCalc} onClose={() => setCalcOpen(false)} />
     </div>
   );
