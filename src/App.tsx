@@ -13,11 +13,14 @@ import {
   Layers,
   Menu,
   Moon,
+  Network,
   Sigma,
   Sun,
   X,
 } from 'lucide-react';
 import {
+  Asd3ModuleId,
+  Asd3QuizMode,
   Bd3ModuleId,
   Bd3QuizMode,
   ModuleId,
@@ -65,6 +68,15 @@ import { PfMemoDrawer } from './components/pf/PfMemoDrawer';
 import { PF_WORKED_EXERCISES } from './data/pf/workedExercises';
 import { PF_FLASHCARDS } from './data/pf/flashcards';
 
+import { Asd3HomeView } from './components/asd3/Asd3HomeView';
+import { Asd3SheetsView } from './components/asd3/Asd3SheetsView';
+import { Asd3ExercisesView } from './components/asd3/Asd3ExercisesView';
+import { Asd3FlashcardsView } from './components/asd3/Asd3FlashcardsView';
+import { Asd3QuizSuiteView } from './components/asd3/Asd3QuizSuiteView';
+import { Asd3MemoDrawer } from './components/asd3/Asd3MemoDrawer';
+import { ASD3_WORKED_EXERCISES } from './data/asd3/workedExercises';
+import { ASD3_FLASHCARDS } from './data/asd3/flashcards';
+
 type NavEntry = {
   id: NavSection;
   label: string;
@@ -100,6 +112,13 @@ const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
     { id: 'exercices', label: 'Exercices corrigés', sub: `${PF_WORKED_EXERCISES.length} exos TD 1–4 & Ex. 2018/22`, icon: ClipboardCheck },
     { id: 'flashcards', label: 'Flashcards', sub: `${PF_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
     { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier OCaml', icon: Gamepad2 },
+  ],
+  asd3: [
+    { id: 'home', label: 'Accueil', sub: 'Feuilles 1–10 · Algo & SD', icon: Home },
+    { id: 'fiches', label: 'Fiches de cours', sub: '6 chapitres + AVL/Huffman', icon: BookOpen },
+    { id: 'exercices', label: 'Exercices corrigés', sub: `${ASD3_WORKED_EXERCISES.length} exos officiels F1–F10`, icon: ClipboardCheck },
+    { id: 'flashcards', label: 'Flashcards', sub: `${ASD3_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
+    { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier ASD 3', icon: Gamepad2 },
   ],
 };
 
@@ -176,13 +195,28 @@ const SUBJECT_META: Record<
     pageTitle: 'Prog. Fonctionnelle OCaml L3 · XLG5IU150 — Révisions Nantes Université',
     icon: Code2,
   },
+  asd3: {
+    short: 'ASD 3',
+    title: 'ASD 3 · L3',
+    code: 'F.S.T. Nantes · Algo & SD',
+    glyph: 'Θ',
+    bgClass: 'bg-algo-grid',
+    badgeBg: 'bg-gradient-to-br from-sky-600 to-cyan-500 shadow-sky-500/25',
+    activeNav: 'bg-sky-600 text-white shadow-sm shadow-sky-500/25',
+    activeSub: 'text-sky-100',
+    activeTab: 'border-sky-600 bg-sky-600 text-white shadow-xs',
+    moonColor: 'text-sky-600',
+    pageTitle: 'ASD 3 L3 · Algorithmique & Structures de Données — Révisions Nantes Université',
+    icon: Network,
+  },
 };
 
-const SUBJECT_ORDER: SubjectId[] = ['archi', 'tlp', 'bd3', 'pf'];
+const SUBJECT_ORDER: SubjectId[] = ['archi', 'tlp', 'bd3', 'pf', 'asd3'];
 
 function getInitialSubject(): SubjectId {
   if (typeof window !== 'undefined') {
     const h = window.location.hash.toLowerCase();
+    if (h.includes('asd3') || h.includes('algo')) return 'asd3';
     if (h.includes('pf') || h.includes('ocaml')) return 'pf';
     if (h.includes('bd3') || h.includes('bdd')) return 'bd3';
     if (h.includes('tlp')) return 'tlp';
@@ -215,17 +249,23 @@ export function App() {
   const [pfQuizMode, setPfQuizMode] = useState<PfQuizMode>('hub');
   const [pfQuizFilter, setPfQuizFilter] = useState<PfModuleId | 'all'>('all');
 
+  // ASD3 state
+  const [selectedAsd3Module, setSelectedAsd3Module] = useState<Asd3ModuleId>('a1');
+  const [asd3QuizMode, setAsd3QuizMode] = useState<Asd3QuizMode>('hub');
+  const [asd3QuizFilter, setAsd3QuizFilter] = useState<Asd3ModuleId | 'all'>('all');
+
   // Drawers & overlays
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [formulaOpen, setFormulaOpen] = useState(false);
   const [tlpMemoOpen, setTlpMemoOpen] = useState(false);
   const [bd3MemoOpen, setBd3MemoOpen] = useState(false);
   const [pfMemoOpen, setPfMemoOpen] = useState(false);
+  const [asd3MemoOpen, setAsd3MemoOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
 
   const meta = SUBJECT_META[subject];
   const navItems = NAV_BY_SUBJECT[subject];
-  const showCalc = subject === 'archi' || subject === 'bd3';
+  const showCalc = subject === 'archi' || subject === 'bd3' || subject === 'asd3';
 
   useEffect(() => {
     document.title = meta.pageTitle;
@@ -242,10 +282,12 @@ export function App() {
     setTlpQuizMode('hub');
     setBd3QuizMode('hub');
     setPfQuizMode('hub');
+    setAsd3QuizMode('hub');
     setFormulaOpen(false);
     setTlpMemoOpen(false);
     setBd3MemoOpen(false);
     setPfMemoOpen(false);
+    setAsd3MemoOpen(false);
     setMobileMenuOpen(false);
     if (typeof window !== 'undefined') {
       window.history.replaceState(null, '', `#${next}`);
@@ -260,6 +302,7 @@ export function App() {
       setTlpQuizMode('hub');
       setBd3QuizMode('hub');
       setPfQuizMode('hub');
+      setAsd3QuizMode('hub');
     }
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -321,6 +364,14 @@ export function App() {
               <BookMarked className="h-3.5 w-3.5" /> Mémo
             </button>
           )}
+          {subject === 'asd3' && (
+            <button
+              onClick={() => setAsd3MemoOpen(true)}
+              className="inline-flex items-center gap-1 rounded-xl border border-cyan-500/35 bg-cyan-500/12 px-2.5 py-1.5 text-[11px] font-bold text-cyan-800 dark:text-cyan-300 cursor-pointer"
+            >
+              <BookMarked className="h-3.5 w-3.5" /> Mémo
+            </button>
+          )}
           <button
             onClick={toggleDarkMode}
             className="rounded-xl border border-slate-200 dark:border-slate-800 p-2 text-slate-600 dark:text-slate-300 cursor-pointer"
@@ -345,22 +396,23 @@ export function App() {
             <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-400">
               Choisir une matière
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-              {SUBJECT_ORDER.map((id) => {
+            <div className="grid grid-cols-6 gap-1.5">
+              {SUBJECT_ORDER.map((id, idx) => {
                 const sm = SUBJECT_META[id];
                 const Icon = sm.icon;
                 const active = subject === id;
+                const span = idx < 3 ? 'col-span-2' : 'col-span-3';
                 return (
                   <button
                     key={id}
                     onClick={() => switchSubject(id)}
-                    className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-2 text-center transition cursor-pointer ${
+                    className={`${span} flex items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-center transition cursor-pointer ${
                       active
                         ? sm.activeTab
                         : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300'
                     }`}
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
                     <span className="text-xs font-bold">{sm.short}</span>
                   </button>
                 );
@@ -395,28 +447,29 @@ export function App() {
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-72 lg:shrink-0 lg:flex-col lg:justify-between border-r border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur sticky top-0 h-screen p-5">
         <div className="space-y-5">
-          {/* 4-Subject Switcher Menu */}
+          {/* 5-Subject Switcher Menu (3 + 2 balanced rows) */}
           <div className="space-y-2">
             <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-slate-400 px-1">
-              Matières L3 · Nantes (4 UE)
+              Matières L3 · Nantes (5 UE)
             </p>
-            <div className="grid grid-cols-2 gap-1 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80 p-1">
-              {SUBJECT_ORDER.map((id) => {
+            <div className="grid grid-cols-6 gap-1 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900/80 p-1">
+              {SUBJECT_ORDER.map((id, idx) => {
                 const sm = SUBJECT_META[id];
                 const Icon = sm.icon;
                 const active = subject === id;
+                const span = idx < 3 ? 'col-span-2' : 'col-span-3';
                 return (
                   <button
                     key={id}
                     onClick={() => switchSubject(id)}
-                    className={`flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-[11px] font-bold transition cursor-pointer ${
+                    className={`${span} flex items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[11px] font-bold transition cursor-pointer ${
                       active
                         ? sm.activeNav
                         : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" />
-                    <span>{sm.short}</span>
+                    <span className="truncate">{sm.short}</span>
                   </button>
                 );
               })}
@@ -516,6 +569,15 @@ export function App() {
               <BookMarked className="h-4 w-4" />
             </button>
           )}
+          {subject === 'asd3' && (
+            <button
+              onClick={() => setAsd3MemoOpen(true)}
+              className="flex w-full items-center justify-between rounded-xl border border-cyan-500/35 bg-cyan-500/12 px-3 py-2 text-xs font-bold text-cyan-800 dark:text-cyan-300 hover:bg-cyan-500/20 transition cursor-pointer"
+            >
+              <span>Mémo Express ASD 3</span>
+              <BookMarked className="h-4 w-4" />
+            </button>
+          )}
 
           <button
             onClick={toggleDarkMode}
@@ -530,17 +592,18 @@ export function App() {
       {/* Main Content */}
       <main className="flex-1 min-w-0 px-4 py-6 sm:px-8 sm:py-8">
         <div className="mx-auto max-w-5xl">
-          {/* Quick 4-Subject Bar on Mobile */}
-          <div className="mb-5 grid grid-cols-2 sm:grid-cols-4 gap-1.5 lg:hidden">
-            {SUBJECT_ORDER.map((id) => {
+          {/* Quick 5-Subject Bar on Mobile (3 + 2 balanced) */}
+          <div className="mb-5 grid grid-cols-6 gap-1.5 lg:hidden">
+            {SUBJECT_ORDER.map((id, idx) => {
               const sm = SUBJECT_META[id];
               const Icon = sm.icon;
               const active = subject === id;
+              const span = idx < 3 ? 'col-span-2' : 'col-span-3';
               return (
                 <button
                   key={id}
                   onClick={() => switchSubject(id)}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition cursor-pointer ${
+                  className={`${span} inline-flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition cursor-pointer ${
                     active
                       ? sm.activeTab
                       : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
@@ -784,6 +847,66 @@ export function App() {
               )}
             </>
           )}
+
+          {/* ASD3 VIEWS */}
+          {subject === 'asd3' && (
+            <>
+              {section === 'home' && (
+                <Asd3HomeView
+                  onNavigate={navigate}
+                  onOpenModuleFiche={(id) => {
+                    setSelectedAsd3Module(id);
+                    setSection('fiches');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onStartQuizMode={(mode, filter = 'all') => {
+                    setAsd3QuizFilter(filter);
+                    setAsd3QuizMode(mode);
+                    setSection('quiz');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onOpenMemo={() => setAsd3MemoOpen(true)}
+                />
+              )}
+              {section === 'fiches' && (
+                <Asd3SheetsView
+                  selectedModule={selectedAsd3Module}
+                  onSelectModule={setSelectedAsd3Module}
+                  onStartModuleQuiz={(id) => {
+                    setAsd3QuizFilter(id);
+                    setAsd3QuizMode('qcm');
+                    setSection('quiz');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onOpenMemo={() => setAsd3MemoOpen(true)}
+                  onToggleCalc={() => setCalcOpen((v) => !v)}
+                />
+              )}
+              {section === 'exercices' && (
+                <Asd3ExercisesView
+                  onOpenModuleFiche={(id) => {
+                    setSelectedAsd3Module(id);
+                    setSection('fiches');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onOpenMemo={() => setAsd3MemoOpen(true)}
+                  onToggleCalc={() => setCalcOpen((v) => !v)}
+                />
+              )}
+              {section === 'flashcards' && (
+                <Asd3FlashcardsView onOpenMemo={() => setAsd3MemoOpen(true)} />
+              )}
+              {section === 'quiz' && (
+                <Asd3QuizSuiteView
+                  mode={asd3QuizMode}
+                  initialModuleFilter={asd3QuizFilter}
+                  onChangeMode={setAsd3QuizMode}
+                  onOpenMemo={() => setAsd3MemoOpen(true)}
+                  onToggleCalc={() => setCalcOpen((v) => !v)}
+                />
+              )}
+            </>
+          )}
         </div>
       </main>
 
@@ -791,6 +914,7 @@ export function App() {
       <TlpMemoDrawer open={tlpMemoOpen} onClose={() => setTlpMemoOpen(false)} />
       <Bd3MemoDrawer open={bd3MemoOpen} onClose={() => setBd3MemoOpen(false)} />
       <PfMemoDrawer open={pfMemoOpen} onClose={() => setPfMemoOpen(false)} />
+      <Asd3MemoDrawer open={asd3MemoOpen} onClose={() => setAsd3MemoOpen(false)} />
       <MiniCalculator open={calcOpen && showCalc} onClose={() => setCalcOpen(false)} />
     </div>
   );
