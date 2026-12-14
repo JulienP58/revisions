@@ -508,6 +508,30 @@ export const GL_TRUE_FALSE_ITEMS: GlTrueFalseItem[] = [
     isTrue: false,
     explanation: 'FAUX ! Cours 3 (slides 40–42, Nicolas Anquetil) : même sans bug, l’environnement, la législation, le matériel et les attentes clients évoluent (maintenance adaptative et perfective = ~75 % !).',
   },
+  {
+    id: 'gl-tf63',
+    moduleId: 'g4',
+    trapLabel: 'Copie défensive',
+    statement: 'En Java, déclarer tous les champs d’une classe `private final` et supprimer les setters suffit toujours à la rendre immuable, même si elle contient une `List` ou un tableau.',
+    isTrue: false,
+    explanation: 'FAUX ! Il faut aussi déclarer la classe `final` (non héritable) ET effectuer une copie défensive (ex. `List.copyOf`) sur tout champ qui référence un objet mutable, car `final` ne fige que la référence.',
+  },
+  {
+    id: 'gl-tf64',
+    moduleId: 'g4',
+    trapLabel: 'Mémoire · Immuables',
+    statement: 'Selon le tableau comparatif du TD 3.2, les objets immuables ont tendance à utiliser moins de mémoire que les objets mutables.',
+    isTrue: false,
+    explanation: 'FAUX ! C’est l’inverse : les objets mutables ont tendance à utiliser moins de mémoire (modification sur place), alors que les objets immuables créent plus d’instances temporaires (compensables par Flyweight).',
+  },
+  {
+    id: 'gl-tf65',
+    moduleId: 'g4',
+    trapLabel: 'MutableIntWrapper',
+    statement: 'Dans `MutableIntWrapper` (TD 3.2.2), la méthode `incrementAndGet()` exécute `return value++;` (renvoie l’ancienne valeur puis incrémente).',
+    isTrue: false,
+    explanation: 'FAUX ! `incrementAndGet()` incrémente PUIS renvoie (`return ++value;`). C’est `getAndIncrement()` qui renvoie l’ancienne valeur puis incrémente (`return value++;`).',
+  },
 ];
 
 export const GL_MATCH_DECKS: GlMatchDeck[] = [

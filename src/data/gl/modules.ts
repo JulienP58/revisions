@@ -42,10 +42,10 @@ export const GL_MODULES: GlModuleMeta[] = [
     number: 4,
     code: 'G4',
     td: '4.1, 4.4, 5.7–5.8 & TD 3.2–3.3',
-    title: 'Patrons de Création (Singleton Holder), Flyweight & Domaine UML↔Java',
-    shortTitle: 'Création & UML',
+    title: 'Patrons de Création, Flyweight, Classes Immuables/Muables & Domaine UML',
+    shortTitle: 'Création & Immuables',
     subtitle:
-      'Principes des patrons (Alexander, GoF), Factory Method, Abstract Factory, Singleton (4 avantages/4 inconvénients, classe Holder, Ruby/Scala/Groovy), Flyweight, Immuables & Risk UML↔JCF.',
+      'Principes des patrons (Alexander, GoF), Factory Method, Abstract Factory, Singleton (Holder, Ruby/Scala/Groovy), Flyweight, Classes immuables vs muables (String/StringBuilder, copie défensive, overflow) & Risk UML↔JCF.',
     accent: 'amber',
     hex: '#d97706',
   },

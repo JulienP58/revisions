@@ -44,7 +44,8 @@ const GL_TOC: Record<GlModuleId, { id: string; label: string }[]> = {
   g4: [
     { id: 'g4-principes', label: '01 · Fondamentaux Patrons' },
     { id: 'g4-creation', label: '02 · Factory, Singleton Holder & Flyweight' },
-    { id: 'g4-domaine', label: '03 · Immuables & Risk UML↔Java' },
+    { id: 'g4-immutabilite', label: '03 · Classes immuables & muables' },
+    { id: 'g4-domaine', label: '04 · Domaine Risk UML↔Java' },
   ],
   g5: [
     { id: 'g5-composite', label: '01 · Composite' },

@@ -1347,4 +1347,64 @@ LOG.finest("Really not important");`,
     explanation:
       'Slides 32–39 : 1) Mise en place → 2) Analyse du problème et de la modification → 3) Mise en œuvre (+ non-régression) → 4) Revue et acceptation → 5) Migration → 6) Retrait du service.',
   },
+  {
+    id: 'gl-q89',
+    moduleId: 'g4',
+    difficulty: 'facile',
+    question: 'Lorsqu’on exécute `String message = "In Java, String objects are "; message = message + "immutable";` (TD 3.2.1), que se passe-t-il en mémoire ?',
+    options: [
+      'Un nouvel objet String est créé et assigné à message ; le premier objet String est abandonné jusqu’au passage du Garbage Collector',
+      'Le premier objet String est modifié sur place sans aucune nouvelle allocation',
+      'Le code ne compile pas car une variable String est automatiquement final',
+      'Java convertit automatiquement message en StringBuilder mutable',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Page 165 du TD : `String` est immuable, donc `message` est d’abord assignée à un objet (ligne 1) puis à un tout nouvel objet (ligne 2), contrairement à `StringBuilder.append(...)` qui modifie l’instance en place.',
+  },
+  {
+    id: 'gl-q90',
+    moduleId: 'g4',
+    difficulty: 'moyen',
+    question: 'Pourquoi la première règle d’écriture d’une classe immuable en Java (TD p. 166) impose-t-elle de déclarer la classe `final` ?',
+    options: [
+      'Pour empêcher toute sous-classe d’hériter de la classe et d’y ajouter un état mutable ou des méthodes qui brisent l’immuabilité',
+      'Pour autoriser la classe à modifier ses champs privés depuis l’extérieur',
+      'Parce que Java interdit de déclarer des champs final dans une classe non final',
+      'Pour obliger la JVM à stocker toutes les instances dans la pile plutôt que dans le tas',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Si une classe censée être immuable peut être sous-classée, un client recevant ce type peut recevoir une sous-classe mutable qui viole le contrat d’immuabilité (par exemple en tant que clé de `Map`).',
+  },
+  {
+    id: 'gl-q91',
+    moduleId: 'g4',
+    difficulty: 'examen',
+    question: 'Une classe `public final class Basket` contient `private final List<String> items;` initialisé par `this.items = items;` et renvoyé directement par `getItems()`. Cette classe est-elle réellement immuable ?',
+    options: [
+      'Non : final fige la référence mais pas le contenu de la List, donc un appelant peut muter items via la référence d’origine ou getItems().add(...) ; il faut une copie défensive',
+      'Oui : dès que la classe est final et tous les champs sont private final, l’immuabilité profonde est garantie automatiquement',
+      'Oui : tant qu’il n’existe pas de méthode setItems(), personne ne peut modifier la liste',
+      'Non : uniquement parce que les chaînes String contenues dans la liste sont mutables',
+    ],
+    correctIndex: 0,
+    explanation:
+      'C’est le grand piège de l’immuabilité en Java : un champ `final` pointant vers un objet mutable (`List`, `Date`, tableau…) exige une copie défensive à l’entrée et à la sortie (ou `List.copyOf(items)`).',
+  },
+  {
+    id: 'gl-q92',
+    moduleId: 'g4',
+    difficulty: 'moyen',
+    question: 'Dans le TD 3.2 (`MutableIntWrapper` et `ImmutableInt`), avec `m = new MutableIntWrapper(8)` et `i = ImmutableInt.valueOf(1)`, quelles assertions sont VRAIES ?',
+    options: [
+      'm.getAndIncrement() renvoie 8 (puis m.get() vaut 9), tandis que i.add(valueOf(20)) renvoie 21 en laissant i.value() == 1',
+      'm.getAndIncrement() renvoie 9, et i.add(valueOf(20)) modifie i.value() à 21',
+      'm.incrementAndGet() renvoie 8, et i.add(valueOf(20)) retourne this',
+      'Les deux classes modifient leur champ value sur place pour économiser la mémoire',
+    ],
+    correctIndex: 0,
+    explanation:
+      '`getAndIncrement()` renvoie l’ancienne valeur puis incrémente (`value++`), tandis que `incrementAndGet()` fait `++value`. Sur `ImmutableInt`, `one.add(twenty)` renvoie une nouvelle instance `21` sans jamais altérer `one` (`one.value() == 1`).',
+  },
 ];

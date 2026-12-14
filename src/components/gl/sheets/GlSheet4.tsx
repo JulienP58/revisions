@@ -321,26 +321,307 @@ public final class FabriqueCaractere {
       />
     </WorkedExample>
 
-    {/* 03 : Mutables/Immuables & Domaine UML -> Java */}
+    {/* 03 : Classes immuables et classes muables (TD 3.2) */}
+    <SectionHeading
+      id="g4-immutabilite"
+      num="03"
+      title="Classes immuables et classes muables (TD 3.2)"
+      subtitle="Comprendre la différence fondamentale entre mutabilité et immuabilité en Java, leurs compromis mémoire/concurrence et les règles strictes pour les implémenter sans faille."
+    />
+
+    <CourseBlock title="Définitions : objets muables, objets immuables et classes-enveloppes (Wrappers)">
+      <p>
+        En programmation orientée objet, un <strong>objet muable</strong> (ou <em>mutable</em>) est un objet dont l’état
+        interne peut être modifié après sa création, grâce à des méthodes modificatrices telles que <code>set()</code>,{' '}
+        <code>append()</code>, <code>add()</code> ou <code>increment()</code>. À l’inverse, un{' '}
+        <strong>objet immuable</strong> (<em>immutable</em>) fige définitivement son état au moment de sa construction :
+        aucune opération ne peut le transformer sur place ; pour représenter une nouvelle valeur, on doit obligatoirement
+        produire une autre instance.
+      </p>
+      <p>
+        En Java, la grande majorité des objets sont mutables, à quelques exceptions notables du JDK : la classe{' '}
+        <code>String</code>, les classes <code>URL</code> et <code>File</code>, ainsi que les{' '}
+        <strong>classes-enveloppes</strong> (<em>Wrappers</em>) telles que <code>Integer</code>, <code>Byte</code>,{' '}
+        <code>Float</code>, <code>Double</code>, <code>Long</code>, <code>Boolean</code> ou <code>Character</code>. Par
+        définition, une <strong>classe-enveloppe (Wrapper)</strong> est une classe qui encapsule une donnée de type
+        primitif (comme <code>int</code> ou <code>char</code>) afin de pouvoir la manipuler comme un objet ordinaire
+        (dans une collection générique <code>List&lt;Integer&gt;</code>, par exemple).
+      </p>
+      <p>
+        L’exemple canonique du cours oppose <code>String</code> (immuable) à <code>StringBuilder</code> (mutable). Lors
+        d’une concaténation sur une <code>String</code>, la variable <code>message</code> change simplement de référence
+        pour pointer vers un <strong>tout nouvel objet</strong>, abandonnant l’ancienne chaîne en mémoire jusqu’au
+        passage du <strong>ramasse-miettes (Garbage Collector)</strong>. Avec <code>StringBuilder</code>, la variable{' '}
+        <code>builder</code> n’est affectée qu’une seule fois et chaque appel à <code>append()</code> modifie son tampon
+        interne sur place.
+      </p>
+    </CourseBlock>
+
+    <CodeBlock
+      label="Java — String (immuable) contre StringBuilder (mutable) (TD 3.2.1, p. 165)"
+      langColor="text-amber-200"
+      code={`// 1) Classe IMMUABLE : deux objets String distincts créés en mémoire
+String message = "In Java, String objects are ";
+message = message + "immutable"; // nouvel objet String ; l'ancien attend le Garbage Collector
+
+// 2) Classe MUABLE : un seul objet StringBuilder modifié sur place
+StringBuilder builder = new StringBuilder();
+builder.append("StringBuilder objects are ")
+       .append("mutable");       // aucune nouvelle affectation de la variable builder`}
+    />
+
+    <SheetTable
+      headers={['Critère de comparaison (TD p. 165)', 'Objets muables (mutables)', 'Objets immuables']}
+      rows={[
+        [
+          <strong>Évolution de l’état</strong>,
+          'Peuvent prendre n’importe quelle valeur ou changer d’état sans créer de nouvel objet.',
+          <Cloze active={cloze}>Ne peuvent jamais être modifiés après leur construction : toute opération retourne une nouvelle instance.</Cloze>,
+        ],
+        [
+          <strong>Méthodes exposées</strong>,
+          <span>Fournissent des méthodes de modification directe ou indirecte (<code>set()</code>, <code>append()</code>, <code>add()</code>…).</span>,
+          'Ne fournissent aucune méthode modificatrice (uniquement des accesseurs et des opérations sans effet de bord).',
+        ],
+        [
+          <strong>Sûreté multithread (Threads)</strong>,
+          'Peuvent ou non être sûrs pour les threads : un accès concurrent exige souvent une synchronisation explicite.',
+          <Cloze active={cloze}>Intrinsèquement sûrs pour les threads (<strong>thread-safe</strong>), car aucun thread ne peut altérer leur état partagé.</Cloze>,
+        ],
+        [
+          <strong>Utilisation comme clé de Map</strong>,
+          <Cloze active={cloze}><strong>À proscrire</strong> comme clé dans une <code>Map</code> (ou élément d’un <code>Set</code>) : si l’objet change après insertion, son <code>hashCode()</code> change et l’entrée devient introuvable.</Cloze>,
+          'Excellentes clés de Map et éléments de Set, car leur identité de valeur et leur code de hachage demeurent constants à vie.',
+        ],
+        [
+          <strong>Empreinte mémoire</strong>,
+          'Ont tendance à consommer moins de mémoire grâce aux modifications sur place (moins d’objets temporaires).',
+          'Allouent davantage d’objets temporaires (travail du Garbage Collector), mais permettent le partage d’instances via le patron Flyweight (ex. Integer.valueOf).',
+        ],
+      ]}
+    />
+
+    <div className="grid gap-4 lg:grid-cols-2">
+      <KeyPointsList
+        title="Règles strictes pour écrire une classe immuable en Java (TD p. 166)"
+        ordered
+        items={[
+          {
+            lead: 'Déclarer la classe final',
+            text: (
+              <span>
+                Écrire{' '}
+                <Cloze active={cloze}>
+                  <code>public final class MaClasse</code>
+                </Cloze>{' '}
+                empêche toute sous-classe d’hériter de la classe et d’y ajouter des champs mutables ou de redéfinir des
+                accesseurs pour contourner l’immuabilité.
+              </span>
+            ),
+          },
+          {
+            lead: 'Déclarer les champs intrinsèques private et final',
+            text: (
+              <span>
+                Tous les champs non transitoires sont déclarés{' '}
+                <Cloze active={cloze}>
+                  <code>private final</code>
+                </Cloze>{' '}
+                et initialisés exclusivement dans le constructeur : ils ne peuvent plus être réassignés par la suite.
+              </span>
+            ),
+          },
+          {
+            lead: 'Ne fournir aucune méthode modificatrice',
+            text: 'On supprime tout setter ; les méthodes de calcul (add, subtract, multiply, divide…) ne modifient jamais this et renvoient systématiquement une nouvelle instance (ou une instance partagée du cache).',
+          },
+          {
+            lead: 'Appliquer la copie défensive sur les champs mutables',
+            text: (
+              <span>
+                En Java, <code>final</code> interdit de réassigner la référence mais n’empêche pas de modifier le contenu
+                d’un objet mutable pointé (tableau, <code>List</code>, <code>Date</code>). Il faut donc copier l’objet
+                dans le constructeur et dans l’accesseur (ou exposer une vue immuable comme <code>List.copyOf</code>).
+              </span>
+            ),
+          },
+        ]}
+      />
+
+      <KeyPointsList
+        title="Règles pour écrire une classe muable et éviter les pièges (TD 3.2.2–3.2.3)"
+        items={[
+          {
+            lead: 'Principe d’une classe muable',
+            text: 'Elle expose des méthodes capables de modifier la valeur de ses champs, soit directement (set, increment, decrement), soit indirectement (add, subtract, multiply, divide qui modifient this sur place et renvoient this pour le chaînage).',
+          },
+          {
+            lead: 'Distinguer pré- et post-incrémentation',
+            text: (
+              <span>
+                Dans <code>MutableIntWrapper</code>, <code>incrementAndGet()</code> effectue{' '}
+                <Cloze active={cloze}>
+                  <code>return ++value;</code>
+                </Cloze>{' '}
+                (incrémente puis renvoie la nouvelle valeur), tandis que <code>getAndIncrement()</code> effectue{' '}
+                <Cloze active={cloze}>
+                  <code>return value++;</code>
+                </Cloze>{' '}
+                (renvoie l’ancienne valeur puis incrémente).
+              </span>
+            ),
+          },
+          {
+            lead: 'Protéger ImmutableInt contre null et overflow',
+            text: (
+              <span>
+                Vérifier à la fois <code>Objects.requireNonNull(other)</code> et{' '}
+                <code>Objects.requireNonNull(other.value())</code>, puis utiliser <code>Math.addExact</code>,{' '}
+                <code>Math.subtractExact</code> et <code>Math.multiplyExact</code> (qui lèvent{' '}
+                <code>ArithmeticException</code> au lieu de déborder silencieusement) — sans oublier le cas{' '}
+                <code>Integer.MIN_VALUE / -1</code> ou le passage à <code>BigInteger</code>.
+              </span>
+            ),
+          },
+          {
+            lead: 'Note Java moderne (record)',
+            text: (
+              <span>
+                Depuis Java 16, le mot-clé <code>record</code> (par exemple <code>public record Point(int x, int y) &#123;&#125;</code>)
+                génère automatiquement une classe <code>final</code> aux champs <code>private final</code> avec
+                accesseurs, <code>equals</code>, <code>hashCode</code> et <code>toString</code>.
+              </span>
+            ),
+          },
+        ]}
+      />
+    </div>
+
+    <Callout type="trap" title="Piège classique d’examen : « private final List<String> tags » ne suffit PAS !">
+      <p>
+        Déclarer <code>private final List&lt;String&gt; tags;</code> empêche uniquement de réécrire{' '}
+        <code>this.tags = autreListe;</code>. Si le constructeur conserve directement la liste passée par l’appelant ou
+        si <code>getTags()</code> renvoie <code>this.tags</code> sans protection, un client extérieur peut exécuter{' '}
+        <code>obj.getTags().add("pirate")</code> et <strong>muter l’état interne de l’objet prétendument immuable</strong>.
+        La parade obligatoire est la <strong>copie défensive</strong> (<code>this.tags = List.copyOf(tags);</code> ou{' '}
+        <code>Collections.unmodifiableList(new ArrayList&lt;&gt;(tags))</code>).
+      </p>
+    </Callout>
+
+    <WorkedExample
+      tag="TD 3.2.2 à 3.2.4"
+      title="Comparer côte à côte MutableIntWrapper et ImmutableInt (avec cache Flyweight)"
+      prompt={
+        <p>
+          Comparer le comportement de <code>eight.add(fifteen)</code> sur la classe muable{' '}
+          <code>MutableIntWrapper</code> avec celui de <code>one.add(twenty)</code> sur la classe immuable{' '}
+          <code>ImmutableInt</code>, en intégrant les gardes contre <code>null</code>, la prévention de l’overflow et
+          l’optimisation Flyweight <code>valueOf(int)</code> sur <code>0..255</code>.
+        </p>
+      }
+    >
+      <CodeBlock
+        label="MutableIntWrapper (muable) vs ImmutableInt (immuable + Flyweight 0..255)"
+        langColor="text-amber-200"
+        code={`// 1) Classe MUABLE : modifie this.value sur place et retourne this
+public class MutableIntWrapper implements MutableInt {
+    private int value;
+    public MutableIntWrapper(int initialValue) { this.value = initialValue; }
+    @Override public int get() { return value; }
+    @Override public void set(int newValue) { this.value = newValue; }
+    @Override public MutableInt add(MutableInt other) {
+        Objects.requireNonNull(other, "other must not be null");
+        this.value += other.get(); // modifie l'instance existante !
+        return this;
+    }
+    @Override public int incrementAndGet() { return ++value; }
+    @Override public int getAndIncrement() { return value++; }
+}
+// Usage : eight.add(fifteen);  =>  eight.get() == 23
+
+// 2) Classe IMMUABLE : final, champ private final, aucune mutation + cache Flyweight 0..255
+public final class ImmutableInt implements Immutable<Integer> {
+    private static final ImmutableInt[] CACHE = new ImmutableInt[256];
+    static { for (int i = 0; i < CACHE.length; i++) CACHE[i] = new ImmutableInt(i); }
+
+    private final int value;
+    private ImmutableInt(int value) { this.value = value; } // constructeur privé
+
+    public static ImmutableInt valueOf(int val) {
+        return (val >= 0 && val < CACHE.length) ? CACHE[val] : new ImmutableInt(val);
+    }
+    @Override public Immutable<Integer> add(Immutable<Integer> other) {
+        Objects.requireNonNull(other);
+        int otherVal = Objects.requireNonNull(other.value());
+        return ImmutableInt.valueOf(Math.addExact(this.value, otherVal)); // nouvelle instance (ou cache)
+    }
+    @Override public Integer value() { return value; }
+}
+// Usage : Immutable<Integer> res = one.add(twenty);  =>  res.value() == 21 ET one.value() == 1`}
+      />
+    </WorkedExample>
+
+    <MiniExercise
+      title="Auditer une classe prétendument immuable (3 bugs classiques)"
+      prompt={
+        <div className="space-y-1.5">
+          <p>
+            Un étudiant propose la classe ci-dessous en affirmant qu’elle est immuable et sûre. Relevez{' '}
+            <strong>trois défauts majeurs</strong> qui brisent son immuabilité ou sa robustesse :
+          </p>
+          <CodeBlock
+            code={`public class ImmutableNote {
+    private final String title;
+    private final List<String> tags;
+    private final int score;
+    public ImmutableNote(String title, List<String> tags, int score) {
+        this.title = title; this.tags = tags; this.score = score;
+    }
+    public List<String> getTags() { return tags; }
+    public ImmutableNote addScore(int delta) { return new ImmutableNote(title, tags, score + delta); }
+}`}
+            langColor="text-rose-200"
+          />
+        </div>
+      }
+      solution={
+        <ol className="list-decimal pl-5 space-y-1.5">
+          <li>
+            <strong>Classe non <code>final</code> :</strong> une sous-classe pourrait hériter de{' '}
+            <code>ImmutableNote</code>, ajouter des champs mutables ou redéfinir <code>getTags()</code>. Il faut écrire{' '}
+            <code>public final class ImmutableNote</code>.
+          </li>
+          <li>
+            <strong>Absence de copie défensive sur <code>tags</code> :</strong> <code>tags</code> étant une{' '}
+            <code>List</code> mutable, l’appelant peut modifier la liste d’origine après construction ou exécuter{' '}
+            <code>note.getTags().clear()</code>. Il faut stocker <code>this.tags = List.copyOf(tags);</code> (qui vérifie
+            en plus que ni la liste ni ses éléments ne sont <code>null</code>).
+          </li>
+          <li>
+            <strong>Pas de garde contre <code>null</code> ni contre l’overflow :</strong> il faut vérifier{' '}
+            <code>Objects.requireNonNull(title)</code> dans le constructeur et remplacer <code>score + delta</code> par{' '}
+            <code>Math.addExact(score, delta)</code> afin d’éviter un dépassement de capacité silencieux.
+          </li>
+        </ol>
+      }
+    />
+
+    {/* 04 : Domaine UML -> Java (Risk) */}
     <SectionHeading
       id="g4-domaine"
-      num="03"
-      title="Objets immuables et traduction d’un modèle du domaine UML vers Java"
-      subtitle="Concevoir des classes immuables fiables, choisir la bonne collection JCF et préserver l’intégrité référentielle (TD 3.2 et 3.3)."
+      num="04"
+      title="Traduction d’un modèle du domaine UML vers Java (Risk — TD 3.3)"
+      subtitle="Choisir la bonne collection JCF selon {unique, ordered} et préserver l’intégrité référentielle des associations bidirectionnelles."
     />
 
     <CourseBlock title="Passer rigoureusement d’un diagramme de classes UML au code Java">
       <p>
         Lorsque l’on implémente un modèle de domaine comme le jeu <strong>Risk</strong>, chaque détail du diagramme UML
         (type des attributs, multiplicités, contraintes d’unicité et d’ordre, associations bidirectionnelles) impose des
-        choix précis en Java.
-      </p>
-      <p>
-        En particulier, pour les types de valeurs (comme un entier borné ou une chaîne de caractères), on privilégie
-        l’<strong>immuabilité</strong> : une classe déclarée <code>final</code> dont tous les champs sont{' '}
-        <code>private final</code> et sans mutateur est automatiquement sûre en environnement multithread et constitue
-        une clé fiable pour les tables de hachage (<code>HashMap</code> / <code>HashSet</code>), contrairement à un
-        objet mutable dont le code de hachage pourrait changer après insertion.
+        choix précis en Java. Contrairement aux objets techniques dont la durée de vie s’arrête avec le processus, les
+        entités du domaine (super-classe <code>Any</code>) doivent porter un identifiant métier explicite (<code>long id</code>{' '}
+        ou UUID) attribué par une <code>Factory</code> en Singleton afin de rester identifiables en base de données ou sur
+        le réseau.
       </p>
     </CourseBlock>
 

@@ -743,4 +743,28 @@ d.display(ga); d.display(gb); d.display(s);`,
     answer:
       '1) Mise en place du processus.\n2) Analyse du problème et de la modification (reproduire via test TDD, classer, estimer, autoriser).\n3) Mise en œuvre de la modification (+ tests de non-régression).\n4) Revue et acceptation de la maintenance (QA).\n5) Migration (planifier, parallèle, conversion données, sauvegarde, informer).\n6) Retrait du service (fin de vie, archiver).',
   },
+  {
+    id: 'gl-f89',
+    moduleId: 'g4',
+    tag: 'Muable vs Immuable',
+    question: 'Qu’est-ce qu’une classe-enveloppe (Wrapper), quels objets du JDK sont immuables, et que se passe-t-il en mémoire entre `String` et `StringBuilder` ?',
+    answer:
+      '• Classe-enveloppe (Wrapper) : classe qui encapsule une donnée de type primitif (`int`, `char`…) pour la manipuler comme un objet ordinaire (`Integer`, `Byte`, `Float`, `Character`…).\n• Exceptions immuables du JDK : `String`, `URL`, `File` et les Wrappers primitifs.\n• `String` vs `StringBuilder` : `message = message + "immutable"` crée un 2e objet `String` (l’ancien attend le Garbage Collector), tandis que `builder.append(...)` modifie le même objet `StringBuilder` sur place.',
+  },
+  {
+    id: 'gl-f90',
+    moduleId: 'g4',
+    tag: '5 Différences (TD 3.2)',
+    question: 'Quelles sont les 5 différences clés entre objets muables et objets immuables (Tableau TD p. 165) ?',
+    answer:
+      '1) État : modifiable sur place vs figé après création.\n2) Méthodes : exposent des mutateurs (`set`, `append`, `add`) vs aucune méthode modificatrice.\n3) Threads : pas forcément thread-safe vs intrinsèquement thread-safe.\n4) Clés de `Map` : à proscrire (hashCode peut changer) vs excellentes clés de `Map`.\n5) Mémoire : consomment en général moins de mémoire vs plus d’allocations temporaires (compensables par Flyweight).',
+  },
+  {
+    id: 'gl-f91',
+    moduleId: 'g4',
+    tag: 'Copie défensive & ++',
+    question: 'Pourquoi `private final List<String> tags` ne garantit-il pas l’immuabilité, et quelle différence entre `incrementAndGet()` et `getAndIncrement()` ?',
+    answer:
+      '• Copie défensive : `final` interdit uniquement de réassigner la référence `tags`, pas de modifier le contenu de la liste (`tags.add(...)`) ! Il faut copier défensivement dans le constructeur et l’accesseur (ex. `List.copyOf(tags)`).\n• `MutableIntWrapper` : `incrementAndGet()` fait `return ++value;` (incrémente PUIS renvoie), tandis que `getAndIncrement()` fait `return value++;` (renvoie PUIS incrémente).',
+  },
 ];

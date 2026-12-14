@@ -707,6 +707,40 @@ public static Singleton getInstance() { return Holder.instance; }`,
     ],
     explanation: 'Tableau 27 du TD : `unique` élimine les doublons (`Set`), `ordered` impose un ordre (`List` ou `LinkedHashSet`/`SortedSet`).',
   },
+  {
+    id: 'pc-gl-21',
+    subject: 'gl',
+    category: 'Coding & Tests',
+    tag: 'Classe immuable',
+    prompt: 'Quelles règles imposent d’écrire une vraie classe immuable en Java (TD 3.2) et quel piège pose un champ `private final List<T>` ?',
+    answer: 'Classe `final` + champs intrinsèques `private final` + aucun mutateur + copie défensive (`List.copyOf`) pour tout champ mutable',
+    answerCode: `public final class ImmutableNote {
+    private final List<String> tags;
+    public ImmutableNote(List<String> tags) {
+        this.tags = List.copyOf(tags); // copie défensive obligatoire !
+    }
+}`,
+    distractors: [
+      'Il suffit de mettre tous les champs en `private` sans `final` ni copie défensive',
+      'La classe doit être `abstract` avec des champs `protected` et des setters privés',
+      'Le mot-clé `final` sur une `List` empêche automatiquement d’appeler `list.add(...)`',
+    ],
+    explanation: '`final` sur la classe interdit l’héritage mutable ; `final` sur un champ empêche la réassignation de la référence, mais pas la mutation de l’objet pointé (d’où la copie défensive).',
+  },
+  {
+    id: 'pc-gl-22',
+    subject: 'gl',
+    category: 'Coding & Tests',
+    tag: 'Muable vs Immuable',
+    prompt: 'Quelles sont les différences clés entre objets muables (`StringBuilder`) et immuables (`String`, Wrappers) pour les threads, les clés de `Map` et la mémoire ?',
+    answer: 'Immuables : thread-safe + bonnes clés de `Map` (hashCode constant) + plus d’allocations (compensables par Flyweight) · Muables : modifiés sur place, moins de mémoire, interdits comme clés de `Map`',
+    distractors: [
+      'Muables : toujours thread-safe et idéaux comme clés de `Map` · Immuables : modifiés sur place',
+      'Immuables : toujours moins gourmands en mémoire · Muables : interdits dans les `ArrayList`',
+      '`String` est mutable et `StringBuilder` est immuable en Java',
+    ],
+    explanation: 'Tableau TD 3.2.1 (p. 165) : modifier un objet mutable inséré comme clé dans une `HashMap` corrompt sa recherche ; penser aussi à `Math.addExact` / `subtractExact` / `multiplyExact` contre les overflows sur `ImmutableInt`.',
+  },
 
   /* =========================================================================
      ARCHI L3 — 20 DRILLS PAR COEUR

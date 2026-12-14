@@ -121,15 +121,33 @@ public Money add(Money amount) { return amount.addMoneyBag(this); }`,
   },
   {
     tab: 'behav-uml',
-    title: 'Conception par le domaine : Immuabilité, UML ↔ JCF & Bidirectionnel',
-    tag: 'TD 3.2 & 3.3',
+    title: 'Classes immuables et classes muables (TD 3.2)',
+    tag: 'TD 3.2 · p. 165–168',
+    code: `// Classe immuable : final + champs private final + copie défensive + Math.addExact
+public final class ImmutableInt implements Immutable<Integer> {
+    private final int value;
+    public Immutable<Integer> add(Immutable<Integer> other) {
+        return ImmutableInt.valueOf(Math.addExact(this.value, Objects.requireNonNull(other.value())));
+    }
+}`,
     points: [
-      'Classe immuable : on la déclare final avec des champs private final et sans méthode mutatrice ; elle est naturellement sûre en multithread et fiable comme clé de Map (penser à Math.addExact contre les débordements).',
+      'Définitions : un objet muable (StringBuilder, ArrayList, MutableIntWrapper) peut être modifié après création via set(), append() ou add() ; un objet immuable (String, URL, File, Integer, Byte, Float, Character) ne change jamais d’état et crée une nouvelle instance à chaque opération.',
+      'Les 5 différences clés (p. 165) : état modifiable vs figé ; méthodes modificatrices vs aucune ; thread-safety non garantie vs intrinsèquement thread-safe ; interdit comme clé de Map vs excellente clé de Map ; généralement moins de mémoire sur place vs plus d’objets temporaires (compensable par Flyweight).',
+      'Règles d’écriture d’une classe immuable : déclarer la classe final (non héritable), tous les champs intrinsèques private final, aucun setter, et pratiquer une copie défensive (List.copyOf) si un champ référence un objet mutable.',
+      'Pièges TD 3.2 : distinguer incrementAndGet() (++value) de getAndIncrement() (value++), vérifier other et other.value() contre null, et utiliser Math.addExact / subtractExact / multiplyExact (+ cas Integer.MIN_VALUE / -1) contre les dépassements silencieux.',
+    ],
+    keywords: 'immuable muable mutable immutable string stringbuilder wrapper classe enveloppe final copie defensive map hashcode thread-safe overflow addexact incrementandget',
+  },
+  {
+    tab: 'behav-uml',
+    title: 'Conception par le domaine : UML ↔ JCF & Associations bidirectionnelles',
+    tag: 'TD 3.3',
+    points: [
       'Correspondance UML → Java JCF : {unique, unordered} devient Set<T> (HashSet) ; {unique, ordered} devient LinkedHashSet<T> ou SortedSet<T> ; {nonunique, ordered} devient List<T> ; {nonunique, unordered} devient Collection<T>.',
       'Visibilités UML : - signifie private, + signifie public, # signifie protected et ~ signifie visibilité paquet.',
       'Associations bidirectionnelles (Game ↔ Player, Player ↔ SecretMission) : il faut toujours rompre les anciens liens des deux côtés, puis mettre à jour les deux sens via des méthodes internes basic* afin d’éviter toute récursion infinie.',
     ],
-    keywords: 'uml java jcf set list collection unique ordered immuable mutable bidirectionnel integrite referentielle any wrapper',
+    keywords: 'uml java jcf set list collection unique ordered bidirectionnel integrite referentielle any wrapper',
   },
   {
     tab: 'evolution',
