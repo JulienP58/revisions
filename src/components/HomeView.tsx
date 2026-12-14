@@ -5,6 +5,7 @@ import {
   Brain,
   ClipboardCheck,
   Code2,
+  ExternalLink,
   Flame,
   GraduationCap,
   Layers,
@@ -75,6 +76,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <Zap className="h-4 w-4 text-emerald-500" />
                 Générateur Infini
               </button>
+              <a
+                href="./archi-express.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/35 bg-cyan-500/10 px-4 py-2.5 text-sm font-semibold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-500/15 transition"
+              >
+                <ExternalLink className="h-4 w-4" />
+                Archi Express + Labs (60 QCM)
+              </a>
             </div>
           </div>
 
