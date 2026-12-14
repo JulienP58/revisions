@@ -37,6 +37,49 @@ export const SectionHeading: React.FC<{
   </div>
 );
 
+export const CourseBlock: React.FC<{
+  title?: string;
+  children: React.ReactNode;
+}> = ({ title, children }) => (
+  <div className="space-y-3 text-sm sm:text-[15px] text-zinc-700 dark:text-zinc-300 leading-7">
+    {title && (
+      <h4 className="font-display text-sm sm:text-base font-bold text-zinc-950 dark:text-white tracking-tight">
+        {title}
+      </h4>
+    )}
+    <div className="space-y-2.5">{children}</div>
+  </div>
+);
+
+export const KeyPointsList: React.FC<{
+  title: string;
+  ordered?: boolean;
+  items: { lead?: string; text: React.ReactNode }[];
+}> = ({ title, ordered = false, items }) => {
+  const ListTag = ordered ? 'ol' : 'ul';
+  return (
+    <div className="rounded-xl border border-zinc-200/85 dark:border-zinc-800 bg-zinc-50/65 dark:bg-zinc-900/50 p-4 sm:p-5 space-y-2.5">
+      <h4 className="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-800 dark:text-zinc-200">
+        {title}
+      </h4>
+      <ListTag
+        className={`${
+          ordered ? 'list-decimal' : 'list-disc'
+        } pl-5 space-y-2 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed`}
+      >
+        {items.map((item, idx) => (
+          <li key={idx}>
+            {item.lead && (
+              <strong className="text-zinc-950 dark:text-white">{item.lead} : </strong>
+            )}
+            {item.text}
+          </li>
+        ))}
+      </ListTag>
+    </div>
+  );
+};
+
 export const FormulaCard: React.FC<{
   title: string;
   tex: string;

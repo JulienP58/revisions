@@ -2,6 +2,8 @@ import React from 'react';
 import {
   Callout,
   CodeBlock,
+  CourseBlock,
+  KeyPointsList,
   MiniExercise,
   SectionHeading,
   SheetTable,
@@ -10,9 +12,9 @@ import {
 import { Cloze } from '../../Cloze';
 
 const MatrixRefactorSvg: React.FC = () => (
-  <div className="rounded-2xl border border-fuchsia-200/80 dark:border-slate-800 bg-white dark:bg-slate-950/70 p-4 overflow-x-auto">
+  <div className="rounded-xl border border-zinc-200/85 dark:border-zinc-800 bg-white dark:bg-zinc-950/70 p-4 overflow-x-auto">
     <p className="text-[11px] font-bold uppercase tracking-wider text-fuchsia-700 dark:text-fuchsia-400 mb-2">
-      Refactoring structurel (Slide 6) — De l’héritage rigide `Matrix extends Array` à la composition `MatrixRep`
+      Refactoring structurel (Slide 6) — De l’héritage rigide Matrix extends Array à la composition MatrixRep
     </p>
     <svg viewBox="0 0 640 190" className="w-full max-w-2xl mx-auto h-auto">
       {/* BEFORE */}
@@ -69,60 +71,70 @@ export const GlSheet3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
     <SectionHeading
       id="g3-ops"
       num="01"
-      title="Évolution logicielle, Définition & Catalogue d’Opérations"
-      subtitle="Fred Brooks : « Faites croître le logiciel, ne le construisez pas » · Prototype → Expand → Consolidate."
+      title="Définition du refactoring, filet de sécurité et catalogue d’opérations"
+      subtitle="Fred Brooks : « Faites croître le logiciel, ne le construisez pas » — cycle Prototype, Expand et Consolidate."
     />
 
-    <Callout type="exam" title="Définition fondamentale & Filet de sécurité (Slides 4, 10, 40)">
+    <CourseBlock title="Pourquoi et comment refactoriser un logiciel en toute sécurité ?">
       <p>
-        Un <strong>refactoring</strong> est une transformation source-à-source qui améliore la conception interne tout
-        en{' '}
+        Un logiciel vivant évolue en permanence en alternant trois phases : on prototype une nouvelle fonctionnalité
+        (<em>Prototype</em>), on l’étend aux cas réels (<em>Expand</em>), puis on nettoie la structure interne
+        (<em>Consolidate</em>). C’est durant cette phase de consolidation qu’intervient le <strong>refactoring</strong>{' '}
+        (réusinage de code).
+      </p>
+      <p>
+        Un refactoring est une transformation source-à-source qui améliore la lisibilité, la modularité ou la
+        maintenabilité d’un programme tout en{' '}
         <Cloze active={cloze}>
-          <strong>préservant le comportement visible</strong>
-        </Cloze>{' '}
-        (et donc <strong>préserve aussi les bugs existants</strong> !).
+          <strong>préservant strictement son comportement observable</strong>
+        </Cloze>
+        . Attention à la conséquence directe de cette définition : un refactoring <strong>préserve aussi les bugs
+        existants</strong> ! Pour vérifier qu’aucune régression n’a été introduite, les opérations sont protégées par
+        des <strong>préconditions</strong> formelles et une suite de <strong>tests automatisés</strong> (JUnit, TestNG)
+        doit réussir avant et après chaque transformation.
       </p>
-      <p>
-        • Les opérations sont <strong>composables</strong> et protégées par des <strong>préconditions</strong>.<br />
-        • Les <strong>tests automatisés</strong> (JUnit, TestNG) doivent réussir <strong>AVANT et APRÈS</strong> chaque
-        refactoring.
-      </p>
-    </Callout>
+    </CourseBlock>
 
     <MatrixRefactorSvg />
 
     <SheetTable
-      headers={['Famille d’opérations', 'Exemples exacts du cours', 'Précondition / Détail clé']}
+      headers={['Famille d’opérations', 'Exemples vus en cours', 'Préconditions et règles à vérifier']}
       rows={[
         [
-          <strong>Ajouter / Supprimer</strong>,
-          'Add/Delete classe, attribut, méthode (instance ou statique)',
-          <Cloze active={cloze}>Supprimer : entité non utilisée ; Ajouter : pas de collision ni de masquage</Cloze>,
+          <strong>Ajouter ou supprimer</strong>,
+          'Ajouter ou supprimer une classe, un attribut ou une méthode (d’instance ou statique).',
+          <Cloze active={cloze}>
+            Pour supprimer, l’entité ne doit être référencée nulle part ; pour ajouter, son nom ne doit provoquer ni
+            collision ni masquage d’un membre hérité.
+          </Cloze>,
         ],
         [
-          <strong>Renommer / Signature</strong>,
-          'Renommer variable/champ/classe/méthode ; permuter/ajouter/retirer paramètres',
-          'Mettre à jour tous les sites d’appel et vérifier l’absence d’ambiguïté.',
+          <strong>Renommer ou modifier la signature</strong>,
+          'Renommer une variable, un champ, une classe ou une méthode ; permuter, ajouter ou retirer des paramètres.',
+          'Il faut mettre à jour tous les sites d’appel et vérifier qu’aucune ambiguïté de surcharge ou capture de variable n’apparaît.',
         ],
         [
-          <strong>Hiérarchie (Push up / Pull down)</strong>,
-          'Push up (généraliser vers super-classe) · Pull down (spécialiser vers sous-classes)',
-          <Cloze active={cloze}>Push up : accès/visibilité + classes sœurs ; Pull down : plus utilisé dans la mère</Cloze>,
+          <strong>Hiérarchie (Push Up / Pull Down)</strong>,
+          'Remonter un membre vers une super-classe (Push Up) ou le descendre vers les sous-classes (Pull Down).',
+          <Cloze active={cloze}>
+            Pour Push Up, tous les accès doivent rester visibles depuis la super-classe sans conflit avec les classes
+            sœurs ; pour Pull Down, la super-classe et ses clients ne doivent plus utiliser ce membre.
+          </Cloze>,
         ],
         [
           <strong>Déplacer (Move)</strong>,
-          'Déplacer attribut/méthode de C vers D',
-          'Souvent via une méthode de délégation `public void check() { d.check(); }` dans C.',
+          'Déplacer un attribut ou une méthode d’une classe C vers une classe D.',
+          'On conserve souvent une méthode de délégation dans C (public void check() { d.check(); }) afin de ne pas casser les clients existants.',
         ],
         [
-          <strong>Intra-méthode</strong>,
-          'Extract Method · Extract Variable · Inline Method · Inline Variable',
-          'Briques de base de la Méthode Composée (TD 3.5.1).',
+          <strong>Transformations intra-méthode</strong>,
+          'Extract Method, Extract Variable, Inline Method et Inline Variable.',
+          'Ce sont les briques élémentaires qui permettent de construire une Méthode Composée (TD 3.5.1).',
         ],
         [
-          <strong>Composites &amp; Création</strong>,
-          'Encapsuler un attribut · Extraire interface/classe interne · Créer Template Method · Introduire Factory Method',
-          'Composition de refactorings élémentaires.',
+          <strong>Refactorings composites</strong>,
+          'Encapsuler un attribut, extraire une interface, créer un Template Method ou introduire une Factory Method.',
+          'Ils s’obtiennent en composant plusieurs opérations élémentaires préservant chacune le comportement.',
         ],
       ]}
     />
@@ -131,50 +143,79 @@ export const GlSheet3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
     <SectionHeading
       id="g3-variabilite"
       num="02"
-      title="Quand refactoriser (5 stratégies) & Tableau Variabilité → Patrons"
-      subtitle="Séparer ce qui change de ce qui ne change pas (Slide 26 à connaître par cœur !)."
+      title="Les 5 stratégies de refactoring et le tableau Variabilité → Patrons"
+      subtitle="Savoir à quel moment refactoriser et quel patron introduire pour isoler ce qui varie."
     />
 
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-1.5">
-      <p className="font-bold text-slate-900 dark:text-white">Les 5 stratégies pendant l’évolution (Slides 21–24)</p>
-      <ol className="list-decimal pl-5 space-y-1">
-        <li><strong>Étendre, puis refactoriser</strong> : copier une classe/méthode similaire, la faire fonctionner, puis éliminer la redondance.</li>
-        <li><strong>Refactoriser pour étendre</strong> : préparer la conception quand le changement semble trop complexe, puis implémenter.</li>
-        <li><strong>Déboguer, puis refactoriser</strong> : corriger le bug puis clarifier (assertions, Extract Method, constantes pour nombres magiques).</li>
-        <li><strong>Refactoriser pour déboguer</strong> : simplifier d’abord un code complexe (le bug reste présent !) puis le localiser.</li>
-        <li><strong>Refactoriser pour comprendre</strong> : scinder longues méthodes, nommer constantes/variables, <em>sans se soucier des performances</em>.</li>
-      </ol>
-    </div>
+    <CourseBlock title="Isoler ce qui varie de ce qui reste stable">
+      <p>
+        Refactoriser ne se fait pas seulement une fois le projet terminé : c’est une discipline intégrée au travail
+        quotidien. Le cours identifie cinq stratégies complémentaires selon que l’on cherche à ajouter une
+        fonctionnalité, corriger une anomalie ou simplement comprendre un code ancien.
+      </p>
+    </CourseBlock>
+
+    <KeyPointsList
+      title="Les 5 stratégies de refactoring pendant l’évolution (Slides 21–24)"
+      ordered
+      items={[
+        {
+          lead: 'Étendre, puis refactoriser',
+          text: 'On copie d’abord une classe ou une méthode proche, on la fait fonctionner avec ses tests, puis on factorise immédiatement la duplication introduite.',
+        },
+        {
+          lead: 'Refactoriser pour étendre',
+          text: 'Lorsque le code existant est trop rigide pour accueillir la nouvelle fonctionnalité, on réorganise d’abord l’architecture, puis on implémente l’extension proprement.',
+        },
+        {
+          lead: 'Déboguer, puis refactoriser',
+          text: 'On corrige d’abord le défaut identifié, puis on clarifie la zone touchée en ajoutant des assertions, en nommant les nombres magiques et en extrayant des méthodes.',
+        },
+        {
+          lead: 'Refactoriser pour déboguer',
+          text: 'Face à un code très confus, on commence par le simplifier (tout en sachant que le bug demeure présent) afin de rendre la cause de l’erreur évidente.',
+        },
+        {
+          lead: 'Refactoriser pour comprendre',
+          text: 'On découpe les longues méthodes et l’on renomme les variables obscures dans le seul but de saisir la logique métier, sans se préoccuper des performances dans un premier temps.',
+        },
+      ]}
+    />
 
     <SheetTable
-      headers={['Point de variabilité', 'Patron(s) de conception associé(s) (Slide 26)']}
+      headers={['Point de variabilité dans le système', 'Patron(s) de conception à introduire (Slide 26)']}
       rows={[
-        ['Algorithmes', <Cloze active={cloze}><strong>Strategy, Visitor</strong></Cloze>],
-        ['Actions', <Cloze active={cloze}><strong>Command</strong></Cloze>],
-        ['Implémentation', <Cloze active={cloze}><strong>Bridge</strong></Cloze>],
-        ['Réaction au changement', <Cloze active={cloze}><strong>Observer</strong></Cloze>],
-        ['Interactions entre objets', <Cloze active={cloze}><strong>Mediator</strong></Cloze>],
-        ['Objet créé', <Cloze active={cloze}><strong>Factory Method, Abstract Factory, Prototype</strong></Cloze>],
-        ['Structure créée', <Cloze active={cloze}><strong>Builder</strong></Cloze>],
-        ['Algorithme de parcours', <Cloze active={cloze}><strong>Iterator</strong></Cloze>],
-        ['Interfaces d’objet', <Cloze active={cloze}><strong>Adapter</strong></Cloze>],
-        ['Comportement d’objet', <Cloze active={cloze}><strong>Decorator, State</strong></Cloze>],
+        ['Algorithmes interchangeables', <Cloze active={cloze}><strong>Strategy, Visitor</strong></Cloze>],
+        ['Actions ou requêtes à déclencher', <Cloze active={cloze}><strong>Command</strong></Cloze>],
+        ['Implémentation indépendante de l’abstraction', <Cloze active={cloze}><strong>Bridge</strong></Cloze>],
+        ['Réaction automatique au changement d’état', <Cloze active={cloze}><strong>Observer</strong></Cloze>],
+        ['Interactions complexes entre plusieurs objets', <Cloze active={cloze}><strong>Mediator</strong></Cloze>],
+        ['Type concret de l’objet créé', <Cloze active={cloze}><strong>Factory Method, Abstract Factory, Prototype</strong></Cloze>],
+        ['Structure complexe construite étape par étape', <Cloze active={cloze}><strong>Builder</strong></Cloze>],
+        ['Algorithme de parcours d’une collection', <Cloze active={cloze}><strong>Iterator</strong></Cloze>],
+        ['Interfaces incompatibles entre objets', <Cloze active={cloze}><strong>Adapter</strong></Cloze>],
+        ['Comportement dynamique d’un objet', <Cloze active={cloze}><strong>Decorator, State</strong></Cloze>],
       ]}
     />
 
     <WorkedExample
-      title="Introduire la variabilité d’un algorithme : Client.writeAsciiOn → WriteStrategy"
-      prompt="La classe `Client` possède `writeAsciiOn(OutputStream o)`. On veut désormais supporter HTML, XML, JSON sans polluer `Client`."
+      title="Introduire une stratégie : transformer Client.writeAsciiOn en WriteStrategy"
+      prompt={
+        <p>
+          La classe <code>Client</code> possède une méthode <code>writeAsciiOn(OutputStream o)</code>. On souhaite
+          désormais supporter HTML, XML et JSON sans alourdir la classe <code>Client</code>.
+        </p>
+      }
     >
       <p>
-        1) Créer <code className="font-mono">AsciiStrategy</code> (sous-classe / implémentation de{' '}
-        <code className="font-mono">WriteStrategy</code>). 2) Ajouter un champ{' '}
-        <code className="font-mono">private WriteStrategy writeStrategy = new AsciiStrategy();</code> dans{' '}
-        <code className="font-mono">Client</code>. 3) Déplacer <code className="font-mono">writeAsciiOn</code> vers{' '}
-        <code className="font-mono">AsciiStrategy</code> et la renommer <code className="font-mono">writeOn(Client c, OutputStream o)</code>.
+        La démarche s’effectue en trois étapes sûres : on crée d’abord une interface <code>WriteStrategy</code> et une
+        implémentation <code>AsciiStrategy</code> ; on ajoute ensuite un champ{' '}
+        <code>private WriteStrategy writeStrategy = new AsciiStrategy();</code> dans <code>Client</code> ; enfin, on
+        déplace le corps de <code>writeAsciiOn</code> vers <code>AsciiStrategy.writeOn(Client c, OutputStream o)</code>{' '}
+        et <code>Client.writeOn(o)</code> se contente de déléguer.
       </p>
       <CodeBlock
-        label="Résultat (Slide 28)"
+        label="Classe Client après introduction du patron Stratégie (Slide 28)"
         langColor="text-fuchsia-200"
         code={`public class Client {
     private WriteStrategy writeStrategy = new AsciiStrategy();
@@ -189,157 +230,171 @@ export const GlSheet3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
     <SectionHeading
       id="g3-smells"
       num="03"
-      title="Les 6 Familles de Code Smells (18 Odeurs) & Refactorings de Kerievsky"
+      title="Les 6 familles de Code Smells (18 odeurs) et les refactorings de Kerievsky"
       subtitle="Kent Beck : « Un Code smell est un indice que quelque chose a mal tourné quelque part dans votre code. »"
     />
 
-    <Callout type="tip" title="Qu’est-ce qu’un Code Smell ? (Cours 6 · Slides 3–5)">
+    <CourseBlock title="Comment reconnaître un Code Smell ?">
       <p>
-        Un <strong>Code Smell</strong> (odeur de code) est une <strong>heuristique</strong> : ce n’est{' '}
-        <em>pas forcément une erreur ni forcément mauvais</em>, mais <strong>c’est toujours laid</strong> et c’est le
-        signal qu’il faut examiner la conception.
+        Un <strong>Code Smell</strong> (odeur de code) n’est pas un bug ni une erreur de compilation : c’est une{' '}
+        <strong>heuristique</strong> qui signale un problème probable de conception. Comme le souligne le cours, un code
+        smell n’est pas toujours fautif, mais il est <em>toujours laid</em> et rend le code plus difficile à comprendre,
+        tester et faire évoluer.
       </p>
       <p>
-        Citation sur le nommage (Leon Bambrick) :{' '}
-        <em>« There are 2 hard problems in computer science: cache invalidation, naming things, and off-by-1 errors. »</em>
+        Le Cours 6 regroupe les 18 principales odeurs de code en <strong>six grandes familles</strong>, depuis les
+        problèmes transversaux (duplication, code mort) jusqu’au nommage, illustré par la célèbre boutade de Leon
+        Bambrick : <em>« There are 2 hard problems in computer science: cache invalidation, naming things, and
+        off-by-1 errors. »</em>
       </p>
-    </Callout>
+    </CourseBlock>
 
     <SheetTable
-      headers={['Famille (Cours 6)', 'Odeurs de code exactes & Exemples du cours', 'Principe violé / Remède clé']}
+      headers={['Famille (Cours 6)', 'Odeurs de code et exemples vus en cours', 'Principe violé et remède recommandé']}
       rows={[
         [
           <strong>1. Comprehensive</strong>,
           <span>
-            • <strong>Code dupliqué</strong> (copier-coller ou devs indépendants)<br />
-            • <strong>Commentaires</strong> (Ron Jeffries : <em>« Le code ne ment jamais, mais parfois les commentaires le font »</em> ; ex. <code className="font-mono text-xs">// convert to meters; a = x * 1000</code>)<br />
-            • <strong>Code mort</strong> (ex. <code className="font-mono text-xs">priceAfterTaxes</code> calculée mais jamais retournée)
+            • <strong>Code dupliqué</strong> (copier-coller ou développements parallèles)<br />
+            • <strong>Commentaires</strong> (Ron Jeffries : <em>« Le code ne ment jamais, mais parfois les commentaires le font »</em> ; exemple : <code>// convert to meters; a = x * 1000</code>)<br />
+            • <strong>Code mort</strong> (par exemple une variable <code>priceAfterTaxes</code> calculée mais jamais retournée)
           </span>,
           <Cloze active={cloze}>
-            Viole <em>« Une fois et une seule »</em> · Les commentaires doivent exprimer une <strong>intention</strong>, pas masquer un mauvais nom · Le code mort fausse la couverture de tests → supprimer / Push Up / Extract Method.
+            La duplication viole « Une fois et une seule » (factoriser via Push Up ou Extract Method). Un commentaire
+            doit expliquer une intention et non masquer un mauvais nommage. Le code mort fausse la couverture de tests
+            et doit être supprimé.
           </Cloze>,
         ],
         [
           <strong>2. Overweighted</strong>,
           <span>
-            • <strong>Classes volumineuses</strong> (<code className="font-mono text-xs">org.eclipse.emf.common.util.URI</code> : 6 193 lignes, 2 034 instructions, 115 méthodes, 5 classes internes)<br />
-            • <strong>Classes omnipotentes (God Class)</strong> : contrôle plusieurs classes de données<br />
-            • <strong>Méthodes longues</strong> (<code className="font-mono text-xs">parseIntoURI</code> ~300 lignes ; unité minimale de redéfinition en héritage)
+            • <strong>Classes volumineuses</strong> (<code>org.eclipse.emf.common.util.URI</code> : 6 193 lignes, 2 034 instructions, 115 méthodes et 5 classes internes)<br />
+            • <strong>Classes omnipotentes (God Class)</strong> qui pilotent plusieurs classes de données<br />
+            • <strong>Méthodes longues</strong> (<code>parseIntoURI</code> d’environ 300 lignes)
           </span>,
           <Cloze active={cloze}>
-            Viole <strong>SRP</strong>, faible cohésion, <strong>complexité cyclomatique</strong> élevée (difficile à tester) → Extract Class / Extract Method (Méthode Composée, même niveau d’abstraction).
+            Ces éléments violent le principe de responsabilité unique (SRP), présentent une faible cohésion et une
+            complexité cyclomatique élevée (difficile à tester et à redéfinir par héritage). On applique Extract Class
+            et Extract Method (Méthode Composée).
           </Cloze>,
         ],
         [
           <strong>3. Lack of abstraction</strong>,
           <span>
-            • <strong>Obsession des types primitifs</strong> (<code className="font-mono text-xs">String email, String address</code>, <code className="font-mono text-xs">float weight</code>, <code className="font-mono text-xs">int ssn</code>)<br />
-            • <strong>Longue liste de paramètres</strong> (&gt; 3–4 params, <code className="font-mono text-xs">createHierarchicalURI</code>)<br />
-            • <strong>Groupes de données (Data Clumps)</strong> (<code className="font-mono text-xs">x1,y1,x2,y2</code> → <code className="font-mono text-xs">Point</code> ; <code className="font-mono text-xs">year..seconds</code> → <code className="font-mono text-xs">DateTime</code>)<br />
-            • <strong>Shotgun Surgery</strong> (modifier la règle <code className="font-mono text-xs">balance &lt;= 100</code> dans <code className="font-mono text-xs">debit</code>, <code className="font-mono text-xs">transfer</code>, <code className="font-mono text-xs">sendWarningMessage</code>)
+            • <strong>Obsession des types primitifs</strong> (<code>String email, String address</code>, <code>float weight</code>, <code>int socialSecurityNumber</code>)<br />
+            • <strong>Longue liste de paramètres</strong> (plus de 3 ou 4 paramètres, comme <code>createHierarchicalURI</code>)<br />
+            • <strong>Groupes de données (Data Clumps)</strong> (<code>x1, y1, x2, y2</code> ou <code>year..seconds</code>)<br />
+            • <strong>Shotgun Surgery</strong> (modifier la règle <code>balance &lt;= 100</code> oblige à éditer <code>debit</code>, <code>transfer</code> et <code>sendWarningMessage</code>)
           </span>,
           <Cloze active={cloze}>
-            Absence d’unités / permutation d’arguments / conflits de fusion &amp; oublis partiels → créer des <strong>Value Objects / Parameter Objects</strong> et centraliser la règle métier.
+            L’absence d’objets métier fait disparaître les unités, favorise les permutations d’arguments et disperse les
+            règles métier (risque d’oublis partiels et de conflits de fusion). On regroupe les données liées dans des
+            classes dédiées (Point, DateTime, Parameter Object) et l’on centralise chaque règle.
           </Cloze>,
         ],
         [
           <strong>4. OO Gluttons</strong>,
           <span>
             • <strong>Trop de méthodes privées</strong> (ni testables ni réutilisables)<br />
-            • <strong>Hiérarchies d’héritage parallèles</strong> (<code className="font-mono text-xs">Account</code> / <code className="font-mono text-xs">Withdraw</code>)<br />
-            • <strong>Chaînes de messages</strong> (<code className="font-mono text-xs">customer.getAddress().getState()</code>, <code className="font-mono text-xs">window.getBoundingbox().getOrigin().getX()</code>)<br />
-            • <strong>Généralité spéculative</strong> (<code className="font-mono text-xs">Currency ← EuropeanCurrency ← Euro</code>)<br />
-            • <strong>Intermédiaire (Middle Man)</strong> (<code className="font-mono text-xs">Professor.getManager()</code> → <code className="font-mono text-xs">department.getManager()</code>)
+            • <strong>Hiérarchies d’héritage parallèles</strong> (<code>Account</code> et <code>Withdraw</code>)<br />
+            • <strong>Chaînes de messages</strong> (<code>customer.getAddress().getState()</code>, <code>window.getBoundingbox().getOrigin().getX()</code>)<br />
+            • <strong>Généralité spéculative</strong> (<code>Currency ← EuropeanCurrency ← Euro</code>)<br />
+            • <strong>Intermédiaire (Middle Man)</strong> (<code>Professor.getManager()</code> qui ne fait que déléguer à <code>department.getManager()</code>)
           </span>,
           <Cloze active={cloze}>
-            • Chaînes de messages : viole la <strong>Loi de Déméter</strong> (<em>« Ne parlez qu’à vos amis immédiats »</em>)<br />
-            • Généralité spéculative : contraire à <strong>YAGNI</strong> (<em>You Ain’t Gonna Need It</em>)<br />
-            • Middle Man : sauf patrons légitimes <strong>Médiateur</strong> et <strong>Façade</strong> · Méthodes publiques sauf si elles violent un invariant.
+            Les chaînes de messages violent la <strong>Loi de Déméter</strong> (« Ne parlez qu’à vos amis immédiats »).
+            La généralité spéculative contredit le principe <strong>YAGNI</strong> (<em>You Ain’t Gonna Need It</em>).
+            Le Middle Man doit être allégé, sauf lorsqu’il s’agit des patrons légitimes <strong>Médiateur</strong> et{' '}
+            <strong>Façade</strong>. Une méthode devrait rester publique tant qu’elle ne compromet pas un invariant.
           </Cloze>,
         ],
         [
           <strong>5. OO Timidness</strong>,
           <span>
-            • <strong>Classes de données (Data Class)</strong> (<code className="font-mono text-xs">Company</code> = champs + getters/setters uniquement)<br />
-            • <strong>Feature Envy</strong> (<code className="font-mono text-xs">EnterpriseGroup.toString()</code> fouillant <code className="font-mono text-xs">Enterprise</code>)<br />
-            • <strong>Code profondément imbriqué</strong> (<code className="font-mono text-xs">for</code>/<code className="font-mono text-xs">for</code>/<code className="font-mono text-xs">if</code> dans <code className="font-mono text-xs">getMappedField</code>)<br />
-            • <strong>Attributs temporaires</strong> (<code className="font-mono text-xs">null</code> hors cas particulier, viole SRP)<br />
-            • <strong>Héritage refusé (Refused Bequest)</strong> (<code className="font-mono text-xs">Company extends Government</code>)<br />
-            • <strong>Classes similaires aux interfaces différentes</strong> (<code className="font-mono text-xs">Converter.convert</code> vs <code className="font-mono text-xs">Translator.translate</code>)<br />
-            • <strong>Méthodes utilitaires</strong> (<code className="font-mono text-xs">static boolean isLeapYear(int)</code> sans <code className="font-mono text-xs">this</code>)
+            • <strong>Classes de données (Data Class)</strong> (<code>Company</code> réduite à des champs et accesseurs)<br />
+            • <strong>Feature Envy</strong> (<code>EnterpriseGroup.toString()</code> qui interroge surtout les méthodes de <code>Enterprise</code>)<br />
+            • <strong>Code profondément imbriqué</strong> (<code>getMappedField</code> avec boucles et conditions imbriquées)<br />
+            • <strong>Attributs temporaires</strong> (à <code>null</code> la plupart du temps)<br />
+            • <strong>Héritage refusé (Refused Bequest)</strong> (<code>Company extends Government</code>)<br />
+            • <strong>Classes similaires aux interfaces différentes</strong> (<code>Converter.convert</code> contre <code>Translator.translate</code>)<br />
+            • <strong>Méthodes utilitaires</strong> (<code>static boolean isLeapYear(int)</code> sans référence à <code>this</code>)
           </span>,
           <Cloze active={cloze}>
-            • Data Class : viole l’encapsulation, réduit la cohésion<br />
-            • Feature Envy : Move Method vers la classe enviée<br />
-            • Héritage refusé : viole <strong>LSP (Liskov)</strong> → préférer la composition<br />
-            • Méthodes utilitaires : viole SRP &amp; testabilité.
+            Les Data Classes et méthodes utilitaires traduisent un style procédural qui nuit à l’encapsulation, à la
+            cohésion et à la testabilité. Le Feature Envy se corrige par Move Method vers la classe enviée. L’héritage
+            refusé viole le <strong>principe de substitution de Liskov (LSP)</strong> et doit être remplacé par la
+            composition.
           </Cloze>,
         ],
         [
           <strong>6. Naming</strong>,
           <span>
-            • <strong>Type inclus dans le nom</strong> (<code className="font-mono text-xs">int priceInt = 5</code>, <code className="font-mono text-xs">addCourse(Course c)</code>)<br />
-            • <strong>Nom peu explicite</strong> (<code className="font-mono text-xs">process(data, data2, data3)</code>, <code className="font-mono text-xs">modp</code> dans Scalaz <code className="font-mono text-xs">Lens</code>)<br />
-            • <strong>Noms incohérents</strong> (<code className="font-mono text-xs">ClientService</code> / <code className="font-mono text-xs">DocumentProcessor</code> / <code className="font-mono text-xs">ProductManager</code> ; <code className="font-mono text-xs">Factory</code> / <code className="font-mono text-xs">Provider</code> / <code className="font-mono text-xs">Creator</code> / <code className="font-mono text-xs">Builder</code>)
+            • <strong>Type inclus dans le nom</strong> (<code>int priceInt = 5</code>, <code>addCourse(Course c)</code>)<br />
+            • <strong>Nom peu explicite</strong> (<code>process(data, data2, data3)</code> ou <code>modp</code> dans Scalaz)<br />
+            • <strong>Noms incohérents</strong> (<code>ClientService</code>, <code>DocumentProcessor</code> et <code>ProductManager</code> ; ou <code>Factory</code>, <code>Provider</code>, <code>Creator</code> et <code>Builder</code> pour le même rôle)
           </span>,
           <Cloze active={cloze}>
-            Inclure le type oblige à renommer partout si le type change · Harmoniser le vocabulaire métier et les conventions de suffixes dans tout le projet.
+            Inclure le type dans le nom impose un renommage global dès que le type évolue. Il faut unifier le
+            vocabulaire métier et adopter des suffixes cohérents sur l’ensemble du projet.
           </Cloze>,
         ],
       ]}
     />
 
-    <Callout type="trap" title="Rappel Refactorings (Slides 30–37) : Conditions imbriquées & Remèdes express">
-      <p>
-        • <strong>Tests de type</strong> (<code className="font-mono">getClass()</code> / <code className="font-mono">instanceof</code>) →{' '}
-        <Cloze active={cloze}><strong>Polymorphisme</strong> (déplacer la méthode dans chaque classe concernée)</Cloze>.<br />
-        • <strong>Tests répétés de nullité</strong> (<code className="font-mono">null</code> / <code className="font-mono">isEmpty()</code>) →{' '}
-        <Cloze active={cloze}><strong>Patron Objet nul (Null Object)</strong></Cloze>.<br />
-        • <strong>Hiérarchies parallèles</strong> → <Cloze active={cloze}>Move Method + Move Field pour fusionner</Cloze> ·{' '}
-        <strong>Généralité spéculative</strong> → <Cloze active={cloze}>Inline Class + supprimer classes abstraites vides</Cloze>.
-      </p>
+    <Callout type="trap" title="Rappel examen : éliminer les conditions imbriquées">
+      <ul className="list-disc pl-5 space-y-1">
+        <li>
+          Lorsque des conditions testent le type d’un objet (<code>getClass()</code> ou <code>instanceof</code>), on
+          remplace ces branchements par le <Cloze active={cloze}><strong>polymorphisme</strong></Cloze> en déplaçant la
+          méthode dans chaque classe concernée.
+        </li>
+        <li>
+          Lorsque des conditions testent de façon répétée l’absence d’objet (<code>null</code> ou <code>isEmpty()</code>
+          ), on envisage le <Cloze active={cloze}><strong>patron Objet nul (Null Object)</strong></Cloze>.
+        </li>
+      </ul>
     </Callout>
 
     <WorkedExample
-      title="Diagnostiquer 3 Code Smells classiques du Cours 6"
-      prompt="Identifie pour chaque extrait l’odeur exacte, sa famille et le principe orienté objet violé : (1) `window.getBoundingbox().getOrigin().getX()`, (2) `if (balance <= 100)` recopié dans `debit()`, `transfer()` et `sendWarningMessage()`, (3) `class Company extends Government` qui ne réutilise que 20 % de `Government`."
+      title="Diagnostiquer trois Code Smells classiques du Cours 6"
+      prompt="Pour chaque extrait, identifier le Code Smell exact, sa famille et le principe orienté objet violé : (1) `window.getBoundingbox().getOrigin().getX()`, (2) `if (balance <= 100)` répété dans `debit()`, `transfer()` et `sendWarningMessage()`, (3) `class Company extends Government` qui n’utilise que 20 % des méthodes héritées."
     >
-      <div className="space-y-2 text-xs sm:text-sm">
-        <p>
-          <strong>(1) Chaîne de messages</strong> (famille <em>OO Gluttons</em>) : viole la{' '}
-          <strong>Loi de Déméter</strong> (<em>« Ne parlez qu’à vos amis immédiats »</em>). Remède : exposer une
-          méthode métier dédiée sur <code className="font-mono">Window</code> (ex. <code className="font-mono">window.getOriginX()</code>).
-        </p>
-        <p>
-          <strong>(2) Shotgun Surgery / Modifications dispersées</strong> (famille <em>Lack of abstraction</em>) : si le
-          seuil minimal de compte passe de 100 à 500, il faut éditer plusieurs méthodes/classes → risque d’oubli et de
-          conflits de fusion. Remède : encapsuler la règle dans une seule méthode/classe métier (ex.{' '}
-          <code className="font-mono">isUnderMinimumBalance()</code>).
-        </p>
-        <p>
-          <strong>(3) Héritage refusé / Refused Bequest</strong> (famille <em>OO Timidness</em>) : viole le{' '}
-          <strong>principe de substitution de Liskov (LSP)</strong> car une <code className="font-mono">Company</code>{' '}
-          n’est pas substituable à un <code className="font-mono">Government</code>. Remède : remplacer l’héritage par la
-          délégation/composition.
-        </p>
-      </div>
+      <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm">
+        <li>
+          <strong>(1) Chaîne de messages</strong> (famille <em>OO Gluttons</em>) : cet appel en cascade viole la{' '}
+          <strong>Loi de Déméter</strong> en couplant le client à toute la structure interne de <code>Window</code>. On
+          le corrige en exposant directement une méthode métier comme <code>window.getOriginX()</code>.
+        </li>
+        <li>
+          <strong>(2) Shotgun Surgery</strong> (famille <em>Lack of abstraction</em>) : si le seuil minimal évolue de
+          100 à 500, il faut modifier plusieurs méthodes dispersées, au risque d’en oublier une ou de créer des conflits
+          de fusion. Il convient de centraliser cette règle dans une unique méthode métier (par exemple{' '}
+          <code>isUnderMinimumBalance()</code>).
+        </li>
+        <li>
+          <strong>(3) Héritage refusé / Refused Bequest</strong> (famille <em>OO Timidness</em>) : une entreprise n’est
+          pas substituable à un gouvernement, ce qui viole le <strong>principe de substitution de Liskov (LSP)</strong>.
+          Il faut remplacer cet héritage abusif par de la composition ou de la délégation.
+        </li>
+      </ul>
     </WorkedExample>
 
     <MiniExercise
-      title="Kerievsky : pourquoi remplacer les constructeurs de Loan par des méthodes fabrique ?"
+      title="Kerievsky : remplacer les constructeurs surchargés de Loan par des méthodes fabrique"
       prompt={
         <p>
-          La classe <code className="font-mono">Loan</code> a 5 constructeurs surchargés avec des paramètres{' '}
-          <code className="font-mono">null</code> et <code className="font-mono">0.00</code>. Cite les{' '}
-          <strong>2 avantages</strong> des méthodes fabrique statiques et précise la visibilité finale des constructeurs.
+          Dans le TD 3.5.3, la classe <code>Loan</code> propose cinq constructeurs surchargés nécessitant souvent de
+          passer <code>null</code> ou <code>0.00</code>. Citez les <strong>deux avantages</strong> des méthodes fabrique
+          statiques par rapport aux constructeurs, puis précisez la visibilité finale des constructeurs.
         </p>
       }
       solution={
         <p>
-          1) Elles portent des <strong>noms différents explicites</strong> (<code className="font-mono">createTermLoan</code>,{' '}
-          <code className="font-mono">createRevolver</code>, <code className="font-mono">createRCTL</code>).<br />
-          2) Elles peuvent avoir exactement le <strong>même nombre et les mêmes types de paramètres</strong>.<br />
-          En dernière étape, les constructeurs passent <code className="font-mono">private</code>.
+          Les méthodes fabrique statiques offrent deux avantages décisifs : elles portent des <strong>noms explicites
+          différents</strong> (<code>createTermLoan</code>, <code>createRevolver</code>, <code>createRCTL</code>) qui
+          clarifient l’intention, et elles peuvent partager <strong>exactement le même nombre et les mêmes types de
+          paramètres</strong> sans conflit de surcharge. À la dernière étape du refactoring, les constructeurs de{' '}
+          <code>Loan</code> deviennent <code>private</code> pour imposer le passage par ces méthodes nommées.
         </p>
       }
     />

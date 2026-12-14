@@ -2,6 +2,8 @@ import React from 'react';
 import {
   Callout,
   CodeBlock,
+  CourseBlock,
+  KeyPointsList,
   MiniExercise,
   SectionHeading,
   SheetTable,
@@ -16,85 +18,140 @@ export const GlSheet1: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       id="g1-assertive"
       num="01"
       title="Assertive Programming & Defensive Programming (Guards)"
-      subtitle="Fail fast and fail visibly — gérer les préconditions sans masquer les bugs."
+      subtitle="Appliquer le principe « fail fast and fail visibly » pour vérifier les préconditions sans jamais masquer les défauts."
     />
 
-    <div className="grid gap-4 md:grid-cols-2">
-      <div className="rounded-2xl border border-rose-200/80 dark:border-slate-800 bg-rose-50/40 dark:bg-slate-950/50 p-4 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-        <p className="font-bold text-rose-800 dark:text-rose-300">
-          Assertive Programming (<code className="font-mono">assert</code>)
-        </p>
-        <p>
-          Suit le principe du{' '}
-          <Cloze active={cloze}>
-            <strong>« fail fast and fail visibly »</strong>
-          </Cloze>
-          . Vérifie des prédicats qui <strong>ne devraient jamais échouer</strong> : garantit l’état
-          des variables, améliore la lisibilité et facilite la localisation des erreurs.
-        </p>
-        <p className="text-xs text-slate-500">
-          JVM : désactivées par défaut ! Activer avec{' '}
-          <Cloze active={cloze}>
-            <code className="font-mono">java -ea</code> / <code className="font-mono">-enableassertions</code>
-          </Cloze>
-          , désactiver avec <code className="font-mono">-da</code>.
-        </p>
-      </div>
+    <CourseBlock title="Pourquoi distinguer les bugs internes des entrées externes invalides ?">
+      <p>
+        Lorsque l’on construit un logiciel fiable, une question revient dans presque chaque méthode : comment réagir si
+        un paramètre ou l’état d’un objet ne respecte pas les hypothèses attendues ? Répondre de manière uniforme à
+        toutes les anomalies est une erreur classique. Il faut au contraire distinguer deux situations de nature
+        radicalement différente : d’une part, une <strong>incohérence interne</strong> qui révèle un bug dans notre
+        propre code ; d’autre part, une <strong>donnée invalide fournie par l’extérieur</strong> (un utilisateur, un
+        fichier corrompu ou un module client qui appelle une interface publique).
+      </p>
+      <p>
+        La <strong>programmation assertive</strong> (<em>Assertive Programming</em>) répond au premier cas. Elle
+        applique le principe du{' '}
+        <Cloze active={cloze}>
+          <strong>« fail fast and fail visibly »</strong>
+        </Cloze>{' '}
+        (échouer tôt et de façon visible) : plutôt que de laisser une valeur incohérente se propager dans plusieurs
+        couches et provoquer un dysfonctionnement lointain et mystérieux, on vérifie explicitement des prédicats qui{' '}
+        <strong>ne devraient jamais échouer</strong>. Ces assertions documentent l’état garanti des variables, améliorent
+        la lisibilité du code et réduisent fortement le temps de localisation des défauts. Attention toutefois au
+        fonctionnement de la machine virtuelle Java (JVM) : les assertions y sont <strong>désactivées par défaut</strong>{' '}
+        en production. Pour les activer lors du développement et des tests, il faut lancer la JVM avec l’option{' '}
+        <Cloze active={cloze}>
+          <code className="font-mono">java -ea</code> (ou <code className="font-mono">-enableassertions</code>)
+        </Cloze>
+        , tandis que l’option <code className="font-mono">-da</code> les désactive explicitement.
+      </p>
+      <p>
+        La <strong>programmation défensive</strong> (<em>Defensive Programming</em>, ou <em>Guard Checking</em>) répond
+        au second cas. Son objectif est de garantir que le logiciel se comporte de manière sûre et prévisible{' '}
+        <strong>même lorsqu’il reçoit des entrées incorrectes</strong>. Dès les premières lignes d’une méthode publique,
+        des <em>gardes</em> contrôlent les prérequis et interrompent immédiatement l’exécution en levant une exception
+        explicite, typiquement{' '}
+        <Cloze active={cloze}>
+          <code className="font-mono">NullPointerException</code> ou{' '}
+          <code className="font-mono">IllegalArgumentException</code>
+        </Cloze>
+        . Contrairement aux assertions, ces gardes restent toujours actifs en production.
+      </p>
+    </CourseBlock>
 
-      <div className="rounded-2xl border border-pink-200/80 dark:border-slate-800 bg-pink-50/40 dark:bg-slate-950/50 p-4 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-        <p className="font-bold text-pink-800 dark:text-pink-300">
-          Defensive Programming (Guard Checking)
-        </p>
-        <p>
-          Garantit que le code se comporte correctement <strong>malgré des entrées incorrectes</strong>.
-          Une méthode publique vérifie ses prérequis dès les premières lignes et lève une exception explicite (
-          <Cloze active={cloze}>
-            <code className="font-mono">NullPointerException</code>,{' '}
-            <code className="font-mono">IllegalArgumentException</code>
-          </Cloze>
-          ).
-        </p>
-        <p className="text-xs text-slate-500">
-          Dans les deux cas : documenter les préconditions, les vérifier là où se trouve l’info, et éviter la duplication.
-        </p>
-      </div>
-    </div>
+    <KeyPointsList
+      title="Trois règles d’hygiène communes aux assertions et aux gardes"
+      items={[
+        {
+          lead: 'Documenter les préconditions',
+          text: 'Chaque hypothèse exigée sur les paramètres ou sur l’état interne doit figurer clairement dans la documentation de la méthode (par exemple dans la Javadoc) afin que tout appelant connaisse le contrat.',
+        },
+        {
+          lead: 'Vérifier au plus près de l’information',
+          text: 'Un contrôle doit être placé dans la méthode qui dispose de la connaissance métier nécessaire pour juger de sa validité, ni trop tôt ni trop tard.',
+        },
+        {
+          lead: 'Éviter la duplication des contrôles',
+          text: 'Une fois qu’une méthode publique a validé une donnée par des gardes, les méthodes privées internes qu’elle appelle ne doivent pas répéter indéfiniment la même logique défensive.',
+        },
+      ]}
+    />
 
     <SheetTable
-      headers={['Critère', 'Assertions (assert / Atlanmod Preconditions)', 'Guards (Defensive Programming)']}
+      headers={[
+        'Critère de comparaison',
+        'Assertions (assert / Atlanmod Preconditions)',
+        'Gardes (Programmation défensive)',
+      ]}
       rows={[
         [
           <strong>Situations ciblées</strong>,
-          <Cloze active={cloze}>Situations qui ne devraient JAMAIS arriver (bugs internes)</Cloze>,
-          <Cloze active={cloze}>Erreurs attendues (entrées utilisateur / appelant externe)</Cloze>,
+          <Cloze active={cloze}>
+            Des situations qui ne devraient jamais arriver et qui signalent un bug interne dans le code.
+          </Cloze>,
+          <Cloze active={cloze}>
+            Des erreurs attendues ou plausibles, provoquées par une entrée utilisateur ou un appelant externe.
+          </Cloze>,
         ],
         [
-          <strong>Type levé</strong>,
-          <code className="font-mono text-xs">AssertionError</code>,
-          <code className="font-mono text-xs">NullPointerException / IllegalArgumentException / checked</code>,
+          <strong>Type d’erreur levé</strong>,
+          <span>
+            Une erreur <code className="font-mono text-xs">AssertionError</code> (qui hérite de{' '}
+            <code className="font-mono text-xs">Error</code>).
+          </span>,
+          <span>
+            Une exception explicite : <code className="font-mono text-xs">NullPointerException</code>,{' '}
+            <code className="font-mono text-xs">IllegalArgumentException</code> ou une exception vérifiée (
+            <em>checked</em>).
+          </span>,
         ],
         [
-          <strong>Capture &amp; Compilateur</strong>,
-          <Cloze active={cloze}>NON capturée par catch (Exception) · Pas de contrainte compilateur</Cloze>,
-          'Le compilateur force à gérer les exceptions vérifiées des fonctions appelées',
+          <strong>Capture et rôle du compilateur</strong>,
+          <Cloze active={cloze}>
+            Elle n’est pas capturée par un bloc <code className="font-mono text-xs">catch (Exception)</code> et n’impose
+            aucune contrainte au compilateur.
+          </Cloze>,
+          'Le compilateur oblige les méthodes appelantes à traiter ou déclarer les exceptions vérifiées levées par les fonctions appelées.',
         ],
         [
           <strong>Visibilité recommandée</strong>,
-          <Cloze active={cloze}>Plutôt méthodes privées</Cloze>,
-          <Cloze active={cloze}>Plutôt méthodes publiques</Cloze>,
+          <Cloze active={cloze}>À privilégier dans les méthodes privées pour vérifier les invariants internes.</Cloze>,
+          <Cloze active={cloze}>
+            À privilégier dans les méthodes publiques qui exposent une frontière vers des appelants externes.
+          </Cloze>,
         ],
         [
-          <strong>Désactivation</strong>,
-          'Désactivées par défaut dans la JVM (-da / -ea)',
-          'Toujours actives en production',
+          <strong>Comportement en production</strong>,
+          <span>
+            Désactivées par défaut dans la JVM (pilotées par <code className="font-mono text-xs">-da</code> et{' '}
+            <code className="font-mono text-xs">-ea</code>).
+          </span>,
+          'Toujours actives en production afin de protéger durablement l’intégrité du système.',
         ],
       ]}
     />
 
     <WorkedExample
-      title="Comparer JDK pur, Atlanmod Commons, Apache Commons Lang 3 & Google Guava"
-      prompt="Écrire les gardes de préconditions d’une méthode publique `foo(String name, int start, int end)` exigeant `name != null` et `start < end`, ainsi que les assertions d’une méthode privée `calculate(int x, int y)` exigeant `x != 0` et `y <= 10`."
+      title="Comparer JDK pur, Atlanmod Commons, Apache Commons Lang 3 et Google Guava"
+      prompt={
+        <span>
+          Écrire les gardes de préconditions d’une méthode publique{' '}
+          <code className="font-mono">foo(String name, int start, int end)</code> exigeant{' '}
+          <code className="font-mono">name != null</code> et <code className="font-mono">start &lt; end</code>, ainsi
+          que les assertions d’une méthode privée <code className="font-mono">calculate(int x, int y)</code> exigeant{' '}
+          <code className="font-mono">x != 0</code> et <code className="font-mono">y &lt;= 10</code>.
+        </span>
+      }
     >
+      <p>
+        Sur un petit projet comportant peu de vérifications, les outils natifs du JDK (<code className="font-mono">assert</code>{' '}
+        et <code className="font-mono">Objects.requireNonNull</code>) suffisent largement. Dès que la base de code
+        grandit et multiplie les contrôles sur des chaînes, des intervalles ou des expressions régulières, recourir à une
+        bibliothèque spécialisée (Atlanmod Commons, Apache Commons Lang 3 ou Google Guava) permet d’harmoniser les
+        messages d’erreur et d’alléger la lecture.
+      </p>
       <CodeBlock
         label="Assertions (privé) & Guards (public) — Syntaxes du cours"
         langColor="text-rose-200"
@@ -115,7 +172,7 @@ public static void foo(String name, int start, int end) {
         throw new IllegalArgumentException("Start (" + start + ") must be smaller than end (" + end + ")");
 }
 
-// 3) Librairies (normaliser de nombreuses préconditions)
+// 3) Bibliothèques (normaliser de nombreuses préconditions)
 // Atlanmod : Guards.checkNotNull(name, "..."); Guards.checkArgument(start < end, "...", start, end);
 // Apache Commons Lang 3 : Validate.notNull / isTrue / notBlank / notEmpty / inclusiveBetween(0, 100, p) / matchesPattern
 // Google Guava : Preconditions.checkNotNull(...) / Preconditions.checkArgument(...)`}
@@ -126,58 +183,85 @@ public static void foo(String name, int start, int end) {
     <SectionHeading
       id="g1-null"
       num="02"
-      title="Manipuler les valeurs null : NPE, JSpecify & Optional"
-      subtitle="Les NullPointerException (NPE) sont la 1re cause de crash d’application sur Google Play."
+      title="Manipuler les valeurs null : NPE, JSpecify et Optional"
+      subtitle="Comprendre pourquoi les NullPointerException sont la première cause de plantage sur Google Play et comment les prévenir."
     />
 
-    <Callout type="trap" title="Piège classique : str.equals(&quot;end&quot;) vs &quot;end&quot;.equals(str) et Optional.of(null)">
+    <CourseBlock title="Le danger de la référence nulle et les stratégies de protection">
       <p>
-        • Si <code className="font-mono">str == null</code> : <code className="font-mono">str.equals("end")</code>{' '}
-        lève une <strong>NullPointerException</strong>, alors que{' '}
-        <Cloze active={cloze}>
-          <code className="font-mono">"end".equals(str)</code>,{' '}
-          <code className="font-mono">Objects.equals(str, "end")</code> et Apache{' '}
-          <code className="font-mono">StringUtils.equals(str, "end")</code>
-        </Cloze>{' '}
-        renvoient proprement <code className="font-mono">false</code> !
+        En Java, toute variable de type référence peut contenir la valeur spéciale <code className="font-mono">null</code>,
+        qui signifie l’absence d’objet. Le problème majeur tient au fait que le compilateur ne distingue pas une référence
+        qui peut légitimement être absente d’une référence qui doit toujours pointer vers un objet valide. Dès que le
+        programme tente d’appeler une méthode ou de lire un attribut sur une référence nulle, la JVM interrompt le fil
+        d’exécution par une <code className="font-mono">NullPointerException</code> (NPE), qui demeure statistiquement la
+        première cause de crash des applications mobiles publiées sur Google Play.
       </p>
       <p>
-        • <code className="font-mono">Optional.of(t)</code> <strong>lève une NPE si t est null</strong> ! Utilise{' '}
+        Pour maîtriser ce risque sans alourdir inutilement le code, le génie logiciel combine aujourd’hui trois niveaux de
+        défense complémentaires : des <strong>idiomes d’appel sûr</strong> lors des comparaisons et valeurs par défaut,
+        des <strong>annotations statiques standardisées</strong> (telles que JSpecify) exploitées par l’environnement de
+        développement et les analyseurs statiques pour détecter les déréférencements dangereux avant même l’exécution, et
+        l’encapsulation explicite de l’absence de valeur dans la signature de retour grâce à{' '}
+        <code className="font-mono">Optional&lt;T&gt;</code>. D’autres langages ont d’ailleurs choisi d’intégrer la
+        nullabilité directement dans leur système de types, à l’image des types nullables de C# ou des types unions de
+        TypeScript.
+      </p>
+    </CourseBlock>
+
+    <Callout type="trap" title="Pièges classiques : comparaison de chaînes et Optional.of(null)">
+      <p>
+        Lorsque la variable <code className="font-mono">str</code> vaut <code className="font-mono">null</code>, écrire{' '}
+        <code className="font-mono">str.equals(&quot;end&quot;)</code> déclenche immédiatement une{' '}
+        <strong>NullPointerException</strong> car on invoque une méthode sur une référence nulle. À l’inverse, écrire{' '}
+        <Cloze active={cloze}>
+          <code className="font-mono">&quot;end&quot;.equals(str)</code>,{' '}
+          <code className="font-mono">Objects.equals(str, &quot;end&quot;)</code> ou la méthode utilitaire Apache{' '}
+          <code className="font-mono">StringUtils.equals(str, &quot;end&quot;)</code>
+        </Cloze>{' '}
+        renvoie proprement <code className="font-mono">false</code> sans aucun plantage, car la constante littérale ou
+        la méthode statique gère explicitement le cas nul.
+      </p>
+      <p>
+        Un second piège très fréquent concerne la création d’un conteneur <code className="font-mono">Optional</code> :
+        l’appel <code className="font-mono">Optional.of(t)</code> <strong>lève une NullPointerException si</strong>{' '}
+        <code className="font-mono">t</code> <strong>vaut</strong> <code className="font-mono">null</code>. Dès qu’une
+        valeur peut être absente, il faut impérativement appeler{' '}
         <Cloze active={cloze}>
           <code className="font-mono">Optional.ofNullable(t)</code>
-        </Cloze>{' '}
-        (qui renvoie <code className="font-mono">Optional.empty()</code> si <code className="font-mono">t == null</code>).
+        </Cloze>
+        , qui renvoie proprement <code className="font-mono">Optional.empty()</code> lorsque{' '}
+        <code className="font-mono">t == null</code>.
       </p>
     </Callout>
 
     <SheetTable
-      headers={['Technique / Langage', 'Syntaxe exacte', 'Rôle & comportement']}
+      headers={['Technique ou langage', 'Syntaxe exacte', 'Rôle et comportement']}
       monoCols={[1]}
       rows={[
         [
-          'Appel sûr & défaut',
+          <strong>Appel sûr et valeur par défaut</strong>,
           'String s = (str != null) ? str : "";',
-          'Évite tout déréférencement de référence nulle.',
+          'Substitue une valeur de repli sûre afin d’éliminer tout risque de déréférencement d’une référence nulle.',
         ],
         [
-          'Annotations JSpecify (Java)',
+          <strong>Annotations JSpecify (Java)</strong>,
           '@Nullable String / List<@NotNull String>',
-          'Exploitées par IntelliJ, Eclipse, Checker Framework, NullAway, SpotBugs, Sling, EISOP.',
+          'Spécifie statiquement la nullabilité dans les types ; ces annotations sont exploitées par IntelliJ, Eclipse, Checker Framework, NullAway, SpotBugs, Sling et EISOP.',
         ],
         [
-          'Java Optional<T>',
-          'Optional.empty() · of(t) · ofNullable(t)',
-          'Rend explicite l’absence possible de valeur dans le type de retour.',
+          <strong>Java Optional&lt;T&gt;</strong>,
+          'Optional.empty() / of(t) / ofNullable(t)',
+          'Rend explicite l’absence éventuelle de valeur dans le type de retour d’une méthode et force l’appelant à traiter ce cas.',
         ],
         [
-          'C# Nullable',
+          <strong>C# Nullable</strong>,
           'int? num = null; num.HasValue / num.GetValueOrDefault()',
-          'Attention : lire `num.Value` quand null lève `InvalidOperationException` !',
+          'Autorise un type valeur à porter l’absence de donnée. Attention : lire la propriété num.Value lorsqu’elle est nulle lève une InvalidOperationException.',
         ],
         [
-          'TypeScript Union',
+          <strong>TypeScript Union</strong>,
           'bar(): string | undefined',
-          'Type union natif vérifié statiquement.',
+          'Modélise nativement l’absence de valeur par un type union vérifié statiquement par le compilateur avant tout accès.',
         ],
       ]}
     />
@@ -186,83 +270,163 @@ public static void foo(String name, int start, int end) {
     <SectionHeading
       id="g1-logging"
       num="03"
-      title="Logging hiérarchique & Génération automatique de code"
-      subtitle="Tracer l’exécution sans sacrifier la lisibilité, et automatiser le code répétitif."
+      title="Logging hiérarchique et génération automatique de code"
+      subtitle="Observer le comportement d’une application en production sans sacrifier la lisibilité, et automatiser la production de code répétitif."
     />
 
+    <CourseBlock title="Pourquoi un système de journalisation hiérarchique surpasse System.out.println">
+      <p>
+        Afficher des traces de débogage avec <code className="font-mono">System.out.println</code> fonctionne sur un
+        exercice de trente lignes, mais devient ingérable sur un vrai logiciel : tous les messages se mélangent sur la
+        sortie standard, il est impossible d’activer sélectivement les traces d’un seul composant en production, et
+        retirer ces instructions oblige à modifier le code source. Un cadre de <strong>logging hiérarchique</strong>{' '}
+        (comme <code className="font-mono">java.util.logging</code> dans le JDK ou Apache Log4j) résout ce problème en
+        classant chaque message sur une échelle ordonnée de gravité.
+      </p>
+      <p>
+        Le principe est simple : on fixe un <strong>niveau seuil</strong> (globalement, par paquetage ou par classe).
+        Tout message dont la gravité est supérieure ou égale à ce seuil est enregistré (dans un fichier, une console ou
+        un serveur de collecte), tandis que les messages moins critiques sont ignorés. Ce mécanisme permet de conserver
+        des traces très fines dans le code source tout en ne gardant que les alertes majeures en exploitation normale. Il
+        convient néanmoins de rester vigilant : filtrer finement par classe et par niveau, ou construire des chaînes de
+        caractères coûteuses à l’intérieur d’appels très fréquents, a un impact réel sur les performances.
+      </p>
+    </CourseBlock>
+
     <SheetTable
-      headers={['Niveau conceptuel', 'JDK (java.util.logging)', 'Log4j', 'Usage type (Cours)']}
+      headers={['Niveau conceptuel', 'JDK (java.util.logging)', 'Log4j', 'Usage type présenté en cours']}
       monoCols={[1, 2]}
       rows={[
         [
-          <strong>Plus élevé (arrêt)</strong>,
+          <strong>Plus élevé (arrêt critique)</strong>,
           <Cloze active={cloze}>SEVERE</Cloze>,
           <Cloze active={cloze}>FATAL / ERROR</Cloze>,
-          'Erreurs qui contraignent l’application à s’arrêter (ex. échec d’assertion).',
+          'Signale des erreurs graves qui contraignent l’application à s’arrêter, par exemple un échec d’assertion ou une panne critique.',
         ],
         [
-          'Avertissement',
+          <strong>Avertissement</strong>,
           'WARNING',
           'WARN',
-          'Anomalie non bloquante à surveiller.',
+          'Signale une anomalie non bloquante qui n’empêche pas la poursuite du service mais mérite une surveillance.',
         ],
         [
           <strong>Intermédiaire</strong>,
           <Cloze active={cloze}>INFO</Cloze>,
           <Cloze active={cloze}>INFO</Cloze>,
-          'Progression de l’application (ex. réception d’une requête).',
+          'Retrace la progression normale de l’application, par exemple le démarrage d’un service ou la réception d’une requête.',
         ],
         [
-          'Bas (gros grain)',
+          <strong>Bas (gros grain)</strong>,
           'CONFIG / FINE / FINER',
           'DEBUG',
-          'Entrée/sortie d’une méthode, déclenchement d’une exception.',
+          'Fournit des informations de diagnostic technique telles que l’entrée ou la sortie d’une méthode, ou le déclenchement d’une exception.',
         ],
         [
           <strong>Plus bas (très détaillé)</strong>,
           <Cloze active={cloze}>FINEST</Cloze>,
           <Cloze active={cloze}>TRACE</Cloze>,
-          'Étapes fines d’un algorithme. Attention : filtrer par Class/Level impacte les perfs !',
+          'Détaille les étapes fines d’un algorithme pas à pas. Attention : le filtrage par classe et par niveau a un coût sur les performances.',
         ],
       ]}
     />
 
-    <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-4 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-      <p className="font-bold text-slate-900 dark:text-white">
-        6 domaines d’usage de la génération automatique de code (slides 21–22)
+    <CourseBlock title="La génération automatique de code : automatiser ce qui est prévisible">
+      <p>
+        Dans tout projet industriel, une fraction importante du code source suit des schémas strictement mécaniques :
+        sérialisation réseau, objets de transfert, accès aux tables relationnelles ou analyseurs lexicaux. Écrire ce
+        code à la main est non seulement fastidieux, mais surtout source d’erreurs subtiles et de désynchronisations
+        lorsque les modèles de données évoluent. La <strong>génération automatique de code</strong> consiste à produire
+        ces artefacts à partir d’une spécification plus concise et de plus haut niveau, afin que les ingénieurs
+        concentrent leur effort sur la logique métier véritable.
       </p>
-      <ul className="list-disc pl-5 space-y-1">
-        <li><strong>Assistance IDE</strong> : constructeurs, getters/setters, signatures et paramètres suggérés.</li>
-        <li><strong>Communication inter-services</strong> : <Cloze active={cloze}><strong>Protobuf</strong></Cloze> (utilisé massivement par Google).</li>
-        <li><strong>Code répétitif prévisible</strong> : <Cloze active={cloze}><strong>DTO</strong></Cloze> (Data Transfer Object).</li>
-        <li><strong>Bases de données</strong> : générer une BDD depuis des classes, des classes depuis une BDD, ou des migrations.</li>
-        <li><strong>Analyse de langage</strong> : générateur d’analyseur lexical <Cloze active={cloze}><strong>JFlex</strong></Cloze>.</li>
-        <li><strong>Documentation &amp; Tests</strong> : Javadoc, squelettes ou générateurs de tests.</li>
-      </ul>
-    </div>
+    </CourseBlock>
+
+    <KeyPointsList
+      title="Les 6 domaines d’usage de la génération automatique de code (slides 21 à 22)"
+      items={[
+        {
+          lead: 'Assistance par l’environnement de développement (IDE)',
+          text: 'Génération à la volée des constructeurs, des accesseurs et mutateurs (getters et setters), ainsi que des signatures et paramètres suggérés.',
+        },
+        {
+          lead: 'Communication inter-services',
+          text: (
+            <span>
+              Génération automatique des couches de sérialisation et de transport réseau à partir d’un schéma neutre, à
+              l’image de{' '}
+              <Cloze active={cloze}>
+                <strong>Protobuf</strong>
+              </Cloze>{' '}
+              (Protocol Buffers), utilisé massivement par Google.
+            </span>
+          ),
+        },
+        {
+          lead: 'Code répétitif et prévisible',
+          text: (
+            <span>
+              Production automatisée des classes porteuses de données sans logique complexe, comme les{' '}
+              <Cloze active={cloze}>
+                <strong>DTO</strong>
+              </Cloze>{' '}
+              (<em>Data Transfer Objects</em>).
+            </span>
+          ),
+        },
+        {
+          lead: 'Bases de données',
+          text: 'Génération du schéma d’une base de données à partir des classes métier, génération inverse des classes Java à partir d’une base existante, ou génération de scripts de migration.',
+        },
+        {
+          lead: 'Analyse de langage',
+          text: (
+            <span>
+              Compilation d’une grammaire ou d’expressions régulières en code exécutable, par exemple avec le générateur
+              d’analyseur lexical{' '}
+              <Cloze active={cloze}>
+                <strong>JFlex</strong>
+              </Cloze>
+              .
+            </span>
+          ),
+        },
+        {
+          lead: 'Documentation et tests',
+          text: 'Production automatisée de la documentation technique (comme la Javadoc) ainsi que de squelettes ou de suites de tests générés.',
+        },
+      ]}
+    />
 
     <MiniExercise
-      title="Audit rapide : Assertions, Optional & Niveau de Log"
+      title="Audit rapide : Assertions, Optional et niveau de journalisation"
       prompt={
-        <p>
-          1) Pourquoi écrire <code className="font-mono">assert amount &gt; 0;</code> en première ligne d’une méthode{' '}
-          <code className="font-mono">public void deposit(int amount)</code> est-il risqué ?<br />
-          2) Si <code className="font-mono">LOG.setLevel(Level.WARNING)</code>, quels appels parmi{' '}
-          <code className="font-mono">severe</code>, <code className="font-mono">warning</code>,{' '}
-          <code className="font-mono">info</code> et <code className="font-mono">finest</code> s’affichent ?
-        </p>
-      }
-      solution={
         <div className="space-y-1.5">
           <p>
-            1) En méthode <strong>publique</strong>, un appelant peut passer une entrée invalide en production où la JVM
-            tourne sans <code className="font-mono">-ea</code> : l’assertion sera ignorée ! Il faut un{' '}
-            <strong>Guard</strong> : <code className="font-mono">if (amount &lt;= 0) throw new IllegalArgumentException(...)</code>.
+            1) Pourquoi écrire <code className="font-mono">assert amount &gt; 0;</code> en première ligne d’une méthode{' '}
+            <code className="font-mono">public void deposit(int amount)</code> est-il dangereux en production ?
           </p>
           <p>
-            2) Seuls <code className="font-mono">LOG.severe</code> et <code className="font-mono">LOG.warning</code>{' '}
-            sont enregistrés (<code className="font-mono">info</code> et <code className="font-mono">finest</code> sont
-            en dessous du seuil <code className="font-mono">WARNING</code>).
+            2) Si un journaliseur JDK est configuré avec <code className="font-mono">LOG.setLevel(Level.WARNING)</code>,
+            lesquels parmi les appels <code className="font-mono">severe</code>, <code className="font-mono">warning</code>,{' '}
+            <code className="font-mono">info</code> et <code className="font-mono">finest</code> seront effectivement
+            enregistrés ?
+          </p>
+        </div>
+      }
+      solution={
+        <div className="space-y-2">
+          <p>
+            1) Parce que la méthode est <strong>publique</strong> : un appelant externe peut parfaitement transmettre un
+            montant négatif ou nul en production. Or, la JVM exécutée sans l’option <code className="font-mono">-ea</code>{' '}
+            ignore purement et simplement les instructions <code className="font-mono">assert</code>. Il faut donc
+            protéger cette frontière publique par un <strong>garde</strong> :{' '}
+            <code className="font-mono">if (amount &lt;= 0) throw new IllegalArgumentException(...)</code>.
+          </p>
+          <p>
+            2) Seuls les messages de gravité supérieure ou égale au seuil <code className="font-mono">WARNING</code> sont
+            conservés : <code className="font-mono">LOG.severe</code> et <code className="font-mono">LOG.warning</code>{' '}
+            s’affichent donc, tandis que <code className="font-mono">LOG.info</code> et{' '}
+            <code className="font-mono">LOG.finest</code> sont filtrés.
           </p>
         </div>
       }

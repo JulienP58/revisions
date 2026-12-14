@@ -2,6 +2,8 @@ import React from 'react';
 import {
   Callout,
   CodeBlock,
+  CourseBlock,
+  KeyPointsList,
   MiniExercise,
   SectionHeading,
   SheetTable,
@@ -10,9 +12,9 @@ import {
 import { Cloze } from '../../Cloze';
 
 const StateAndDispatchSvg: React.FC = () => (
-  <div className="rounded-2xl border border-indigo-200/80 dark:border-slate-800 bg-white dark:bg-slate-950/70 p-4 overflow-x-auto">
+  <div className="rounded-xl border border-zinc-200/85 dark:border-zinc-800 bg-white dark:bg-zinc-950/70 p-4 overflow-x-auto">
     <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400 mb-2">
-      Schéma UML — Patron État (`TCP/IP` · Slide 9) &amp; Double Dispatch (`MoneyBag.add(SingleMoney)`)
+      Schéma UML — Patron État (TCP/IP) et mécanisme du Double Dispatch (MoneyBag.add(SingleMoney))
     </p>
     <svg viewBox="0 0 680 190" className="w-full max-w-2xl mx-auto h-auto">
       {/* LEFT: STATE */}
@@ -84,137 +86,174 @@ export const GlSheet6: React.FC<{ cloze: boolean }> = ({ cloze }) => (
     <SectionHeading
       id="g6-state-template"
       num="01"
-      title="Patron État (State) & Template Method"
-      subtitle="Isoler les comportements par état · Squelette d’algorithme & crochets (hooks)."
+      title="Patron État (State) et Patron Méthode Patron (Template Method)"
+      subtitle="Remplacer les machines à états remplies de switch et factoriser un squelette d’algorithme."
     />
 
-    <div className="grid gap-4 md:grid-cols-2">
-      <div className="rounded-2xl border border-indigo-200/80 dark:border-slate-800 bg-indigo-50/40 dark:bg-slate-950/50 p-4 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-        <p className="font-bold text-indigo-800 dark:text-indigo-300">
-          État (State · Objects for States · Envelope-Letter)
-        </p>
-        <p>
-          Élimine les longs <code className="font-mono text-xs">if/switch</code> sur l’état interne (<code className="font-mono text-xs">TCP/IP</code>,{' '}
-          <code className="font-mono text-xs">DrawingContext</code>, TD <code className="font-mono text-xs">Connection</code>).
-        </p>
-        <ul className="list-disc pl-5 space-y-1 text-xs">
-          <li><strong>Transitions</strong> : par le contexte (moins robuste) ou par les états (connaissent le contexte).</li>
-          <li><strong>Création</strong> : à l’init du contexte ou paresseuse.</li>
-          <li>
-            <strong>Partage</strong> :{' '}
-            <Cloze active={cloze}>possible entre plusieurs contextes si les états n’ont pas de propriétés</Cloze>.
-          </li>
-        </ul>
-      </div>
+    <CourseBlock title="Isoler les comportements dépendants d’un état interne">
+      <p>
+        Lorsqu’un objet comme une connexion <code>TCP/IP</code> ou la classe <code>Connection</code> du TD 3.6.2 change
+        complètement de comportement selon son état courant (<code>Open</code>, <code>Close</code>, <code>Idle</code>,{' '}
+        ou <code>Offline</code> / <code>Online</code>), une implémentation naïve finit par dupliquer les mêmes blocs{' '}
+        <code>if</code> ou <code>switch</code> dans chacune de ses méthodes.
+      </p>
+      <p>
+        Le <strong>patron État</strong> (aussi appelé <em>Objects for States</em> ou <em>Envelope-Letter</em>) supprime
+        ces conditionnelles en représentant chaque état possible par une classe dédiée. L’objet contexte conserve une
+        référence vers son état courant et lui délègue systématiquement ses opérations.
+      </p>
+    </CourseBlock>
 
-      <div className="rounded-2xl border border-rose-200/80 dark:border-slate-800 bg-rose-50/40 dark:bg-slate-950/50 p-4 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-        <p className="font-bold text-rose-800 dark:text-rose-300">
-          Template Method &amp; Crochets (Hooks)
-        </p>
-        <p>
-          Brique de base des frameworks : définit le <strong>squelette fixe</strong> d’un algorithme (
-          <code className="font-mono text-xs">Application.openDocument()</code>) et délègue des points de variation (
-          <strong>crochets</strong> : <code className="font-mono text-xs">canOpenDocument()</code>,{' '}
-          <code className="font-mono text-xs">doCreateDocument()</code>, <code className="font-mono text-xs">doRead()</code>).
-        </p>
-        <p className="text-xs">
-          <strong>Compromis</strong> :{' '}
-          <Cloze active={cloze}>minimiser le nombre d’opérations primitives à redéfinir</Cloze> ; préfixe{' '}
-          <code className="font-mono">Do-</code> (convention MacApp).
-        </p>
-      </div>
-    </div>
+    <KeyPointsList
+      title="Points clés des patrons État et Template Method"
+      items={[
+        {
+          lead: 'Qui déclenche les transitions dans le patron État ?',
+          text: 'Elles peuvent être gérées soit par le contexte (ce qui reste moins robuste lorsque les états se multiplient), soit directement par les classes d’état elles-mêmes qui connaissent alors le contexte pour le faire changer d’état.',
+        },
+        {
+          lead: 'Partage et création des états',
+          text: (
+            <>
+              Les états peuvent être créés à l’initialisation du contexte ou à la demande (paresseusement). De plus,{' '}
+              <Cloze active={cloze}>
+                les instances d’état peuvent être partagées entre plusieurs contextes si elles ne possèdent pas de
+                propriétés propres
+              </Cloze>{' '}
+              (combinaison État + Singleton ou Flyweight).
+            </>
+          ),
+        },
+        {
+          lead: 'Template Method et crochets (hooks)',
+          text: (
+            <>
+              Brique fondamentale des frameworks orientés objet, la méthode patron fixe le <strong>squelette</strong>{' '}
+              d’un algorithme dans une super-classe (comme <code>Application.openDocument()</code>) et délègue certaines
+              étapes variables, appelées <strong>crochets</strong> (<code>canOpenDocument()</code>,{' '}
+              <code>doCreateDocument()</code>, <code>doRead()</code>), aux sous-classes. Par convention (issue de
+              MacApp), on préfixe souvent ces crochets par <code>Do-</code> et l’on veille à{' '}
+              <Cloze active={cloze}>minimiser le nombre d’opérations primitives à redéfinir</Cloze>.
+            </>
+          ),
+        },
+      ]}
+    />
 
     {/* 02 : Stratégie & Objet nul (Cours 4.2 & 4.3) */}
     <SectionHeading
       id="g6-strategy-null"
       num="02"
-      title="Patron Stratégie (Strategy) & Patron Objet nul (Null Object)"
-      subtitle="Algorithmes interchangeables à l’exécution (`Comparator`, `HttpServlet`) · Éliminer les tests `null` (`EmptyList`, `Optional`)."
+      title="Patron Stratégie (Strategy) et Patron Objet nul (Null Object)"
+      subtitle="Rendre des algorithmes interchangeables à l’exécution et éliminer définitivement les tests null."
     />
 
-    <div className="grid gap-4 md:grid-cols-2">
-      <div className="rounded-2xl border border-emerald-200/80 dark:border-slate-800 bg-emerald-50/40 dark:bg-slate-950/50 p-4 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-        <p className="font-bold text-emerald-800 dark:text-emerald-300">
-          Stratégie (Strategy · Cours 4.2)
-        </p>
-        <p>
-          <strong>Intention</strong> : définir une <strong>famille d’algorithmes</strong>, encapsuler chacun d’eux et les
-          rendre <strong>interchangeables à l’exécution</strong> indépendamment des clients (ex.{' '}
-          <code className="font-mono text-xs">SortedList</code> ◇— <code className="font-mono text-xs">algorithm [1]</code> —{' '}
-          <code className="font-mono text-xs">SortAlgorithm</code> ← <code className="font-mono text-xs">BubbleSort</code>,{' '}
-          <code className="font-mono text-xs">QuickSort</code>, <code className="font-mono text-xs">MergeSort</code>).
-        </p>
-        <ul className="list-disc pl-5 space-y-1 text-xs">
-          <li><strong>(+)</strong> Famille réutilisable, alternative à l’héritage, supprime les longues conditionnelles.</li>
-          <li>
-            <strong>(−)</strong>{' '}
-            <Cloze active={cloze}>Le client doit connaître les différences entre stratégies pour choisir</Cloze> ; coût de
-            communication Contexte ↔ Stratégie ; multiplie le nombre d’objets.
-          </li>
-          <li>
-            <strong>C++ &amp; Java JDK</strong> : templates de classes en C++ ; en Java :{' '}
-            <Cloze active={cloze}><strong>java.util.Comparator</strong> (`Collections.sort/min/max`) et <strong>javax.servlet.http.HttpServlet</strong> (`HttpServletRequest` / `HttpServletResponse`)</Cloze>.
-          </li>
-        </ul>
-      </div>
+    <CourseBlock title="Stratégie : encapsuler une famille d’algorithmes interchangeables">
+      <p>
+        Imaginez une classe <code>SortedList</code> qui doit pouvoir trier ses éléments tantôt par tri à bulles, tantôt
+        par tri rapide ou tri fusion, et pouvoir <strong>changer d’algorithme pendant l’exécution</strong>. Plutôt que
+        de sous-classer <code>SortedList</code> ou d’empiler des conditions, le <strong>patron Stratégie</strong>{' '}
+        encapsule chaque algorithme dans une classe implémentant une interface commune (<code>SortAlgorithm</code>) et
+        relie le contexte à la stratégie par composition (<code>setAlgorithm()</code>).
+      </p>
+      <p>
+        Le patron Stratégie supprime les longues conditionnelles et constitue une alternative souple à l’héritage. En
+        contrepartie,{' '}
+        <Cloze active={cloze}>
+          le client doit connaître les différences entre les stratégies disponibles pour choisir la bonne
+        </Cloze>
+        , il existe un léger surcoût de communication entre le contexte et la stratégie, et le nombre total d’objets
+        augmente. En C++, des <strong>templates de classes</strong> permettent parfois de configurer une stratégie dès
+        la compilation. Dans l’écosystème Java, les deux exemples phares du cours sont{' '}
+        <Cloze active={cloze}>
+          <strong><code>java.util.Comparator</code></strong> (utilisé par <code>Collections.sort/min/max</code>) et{' '}
+          <strong><code>javax.servlet.http.HttpServlet</code></strong> (avec <code>HttpServletRequest</code> et{' '}
+          <code>HttpServletResponse</code>)
+        </Cloze>
+        .
+      </p>
+    </CourseBlock>
 
-      <div className="rounded-2xl border border-amber-200/80 dark:border-slate-800 bg-amber-50/40 dark:bg-slate-950/50 p-4 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-        <p className="font-bold text-amber-800 dark:text-amber-300">
-          Objet nul (Null Object · Cours 4.3 · Woolf 1996, Henney 2003)
-        </p>
-        <p>
-          <strong>Situation problématique</strong> : <code className="font-mono text-xs">Service</code> →{' '}
-          <code className="font-mono text-xs">[0,1] log</code> → <code className="font-mono text-xs">Log</code> obligé de
-          tester <code className="font-mono text-xs">if (log != null)</code> avant chaque usage.
-        </p>
-        <ul className="list-disc pl-5 space-y-1 text-xs">
-          <li>
-            <strong>Structure</strong> : <code className="font-mono">Client</code> → <code className="font-mono">AbstractCollaborator</code> ←{' '}
-            <code className="font-mono">ActualCollaborator</code> &amp; <code className="font-mono">NullCollaborator</code> (« Does nothing »).
-            Plusieurs collaborateurs nuls possibles si plusieurs façons de « ne rien faire ».
-          </li>
-          <li>
-            <strong>(+)</strong> Plus de tests <code className="font-mono">null</code>, comportement nul encapsulé/partageable,{' '}
-            <Cloze active={cloze}><strong>valeurs nulles typées</strong></Cloze>.
-          </li>
-          <li>
-            <strong>(−)</strong> 1 classe nulle par classe abstraite ; difficile si les clients ne s’accordent pas sur « ne rien faire » ;{' '}
-            <Cloze active={cloze}>un objet nul reste toujours nul et ne peut pas se transformer en objet réel</Cloze>.
-          </li>
-          <li>
-            <strong>Combinaisons</strong> : souvent un <strong>Singleton</strong> ; peut être une <strong>Stratégie</strong> ou un <strong>État</strong> particulier.
-          </li>
-        </ul>
-      </div>
-    </div>
+    <CourseBlock title="Objet nul : fournir un substitut typé qui ne fait rien">
+      <p>
+        Lorsqu’un service possède un collaborateur facultatif — par exemple une association{' '}
+        <code>Service → [0,1] log : Log</code> — chaque appel oblige le client à tester <code>if (log != null)</code>{' '}
+        avant d’utiliser l’objet. Le <strong>patron Objet nul</strong> (décrit par Bobby Woolf en 1996, puis Panu
+        Viljamaa en 1997, Jeffery Walker en 2002 et Kevlin Henney en 2003) résout ce problème en introduisant une
+        implémentation concrète <code>NullCollaborator</code> qui partage exactement la même interface mais fournit un
+        comportement neutre (« ne fait rien » ou valeur par défaut).
+      </p>
+    </CourseBlock>
+
+    <KeyPointsList
+      title="Avantages, limites et combinaisons du patron Objet nul (Cours 4.3)"
+      items={[
+        {
+          lead: 'Avantages majeurs',
+          text: (
+            <>
+              Le code client est débarrassé des vérifications de nullité répétitives, le comportement neutre est
+              encapsulé et réutilisable, et l’on dispose de{' '}
+              <Cloze active={cloze}>
+                <strong>valeurs nulles typées</strong>
+              </Cloze>
+              . Si plusieurs façons de « ne rien faire » existent, plusieurs classes nulles peuvent même coexister.
+            </>
+          ),
+        },
+        {
+          lead: 'Trois limites à connaître',
+          text: (
+            <>
+              Ce patron peut obliger à créer une classe nulle pour chaque classe abstraite ; il devient difficile à
+              appliquer si les clients ne s’accordent pas sur le sens de « ne rien faire » ; enfin,{' '}
+              <Cloze active={cloze}>
+                un objet nul reste définitivement un collaborateur nul et ne peut pas se transformer ultérieurement en
+                collaborateur réel
+              </Cloze>
+              .
+            </>
+          ),
+        },
+        {
+          lead: 'Combinaisons et alternative Java 8+',
+          text: 'Comme il ne possède pas d’état propre, un Objet nul est très souvent implémenté en Singleton ; il peut aussi jouer le rôle d’une Stratégie ou d’un État particulier. En Java moderne, la classe Optional<T> offre une alternative qui rend l’absence explicite dans le type.',
+        },
+      ]}
+    />
 
     <WorkedExample
-      title="Objet nul en Java : CustomerFactory, OpenJDK `Collections.EMPTY_LIST` & Alternative `Optional`"
-      prompt="Montrer comment `NullCustomer` et `Collections.emptyList()` (OpenJDK) éliminent les tests `null`, et comparer avec l’alternative `Optional<Customer>` (Cours 4.3 · Slides 8–12)."
+      title="Objet nul en pratique : CustomerFactory, OpenJDK Collections.EMPTY_LIST et Optional"
+      prompt={
+        <p>
+          Montrer comment <code>NullCustomer</code> et la classe interne <code>EmptyList</code> d’OpenJDK éliminent les
+          tests <code>null</code>, puis comparer cette approche avec l’alternative <code>Optional&lt;Customer&gt;</code>{' '}
+          (Cours 4.3).
+        </p>
+      }
     >
       <CodeBlock
-        label="NullCustomer, OpenJDK EmptyList & Optional (Cours 4.3)"
+        label="NullCustomer, OpenJDK EmptyList (Singleton + Objet nul) et Optional"
         langColor="text-amber-200"
-        code={`// 1) AbstractCustomer / RealCustomer / NullCustomer + CustomerFactory
+        code={`// 1) Exemple du cours : AbstractCustomer / RealCustomer / NullCustomer
 public class NullCustomer extends AbstractCustomer {
     @Override public String getName() { return "Not Available in Customer Database"; }
     @Override public boolean isNil()  { return true; }
 }
-// CustomerFactory.getCustomer(name) : renvoie RealCustomer si dans {"Rob","Joe","Julie"}, sinon new NullCustomer()
+// CustomerFactory.getCustomer(name) renvoie RealCustomer si le nom est connu, sinon new NullCustomer()
 
-// 2) OpenJDK java.util.Collections — EmptyList (Singleton + Objet nul !)
+// 2) OpenJDK java.util.Collections : EmptyList (Singleton + Objet nul)
 public static final List EMPTY_LIST = new EmptyList<>();
 private static class EmptyList<E> extends AbstractList<E> implements RandomAccess, Serializable {
     public int size() { return 0; }
     public boolean isEmpty() { return true; }
-    public void clear() {}                       // ne fait rien !
+    public void clear() {}                       // comportement neutre
     public boolean contains(Object obj) { return false; }
     public boolean containsAll(Collection<?> c) { return c.isEmpty(); }
 }
 
 // 3) Alternative Java 8+ : Optional<Customer>
-Optional<Customer> customer = CustomerFactory.find("Bob"); // Optional.empty() / of(t) / ofNullable(t)
+Optional<Customer> customer = CustomerFactory.find("Bob");
 customer.ifPresent(each -> System.out.println(each));`}
       />
     </WorkedExample>
@@ -223,16 +262,32 @@ customer.ifPresent(each -> System.out.println(each));`}
     <SectionHeading
       id="g6-command-iterator"
       num="03"
-      title="Patron Commande (Lambdas & Macro) & Patron Itérateur"
-      subtitle="Requêtes en objets (`Runnable`, `editor::open`) · Externe vs Interne, `modCount` & `NullIterator`."
+      title="Patron Commande (Lambdas et Macros) et Patron Itérateur"
+      subtitle="Encapsuler des actions sous forme d’objets et parcourir des collections sans exposer leur structure."
     />
 
+    <CourseBlock title="Réifier une requête avec le patron Commande">
+      <p>
+        Le <strong>patron Commande</strong> transforme une requête ou une action en un objet autonome disposant d’une
+        méthode <code>execute()</code>. L’objet appelant (l’<code>Invoker</code>, comme <code>Executor</code> dans le
+        JDK) peut ainsi déclencher des actions (<code>Runnable</code>) sans connaître ni le récepteur réel ni la nature
+        précise du traitement. Cette encapsulation permet de mettre des commandes en file d’attente, de les journaliser,
+        d’implémenter l’annulation (Undo/Redo) ou de composer plusieurs commandes en une <code>Macro</code> (combinaison
+        avec Composite).
+      </p>
+    </CourseBlock>
+
     <WorkedExample
-      title="Commande en Java 7 vs Java 8+ (Macro, Lambdas & Références de méthode)"
-      prompt="Montrer comment la classe `Macro` exécute une suite de `Command` (combinaison Commande + Composite) et les 3 syntaxes pour y ajouter `editor.open()`."
+      title="Commande en Java 7 contre Java 8+ : Macro, lambdas et références de méthode"
+      prompt={
+        <p>
+          Montrer comment la classe <code>Macro</code> exécute une séquence de commandes et comparer les trois syntaxes
+          Java permettant d’y enregistrer l’action <code>editor.open()</code>.
+        </p>
+      }
     >
       <CodeBlock
-        label="Macro.java & Syntaxes Java 7 / 8 (Slides 8–9 Commande)"
+        label="Macro.java et les trois syntaxes d’enregistrement (Cours 5.3)"
         langColor="text-indigo-200"
         code={`public class Macro {
     private final List<Command> cmds = new ArrayList<>();
@@ -240,38 +295,55 @@ customer.ifPresent(each -> System.out.println(each));`}
     public void run() { cmds.forEach(Command::execute); }
 }
 
-// 1) Java 7 : classe anonyme
+// 1) Java 7 : classe interne anonyme verbeuse
 macro.addCommand(new Command() { @Override public void execute() { editor.open(); } });
 // 2) Java 8 : expression lambda
 macro.addCommand(() -> editor.open());
-// 3) Référence de méthode
+// 3) Java 8 : référence de méthode
 macro.addCommand(editor::open);
 // Dans le JDK : Executor (Invoker) → Runnable (Command) ← Thread / TimerTask`}
       />
     </WorkedExample>
 
+    <CourseBlock title="Parcourir uniformément un agrégat avec le patron Itérateur">
+      <p>
+        Le <strong>patron Itérateur</strong> sépare l’algorithme de parcours de la structure interne d’une collection
+        (liste chaînée, tableau, arbre). Il garantit qu’un client peut parcourir n’importe quel agrégat de la même
+        manière, voire mener plusieurs parcours simultanés sur la même collection.
+      </p>
+    </CourseBlock>
+
     <SheetTable
-      headers={['Aspect Itérateur', 'Détail clé du cours (Slides 2–14 Itérateur)']}
+      headers={['Aspect du patron Itérateur', 'Explication détaillée du cours (Cours 5.1)']}
       rows={[
         [
-          <strong>Externe vs Interne</strong>,
+          <strong>Itérateur externe contre interne</strong>,
           <Cloze active={cloze}>
-            Externe (client contrôle, ex. `while (it.hasNext())`) : souple pour comparer 2 collections. Interne (collection contrôle, ex. `forEach`, TD `select`/`forAll`/`collect`) : simple à utiliser &amp; idéal pour Composites récursifs.
+            Dans un itérateur externe (boucle <code>while (it.hasNext())</code>), c’est le client qui contrôle
+            l’avancement, ce qui facilite la comparaison parallèle de deux collections. Dans un itérateur interne (
+            <code>forEach</code>, ou <code>select/forAll/collect</code> du TD), la collection contrôle le parcours :
+            c’est plus simple à utiliser et particulièrement adapté aux Composites récursifs grâce à la pile d’appels.
           </Cloze>,
         ],
         [
-          <strong>Curseur &amp; Accès privilégié</strong>,
-          'Curseur = l’Agrégat porte l’algo de parcours, l’Itérateur garde juste la position. Accès privilégié : `friend` en C++, classe interne en Java.',
+          <strong>Curseur et accès privilégié</strong>,
+          'Lorsque l’agrégat porte lui-même l’algorithme de parcours, l’itérateur ne conserve que la position courante et devient un simple curseur. Pour accéder aux champs privés de la collection, on déclare l’itérateur comme classe interne en Java (équivalent de friend en C++).',
         ],
         [
-          <strong>Robustesse (`modCount`)</strong>,
+          <strong>Robustesse face aux modifications (modCount)</strong>,
           <Cloze active={cloze}>
-            Les collections Java incrémentent `modCount` à chaque ajout/suppression ; l’itérateur le copie à sa création et vérifie l’égalité avant chaque pas (fail-fast).
+            Les collections Java incrémentent un compteur interne <code>modCount</code> à chaque ajout ou suppression.
+            L’itérateur copie cette valeur à sa création et vérifie avant chaque pas qu’elle n’a pas changé : en cas
+            d’écart, il échoue immédiatement (mécanisme fail-fast).
           </Cloze>,
         ],
         [
           <strong>NullIterator</strong>,
-          <Cloze active={cloze}>`isDone()` renvoie toujours `true` (`hasNext() == false`) — élimine les cas limites sur les feuilles d’un Composite.</Cloze>,
+          <Cloze active={cloze}>
+            Un <code>NullIterator</code> renvoie toujours <code>isDone() == true</code> (soit{' '}
+            <code>hasNext() == false</code>). Il supprime tous les cas particuliers sur les feuilles lors du parcours
+            d’un arbre Composite.
+          </Cloze>,
         ],
       ]}
     />
@@ -280,51 +352,70 @@ macro.addCommand(editor::open);
     <SectionHeading
       id="g6-dispatch"
       num="04"
-      title="Simple Dispatch Java vs Patron Double Dispatch (TD 3.6.1)"
-      subtitle="Pourquoi `d.display(gb)` affiche `Displaying a Graphic` et comment `MoneyBag.add(Money)` le résout."
+      title="Simple Dispatch en Java contre Patron Double Dispatch (TD 3.6.1)"
+      subtitle="Pourquoi Java choisit les surcharges statiquement et comment l’addition polymorphe MoneyBag le contourne."
     />
 
-    <Callout type="trap" title="Piège d’examen : Dispatch statique des arguments en Java !">
+    <CourseBlock title="Comprendre la limite du simple dispatch en Java">
       <p>
-        Contrairement à C# (<code className="font-mono">dynamic</code>), Groovy ou Julia (multiple dispatch),{' '}
-        <strong>Java et C++</strong> choisissent la méthode selon le{' '}
-        <Cloze active={cloze}>
-          <strong>type DYNAMIQUE du receveur</strong> et le <strong>type STATIQUE des arguments</strong>
-        </Cloze>
-        . Ainsi, avec <code className="font-mono">Graphic gb = new Shape();</code>, l’appel{' '}
-        <code className="font-mono">d.display(gb)</code> appelle <code className="font-mono">display(Graphic)</code> !
+        Contrairement à des langages à dispatch multiple comme Julia, Groovy ou C# avec <code>dynamic</code>, Java et
+        C++ n’utilisent le polymorphisme dynamique que sur un seul objet : le <strong>receveur</strong> de l’appel.
+        Pour choisir entre plusieurs méthodes surchargées portant le même nom (comme <code>display(Graphic)</code> et{' '}
+        <code>display(Shape)</code>), le compilateur Java se fonde uniquement sur le <strong>type statique</strong> des
+        arguments.
       </p>
       <p>
-        <strong>Solution Double Dispatch</strong> : dans <code className="font-mono">MoneyBag.add(Money amount)</code>, on
-        fait <code className="font-mono">return amount.addMoneyBag(this);</code> — le 2e appel utilise le type dynamique de{' '}
-        <code className="font-mono">amount</code> !<br />
-        <strong>Inconvénient majeur</strong> : <Cloze active={cloze}>l’interface `Money` dépend de ses implémentations (`addSingleMoney`, `addMoneyBag`)</Cloze>.
+        Ainsi, avec la déclaration <code>Graphic gb = new Shape();</code>, l’appel <code>d.display(gb)</code> invoque{' '}
+        <code>display(Graphic)</code> et non <code>display(Shape)</code>, bien que l’objet en mémoire soit réellement
+        une <code>Shape</code>.
+      </p>
+    </CourseBlock>
+
+    <Callout type="trap" title="Mécanisme et contrepartie du patron Double Dispatch (TD 3.6.1)">
+      <p>
+        Pour faire dépendre le comportement du type dynamique de <strong>deux</strong> objets (par exemple additionner
+        deux <code>Money</code> pouvant être chacune un <code>SingleMoney</code> ou un <code>MoneyBag</code>), on
+        effectue <strong>deux appels polymorphes successifs</strong> en inversant les rôles : dans{' '}
+        <code>MoneyBag.add(Money amount)</code>, comme on connaît déjà le type réel de <code>this</code> (
+        <code>MoneyBag</code>), on appelle <code>return amount.addMoneyBag(this);</code>. Au second appel,{' '}
+        <code>amount</code> devient receveur et la JVM résout dynamiquement son type réel !
+      </p>
+      <p>
+        <strong>Inconvénient architectural majeur :</strong>{' '}
+        <Cloze active={cloze}>
+          l’interface <code>Money</code> doit déclarer des méthodes spécifiques à chaque implémentation (
+          <code>addSingleMoney</code> et <code>addMoneyBag</code>), ce qui la rend dépendante de ses propres classes
+          concrètes
+        </Cloze>
+        .
       </p>
     </Callout>
 
     <MiniExercise
-      title="Double Dispatch & Itérateurs internes (TD 3.6)"
+      title="Tracer un Double Dispatch et choisir les interfaces fonctionnelles Java"
       prompt={
         <p>
-          1) Avec <code className="font-mono">Money m1 = new SingleMoney(15, "EUR"); Money m2 = new SingleMoney(5, "GBP");</code>,
-          quelle méthode est invoquée au 1er puis au 2e dispatch de <code className="font-mono">m1.add(m2)</code> ?<br />
-          2) Quelle interface fonctionnelle Java (<code className="font-mono">Predicate</code>, <code className="font-mono">Consumer</code> ou{' '}
-          <code className="font-mono">Function</code>) correspond à <code className="font-mono">select</code>,{' '}
-          <code className="font-mono">forAll</code>, <code className="font-mono">forEach</code> et <code className="font-mono">collect</code> ?
+          1) Avec <code>Money m1 = new SingleMoney(15, "EUR");</code> et{' '}
+          <code>Money m2 = new SingleMoney(5, "GBP");</code>, quelles méthodes exactes sont invoquées lors du premier
+          puis du second dispatch de <code>m1.add(m2)</code> ?
+          <br />
+          2) À quelles interfaces fonctionnelles de <code>java.util.function</code> (<code>Predicate</code>,{' '}
+          <code>Consumer</code> ou <code>Function</code>) correspondent les itérateurs internes <code>select</code>,{' '}
+          <code>forAll</code>, <code>forEach</code> et <code>collect</code> du TD 3.6.3 ?
         </p>
       }
       solution={
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <p>
-            1) 1er dispatch : <code className="font-mono">SingleMoney.add(Money)</code> sur <code className="font-mono">m1</code>,
-            qui appelle <code className="font-mono">m2.addSingleMoney(this)</code>.<br />
-            2e dispatch : <code className="font-mono">SingleMoney.addSingleMoney(SingleMoney)</code> sur <code className="font-mono">m2</code> → devises différentes → renvoie un <code className="font-mono">new MoneyBag(this, other)</code> !
+            1) Au premier dispatch (sur le receveur <code>m1</code>), la JVM exécute{' '}
+            <code>SingleMoney.add(Money)</code>, qui déclenche <code>m2.addSingleMoney(this)</code>. Au second dispatch
+            (sur le receveur <code>m2</code>), elle invoque <code>SingleMoney.addSingleMoney(SingleMoney)</code> : les
+            devises étant différentes, un nouveau <code>MoneyBag</code> contenant les deux sommes est retourné.
           </p>
           <p>
-            2) <code className="font-mono">select</code> &amp; <code className="font-mono">forAll</code> →{' '}
-            <code className="font-mono">Predicate&lt;T&gt;</code> ; <code className="font-mono">forEach</code> →{' '}
-            <code className="font-mono">Consumer&lt;T&gt;</code> ; <code className="font-mono">collect</code> →{' '}
-            <code className="font-mono">Function&lt;T, R&gt;</code>.
+            2) <code>select</code> et <code>forAll</code> prennent un <code>Predicate&lt;T&gt;</code>,{' '}
+            <code>forEach</code> prend un <code>Consumer&lt;T&gt;</code>, et <code>collect</code> prend une{' '}
+            <code>Function&lt;T, R&gt;</code>.
           </p>
         </div>
       }
