@@ -810,4 +810,165 @@ export const BD3_QUIZ_QUESTIONS: Bd3QuizQuestion[] = [
     explanation:
       'Pour briser un interblocage (deadlock), le SGBD sélectionne une victime (ex. la plus jeune ou celle ayant fait le moins d’écritures), fait un ROLLBACK complet (libérant ses verrous) et la redémarre.',
   },
+
+  // ======================== ANNALE CC 13 MARS 2020 (12 QUESTIONS) ========================
+  {
+    id: 'bq-55',
+    moduleId: 'b2',
+    difficulty: 'examen',
+    question: '[Annale CC 2020 · Q3] Base Films (7 DF) : lesquelles des DF apportent de la redondance (même partiellement) ?',
+    code: '1. idArtiste,nom → anneeNaissance,prenom\n2. idArtiste,anneeNaissance → nom,prenom\n3. idFilm → titre,idRealisateur,genre,resume\n4. idFilm,idArtiste → nomRole\n5. idFilm,idArtiste,genre → nomRole\n6. idFilm,titre → annee,idRealisateur,titre\n7. idArtiste → nom,prenom',
+    options: [
+      'Les DF 1, 2, 5 et 6',
+      'Uniquement les DF 2 et 5',
+      'Les DF 1, 2, 5, 6 et 7',
+      'Uniquement les DF 5 et 6',
+    ],
+    correctIndex: 0,
+    explanation:
+      'DF 1 : nom superflu à gauche et prenom déjà dans (7). DF 2 : entièrement redondante avec (7). DF 5 : redondante avec (4) (genre superflu). DF 6 : titre superflu à gauche, titre→titre trivial et idRealisateur déjà dans (3) !',
+  },
+  {
+    id: 'bq-56',
+    moduleId: 'b2',
+    difficulty: 'examen',
+    question: '[Annale CC 2020 · Q5] En notant C = clé, PC = partie de clé et NC = non-clé, quels types de DF sont POSSIBLES dans une relation en FNBC ?',
+    options: [
+      'Uniquement C → NC et C → PC',
+      'C → NC, C → PC, PC → PC et NC → PC',
+      'Uniquement C → NC (C → PC est interdite)',
+      'C → NC, PC → NC et NC → PC',
+    ],
+    correctIndex: 0,
+    explanation:
+      'En FNBC, toute partie gauche de DF doit être une clé (ou super-clé) C ! Donc seuls C → NC et C → PC (triviale car PC ⊂ C) sont possibles. PC → PC et NC → PC ne sont autorisées qu’en 3FN !',
+  },
+  {
+    id: 'bq-57',
+    moduleId: 'b3',
+    difficulty: 'moyen',
+    question: '[Annale CC 2020 · Q6] En appliquant l’algorithme de Bernstein à la base Films (clé globale {idArtiste, idFilm}), combien de relations obtient-on ?',
+    options: [
+      '3 relations : R1(idArtiste,…), R2(idFilm,…) et R3(idFilm, idArtiste, nomRole)',
+      '4 relations (il faut ajouter une table pour la clé globale)',
+      '5 relations',
+      '2 relations',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Les 9 DF de la couverture minimale se regroupent en 3 parties gauches distinctes (idArtiste, idFilm, et (idFilm, idArtiste)). Comme R3 contient déjà la clé globale {idArtiste, idFilm}, on n’ajoute PAS de 4e table !',
+  },
+  {
+    id: 'bq-58',
+    moduleId: 'b4',
+    difficulty: 'examen',
+    question: '[Annale CC 2020 · Q7] Seules les clés primaires (Film.idFilm et Roles.(idFilm,idArtiste)) ont un index B+. Quel est le plan correct ET le plus optimisé pour SELECT titre, nomRole FROM Film NATURAL JOIN Roles WHERE année=2016 ?',
+    options: [
+      'π^{O(n)}_{titre,nomRole}( σ^{O(n)}_{annee=2016}(Film)  ⋈^{O(n·log m)}  Roles )',
+      'π^{O(n)}_{titre,nomRole}( σ^{O(log n)}_{annee=2016}(Film)  ⋈^{O(n·log m)}  Roles )',
+      'π^{O(n log n)}_{titre,nomRole}( σ^{O(n)}_{annee=2016}(Film)  ⋈^{O(n·m)}  Roles )',
+      'π^{O(n)}_{titre,nomRole}( σ^{O(n)}_{annee=2016}(Film  ⋈^{O(n·m)}  Roles) )',
+    ],
+    correctIndex: 0,
+    explanation:
+      'PIÈGE D’EXAMEN : il n’y a PAS d’index sur année, donc σ^{O(log n)} est impossible ! Il faut σ^{O(n)} sur Film (poussée avant la jointure), jointure par index B+ sur Roles en O(n·log m), et projection sans DISTINCT en O(n).',
+  },
+  {
+    id: 'bq-59',
+    moduleId: 'b4',
+    difficulty: 'moyen',
+    question: '[Annale CC 2020 · Q9] Film(idFilm:6, titre:20, annee:6, genre:20) a 5 000 tuples et nd(genre) = 20. Quelle est la taille en octets de SELECT * FROM Film WHERE genre = \'science-fiction\' ?',
+    options: ['13 000 octets', '250 octets', '14 000 octets', '52 000 octets'],
+    correctIndex: 0,
+    explanation:
+      'Cardinalité = 5 000 / 20 = 250 tuples. Taille d’un tuple Film = 6 + 20 + 6 + 20 = 52 octets. Volume = 250 × 52 = 13 000 octets !',
+    explanationLatex: '\\frac{5000}{20} \\times (6 + 20 + 6 + 20) = 250 \\times 52 = 13\\,000\\text{ octets}',
+  },
+  {
+    id: 'bq-60',
+    moduleId: 'b4',
+    difficulty: 'examen',
+    question: '[Annale CC 2020 · Q10] Avec 2 algos de sélection et 3 algos de jointure, combien de plans d’exécution possibles existe-t-il pour SELECT * FROM Film NATURAL JOIN Roles WHERE année > 2010 ?',
+    options: ['24 plans', '12 plans', '6 plans', '18 plans'],
+    correctIndex: 0,
+    explanation:
+      '2 positions pour σ (avant/après ⋈) × 2 ordres de jointure (F⋈R / R⋈F) × 2 algos de sélection × 3 algos de jointure = 2 × 2 × 2 × 3 = 24 plans !',
+  },
+  {
+    id: 'bq-61',
+    moduleId: 'b4',
+    difficulty: 'examen',
+    question: '[Annale CC 2020 · Q11] Roles(idFilm number, idArtiste number, nomRole varchar2(20)) contient 100 000 tuples (bloc 8192 o, entête 8 o, number = 6 o, alignement multiple de 4 o). Combien de blocs faut-il ?',
+    options: ['537 blocs', '390 blocs', '781 blocs', '490 blocs'],
+    correctIndex: 0,
+    explanation:
+      'Chaque attribut number (6 o) aligné sur un multiple de 4 occupe 8 octets ⇒ enregistrement = 8 (entête) + 8 + 8 + 20 = 44 octets ! 100 000 × 44 / 8192 = 537,1 ≈ 537 blocs !',
+    explanationLatex: '8 + 8 + 8 + 20 = 44\\text{ o/tuple} \\implies \\frac{100\\,000 \\times 44}{8192} \\approx 537\\text{ blocs}',
+  },
+  {
+    id: 'bq-62',
+    moduleId: 'b5',
+    difficulty: 'examen',
+    question: '[Annale CC 2020 · Q12] Sur l’arbre B+ d’ordre n = 3 de racine [78 | 103 | _] et feuilles [1,22,31], [78,82,_], [103,_,_], quelle séquence d’insertions ajoute un 3e niveau ?',
+    options: [
+      '(26, 32, 76)',
+      '(52, 70, 85)',
+      '(200, 70, 100, 150)',
+      'Aucune des trois séquences',
+    ],
+    correctIndex: 0,
+    explanation:
+      'La racine [78|103|_] a 1 place libre : il faut 2 splits de feuilles pour la faire déborder ! Avec (26,32,76) : 26 éclate [1,22,31] → [1,22] et [26,31] (racine [26|78|103] pleine), 32 remplit [26,31,32], et 76 l’éclate → split racine (3e niveau) !',
+  },
+  {
+    id: 'bq-63',
+    moduleId: 'b5',
+    difficulty: 'facile',
+    question: '[Annale CC 2020 · Q13] Un index CLAIRSEMÉ contient 100 pointeurs et chaque bloc stocke au plus 20 enregistrements. Combien d’enregistrements peut contenir au plus la relation ?',
+    options: ['2 000 enregistrements', '100 enregistrements', '200 enregistrements', '20 000 enregistrements'],
+    correctIndex: 0,
+    explanation:
+      'Dans un index clairsemé, chaque pointeur désigne un BLOC de données (jusqu’à 20 enregistrements) ⇒ 100 × 20 = 2 000 enregistrements au plus ! (Pour un index dense, ce serait 100.)',
+  },
+  {
+    id: 'bq-64',
+    moduleId: 'b5',
+    difficulty: 'moyen',
+    question: '[Annale CC 2020 · Q14] Bloc B+ de 4096 octets, clés de 4 octets, pointeurs de 8 octets. Combien de clés peut stocker un bloc ?',
+    options: ['340 clés', '511 clés', '360 clés', '341 clés'],
+    correctIndex: 0,
+    explanation:
+      '4n + 8(n + 1) ≤ 4096 ⇔ 12n ≤ 4088 ⇔ n = ⌊4088 / 12⌋ = 340 clés (340×4 + 341×8 = 4088 ≤ 4096 ; 341 ferait 4100 > 4096) !',
+    explanationLatex: '4n + 8(n+1) \\le 4096 \\implies n = \\lfloor 4088 / 12 \\rfloor = 340',
+  },
+  {
+    id: 'bq-65',
+    moduleId: 'b6',
+    difficulty: 'examen',
+    question: '[Annale CC 2020 · Q16 & Q17] En 2PL sur l1(A); e1(A); l2(B); e2(B); l1(B); e1(B); l2(A); e2(A), à quelles opérations T1 s’interrompt-elle et le deadlock se produit-il ?',
+    options: [
+      'T1 s’interrompt à l1(B), puis le deadlock survient à l2(A)',
+      'T1 s’interrompt à e1(B), puis le deadlock survient à e2(A)',
+      'T1 s’interrompt à l2(B), sans aucun deadlock',
+      'Aucun blocage : les verrous partagés autorisent l1(B) et l2(A)',
+    ],
+    correctIndex: 0,
+    explanation:
+      'T1 détient ve1(A) et T2 détient ve2(B). Dès que T1 demande vp1(B) pour l1(B), elle est bloquée par ve2(B). Puis quand T2 demande vp2(A) pour l2(A), elle est bloquée par ve1(A) ⇒ cycle QAQ = DEADLOCK !',
+  },
+  {
+    id: 'bq-66',
+    moduleId: 'b6',
+    difficulty: 'facile',
+    question: '[Annale CC 2020 · Q20] Quelles propriétés ACID sont assurées par les mécanismes de tolérance aux pannes (journalisation undo/redo, checkpoints) ?',
+    options: [
+      'Atomicité et Durabilité',
+      'Isolation et Cohérence',
+      'Durabilité uniquement',
+      'Les 4 propriétés ACID',
+    ],
+    correctIndex: 0,
+    explanation:
+      'La tolérance aux pannes garantit l’Atomicité (annuler les transactions interrompues par le crash via undo log) et la Durabilité (rejouer les transactions validées via redo log).',
+  },
 ];

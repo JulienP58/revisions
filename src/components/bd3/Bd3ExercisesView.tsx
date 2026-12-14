@@ -45,10 +45,10 @@ export const Bd3ExercisesView: React.FC<Bd3ExercisesViewProps> = ({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Exercices Corrigés — BD 3 (Cours 1–4 & TD 1–6)
+            Exercices Corrigés — BD 3 (TD 1–6 &amp; Annale CC 2020)
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Les {BD3_WORKED_EXERCISES.length} exercices complets du polycopié corrigés pas à pas (SQL, Normalisation, Coûts, B+ & Transactions).
+            Les {BD3_WORKED_EXERCISES.length} exercices complets du polycopié et l’Annale corrigée du 13 mars 2020 (20 Q) expliqués pas à pas.
           </p>
         </div>
 
@@ -68,7 +68,11 @@ export const Bd3ExercisesView: React.FC<Bd3ExercisesViewProps> = ({
             onClick={() => setGroupFilter(g.id)}
             className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
               groupFilter === g.id
-                ? 'border-violet-600 bg-violet-600 text-white shadow-xs'
+                ? g.id === 'annale'
+                  ? 'border-rose-600 bg-rose-600 text-white shadow-xs'
+                  : 'border-violet-600 bg-violet-600 text-white shadow-xs'
+                : g.id === 'annale'
+                ? 'border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20'
                 : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-violet-400'
             }`}
           >
@@ -89,7 +93,13 @@ export const Bd3ExercisesView: React.FC<Bd3ExercisesViewProps> = ({
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`inline-flex rounded-lg border px-2.5 py-0.5 font-mono text-xs font-bold ${colors.badge}`}>
+                    <span
+                      className={`inline-flex rounded-lg border px-2.5 py-0.5 font-mono text-xs font-bold ${
+                        ex.group === 'annale'
+                          ? 'bg-rose-500/12 text-rose-700 dark:text-rose-300 border-rose-500/30'
+                          : colors.badge
+                      }`}
+                    >
                       {ex.ref}
                     </span>
                     <span className="font-mono text-[11px] text-slate-400">

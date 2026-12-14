@@ -78,7 +78,7 @@ const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
   bd3: [
     { id: 'home', label: 'Accueil', sub: 'Programme Cours 1–4 & TD 1–6', icon: Home },
     { id: 'fiches', label: 'Fiches de cours', sub: '6 chapitres + Venn/B+/2PL', icon: BookOpen },
-    { id: 'exercices', label: 'Exercices corrigés', sub: `${BD3_WORKED_EXERCISES.length} exos Cours & TD 1–6`, icon: ClipboardCheck },
+    { id: 'exercices', label: 'Exercices corrigés', sub: `${BD3_WORKED_EXERCISES.length} exos TD 1–6 + Annale 2020`, icon: ClipboardCheck },
     { id: 'flashcards', label: 'Flashcards', sub: `${BD3_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
     { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier BD 3', icon: Gamepad2 },
   ],

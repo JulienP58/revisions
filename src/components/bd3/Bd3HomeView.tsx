@@ -44,7 +44,7 @@ export const Bd3HomeView: React.FC<Bd3HomeViewProps> = ({
         <div className="relative max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-3.5 py-1 text-xs font-semibold text-violet-800 dark:text-violet-300">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>L3 Informatique · XLG5IU280 · Nantes Université · Cours 1–4 & TD 1–6</span>
+            <span>L3 Informatique · XLG5IU280 · Nantes Université · TD 1–6 &amp; Annale CC 2020</span>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
@@ -100,7 +100,7 @@ export const Bd3HomeView: React.FC<Bd3HomeViewProps> = ({
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-700 dark:text-violet-400 hover:underline cursor-pointer"
           >
             <ClipboardCheck className="h-3.5 w-3.5" />
-            Voir les {BD3_WORKED_EXERCISES.length} exercices corrigés (Cours 1–4 & TD 1–6) →
+            Voir les {BD3_WORKED_EXERCISES.length} exercices corrigés (TD 1–6 &amp; Annale CC 2020) →
           </button>
         </div>
 

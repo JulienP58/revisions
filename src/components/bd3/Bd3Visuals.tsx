@@ -203,6 +203,73 @@ export const BPlusAfterInsert8Svg: React.FC = () => (
   </div>
 );
 
+/* ============ 2b. ARBRE B+ ANNALE CC 2020 Q12 (n = 3) ============ */
+export const BPlusAnnale2020Svg: React.FC = () => (
+  <div className="rounded-xl border border-rose-500/30 bg-white dark:bg-slate-900 p-4 text-center space-y-2 overflow-x-auto">
+    <p className="font-mono text-[11px] font-bold text-rose-700 dark:text-rose-400">
+      Annale CC 2020 (Q12) — Arbre B+ initial d’ordre n = 3 (racine [78 | 103 | _], 1re feuille PLEINE)
+    </p>
+    <svg viewBox="0 0 460 150" className="mx-auto h-36 w-auto min-w-[380px]">
+      <defs>
+        <marker id="bp-ann" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#e11d48" />
+        </marker>
+        <marker id="bp-ann-l" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669" />
+        </marker>
+      </defs>
+      {/* Root [78 | 103 | _] */}
+      <g transform="translate(165, 10)">
+        <rect x="0" y="0" width="132" height="30" rx="6" fill="#ffe4e6" stroke="#e11d48" strokeWidth="2" />
+        <line x1="44" y1="0" x2="44" y2="30" stroke="#e11d48" strokeWidth="1.4" />
+        <line x1="88" y1="0" x2="88" y2="30" stroke="#e11d48" strokeWidth="1.4" />
+        <text x="22" y="19" textAnchor="middle" className="fill-rose-950 font-mono text-xs font-bold">78</text>
+        <text x="66" y="19" textAnchor="middle" className="fill-rose-950 font-mono text-xs font-bold">103</text>
+        <text x="110" y="19" textAnchor="middle" className="fill-slate-400 font-mono text-xs">—</text>
+      </g>
+
+      <line x1="170" y1="40" x2="78" y2="96" stroke="#e11d48" strokeWidth="1.8" markerEnd="url(#bp-ann)" />
+      <line x1="210" y1="40" x2="230" y2="96" stroke="#e11d48" strokeWidth="1.8" markerEnd="url(#bp-ann)" />
+      <line x1="252" y1="40" x2="382" y2="96" stroke="#e11d48" strokeWidth="1.8" markerEnd="url(#bp-ann)" />
+
+      {/* 3 Leaves (n=3) */}
+      {[
+        { x: 18, vals: ['1', '22', '31'], full: true },
+        { x: 170, vals: ['78', '82', '—'], full: false },
+        { x: 322, vals: ['103', '—', '—'], full: false },
+      ].map((lf, li) => (
+        <g key={li} transform={`translate(${lf.x}, 100)`}>
+          <rect
+            x="0"
+            y="0"
+            width="120"
+            height="30"
+            rx="6"
+            fill={lf.full ? '#fef3c7' : '#d1fae5'}
+            stroke={lf.full ? '#d97706' : '#059669'}
+            strokeWidth="1.8"
+          />
+          <line x1="40" y1="0" x2="40" y2="30" stroke={lf.full ? '#d97706' : '#059669'} strokeWidth="1.2" />
+          <line x1="80" y1="0" x2="80" y2="30" stroke={lf.full ? '#d97706' : '#059669'} strokeWidth="1.2" />
+          {lf.vals.map((v, vi) => (
+            <text
+              key={vi}
+              x={20 + vi * 40}
+              y="19"
+              textAnchor="middle"
+              className={`font-mono text-xs font-bold ${v === '—' ? 'fill-slate-400' : 'fill-slate-900'}`}
+            >
+              {v}
+            </text>
+          ))}
+        </g>
+      ))}
+      <line x1="138" y1="115" x2="166" y2="115" stroke="#059669" strokeWidth="1.8" markerEnd="url(#bp-ann-l)" />
+      <line x1="290" y1="115" x2="318" y2="115" stroke="#059669" strokeWidth="1.8" markerEnd="url(#bp-ann-l)" />
+    </svg>
+  </div>
+);
+
 /* ============ 3. GRAPHES DE DEPENDANCES (TD 6 O3 vs O4) ============ */
 export const PrecedenceGraphsSvg: React.FC = () => (
   <div className="grid gap-3 sm:grid-cols-2">
