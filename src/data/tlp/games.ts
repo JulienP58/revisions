@@ -229,7 +229,7 @@ export const TLP_TRUE_FALSE_ITEMS: TlpTrueFalseItem[] = [
     statement: 'Tout système de réécriture localement confluent est automatiquement confluent.',
     isTrue: false,
     trapLabel: 'Piège Newman !',
-    explanation: 'FAUX ! Sans la TERMINAISON, c’est faux : le système a → b, b → a, a → c, b → d (Ex 4.5) est localement confluent mais PAS confluent !',
+    explanation: 'FAUX ! Sans l’hypothèse de TERMINAISON, la confluence locale n’implique pas la confluence globale (le Lemme de Newman exige les deux).',
   },
   {
     id: 'ttf-30',
@@ -311,7 +311,7 @@ export const TLP_MATCH_DECKS: TlpMatchDeck[] = [
       { id: 'c3', left: 'Sablier f < d,e < b,c < a', right: 'Min et max existent, mais PAS un treillis' },
       { id: 'c4', left: 'Suite (a^n b) en lexico', right: 'Lexico sur Σ* n’est PAS bien-fondé' },
       { id: 'c5', left: 'Voitures même couleur', right: 'P(1) ⇒ P(2) échoue (pas de chevauchement)' },
-      { id: 'c6', left: 'c ← a ⇄ b → d', right: 'Localement confluent MAIS pas confluent' },
+      { id: 'c6', left: 'bbab → bb et bbb (Ex 4.1)', right: 'Terminant MAIS non localement confluent' },
     ],
   },
   {

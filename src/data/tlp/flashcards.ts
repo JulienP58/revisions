@@ -360,14 +360,6 @@ export const TLP_FLASHCARDS: TlpFlashcard[] = [
     answerLatex: '\\text{Terminant} \\;\\land\\; \\text{Localement confluent} \\implies \\text{Confluent (Convergent)}',
   },
   {
-    id: 'tfc-47',
-    moduleId: 't4',
-    tag: 'Contre-exemple TD 4',
-    question: 'Quel système minimal (Ex 4.5) montre que « localement confluent » N’implique PAS « confluent » sans terminaison ?',
-    answer: 'a → b, b → a, a → c, b → d ! Il est localement confluent (b→a→c rejoint c ; a→b→d rejoint d) mais PAS confluent (a → c et a → b → d avec c, d formes normales distinctes) car a → b → a → … ne termine pas.',
-    answerLatex: 'c \\leftarrow a \\leftrightarrows b \\rightarrow d',
-  },
-  {
     id: 'tfc-48',
     moduleId: 't4',
     tag: 'Méthode',
@@ -389,20 +381,5 @@ export const TLP_FLASHCARDS: TlpFlashcard[] = [
     question: 'Quelle mesure h(u) prouve la terminaison de {ca → aa, bc → bb, ba → aa} (Ex 4.9) ?',
     answer: 'h(u) = |u|_b + 2·|u|_c (poids a=0, b=1, c=2). On vérifie : h(ca)=2 > h(aa)=0, h(bc)=3 > h(bb)=2, h(ba)=1 > h(aa)=0 !',
     answerLatex: 'h(u) = |u|_b + 2\\cdot |u|_c \\quad (w(a)=0,\\; w(b)=1,\\; w(c)=2)',
-  },
-  {
-    id: 'tfc-51',
-    moduleId: 't4',
-    tag: 'Peano TD 4',
-    question: 'Quelles règles de réécriture définissent la multiplication mul sur les entiers de Peano (zero, succ, add) ?',
-    answer: 'mul(zero, y) ↪ zero et mul(succ(x), y) ↪ add(y, mul(x, y)) (ou add(mul(x, y), y)).',
-    answerLatex: '\\mathrm{mul}(\\mathrm{zero}, y) \\hookrightarrow \\mathrm{zero} \\quad;\\quad \\mathrm{mul}(\\mathrm{succ}(x), y) \\hookrightarrow \\mathrm{add}(y, \\mathrm{mul}(x, y))',
-  },
-  {
-    id: 'tfc-52',
-    moduleId: 't4',
-    tag: 'Dérivée TD 4',
-    question: 'Quelles sont les 4 règles de réécriture pour dériver un polynôme (Ex 4.8) ?',
-    answer: 'deriv(n) ↪ 0 ; deriv(m·X^n) ↪ m·n·X^{n-1} ; deriv(P1+P2) ↪ deriv(P1)+deriv(P2) ; deriv(P1*P2) ↪ deriv(P1)*P2 + deriv(P2)*P1. Les règles poussent deriv vers les feuilles (constantes et monômes).',
   },
 ];

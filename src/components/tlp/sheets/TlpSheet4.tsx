@@ -11,7 +11,7 @@ import {
   SheetTable,
   WorkedExample,
 } from '../../sheets/SheetPrimitives';
-import { ConfluenceDiamondsSvg, NewmanCounterexampleSvg } from '../TlpVisuals';
+import { ConfluenceDiamondsSvg } from '../TlpVisuals';
 
 export const TlpSheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-10">
@@ -199,16 +199,6 @@ export const TlpSheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         }
       />
 
-      <CourseBlock title="Pourquoi l’hypothèse de terminaison est-elle indispensable dans Newman ?">
-        <p>
-          Sans terminaison, un système peut être localement confluent sans être confluent : c’est le contre-exemple
-          célèbre de l’exercice 4.5 ci-dessous, où les deux sommets centraux bouclent indéfiniment entre eux tout en
-          offrant chacun une sortie vers une forme normale distincte.
-        </p>
-      </CourseBlock>
-
-      <NewmanCounterexampleSvg />
-
       <KeyPointsList
         title="Méthode d’examen : lister et tester toutes les paires critiques sur des mots"
         items={[
@@ -261,44 +251,6 @@ export const TlpSheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
           },
         ]}
       />
-    </section>
-
-    {/* 4. Réécriture de termes : Peano & Dérivée */}
-    <section className="space-y-5">
-      <SectionHeading
-        id="t4-termes"
-        num="04"
-        title="Réécriture de termes : arithmétique de Peano et dérivation formelle"
-        subtitle="Appliquer les règles orientées à des arbres syntaxiques pour modéliser des calculs symboliques complets (exercices 4.7 et 4.8)."
-      />
-
-      <CourseBlock title="Des mots aux termes avec variables">
-        <p>
-          La réécriture se généralise directement aux termes contenant des variables : une règle{' '}
-          <MathFormula tex="l \hookrightarrow r" /> s’applique à un sous-terme dès qu’il existe une substitution{' '}
-          <MathFormula tex="\sigma" /> faisant correspondre le motif <MathFormula tex="l" /> à ce sous-terme (filtrage),
-          qui est alors remplacé par <MathFormula tex="\hat{\sigma}(r)" />. On peut ainsi coder entièrement les
-          opérations sur les entiers naturels de Peano ou un moteur de calcul formel pour dériver des polynômes.
-        </p>
-      </CourseBlock>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <FormulaCard
-          title="Arithmétique de Peano (TD 4, exercice 4.7)"
-          tex="\begin{aligned} \mathrm{add}(\mathrm{succ}(x), y) &\hookrightarrow \mathrm{add}(x, \mathrm{succ}(y)) \\ \mathrm{add}(\mathrm{zero}, x) &\hookrightarrow x \\ \mathrm{mul}(\mathrm{zero}, y) &\hookrightarrow \mathrm{zero} \\ \mathrm{mul}(\mathrm{succ}(x), y) &\hookrightarrow \mathrm{add}(y, \mathrm{mul}(x, y)) \end{aligned}"
-          cloze={cloze}
-          accent="text-teal-600 dark:text-teal-400"
-          note="En notant n pour succ(…succ(zero)…), le calcul transfère les constructeurs succ du premier argument vers le second : add(2, 2) → add(1, 3) → add(0, 4) → 4."
-        />
-        <FormulaCard
-          title="Dérivation formelle de polynômes (TD 4, exercice 4.8)"
-          tex="\begin{aligned} \mathrm{deriv}(n) &\hookrightarrow 0 \\ \mathrm{deriv}(m\cdot X^n) &\hookrightarrow m\cdot n \cdot X^{n-1} \\ \mathrm{deriv}(P_1 + P_2) &\hookrightarrow \mathrm{deriv}(P_1) + \mathrm{deriv}(P_2) \\ \mathrm{deriv}(P_1 * P_2) &\hookrightarrow \mathrm{deriv}(P_1)*P_2 + \mathrm{deriv}(P_2)*P_1 \end{aligned}"
-          cloze={cloze}
-          accent="text-amber-600 dark:text-amber-400"
-          note="Les règles font systématiquement descendre le symbole deriv vers des sous-termes strictement plus petits jusqu’aux feuilles (constantes et monômes), ce qui assure la terminaison."
-        />
-      </div>
-
       <MiniExercise
         title="Décider l’équivalence de deux mots dans un système convergent (TD 4, exercice 4.9)"
         prompt={

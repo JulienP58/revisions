@@ -604,21 +604,6 @@ export const TLP_QUIZ_QUESTIONS: TlpQuizQuestion[] = [
       'La propriété de morphisme fait que le contexte gauche h(x) et le contexte droit h(z) s’annulent : h(x)+h(l)+h(z) > h(x)+h(r)+h(z) dès que h(l) > h(r).',
   },
   {
-    id: 'tq-43',
-    moduleId: 't4',
-    difficulty: 'examen',
-    question: 'Dans l’Ex 4.5 (a → b, b → a, a → c, b → d), quelles propriétés vérifie cette relation abstraite ?',
-    options: [
-      'Localement confluente, mais NI confluente NI terminante',
-      'Confluente, mais pas terminante',
-      'Terminante et localement confluente, donc confluente',
-      'Ni localement confluente, ni confluente',
-    ],
-    correctIndex: 0,
-    explanation:
-      'C’est LE contre-exemple canonique au lemme de Newman sans terminaison ! Chaque divergence en 1 pas se rejoint (b→a→c rejoint c ; a→b→d rejoint d), mais a → c et a → b → d ne se rejoignent pas !',
-  },
-  {
     id: 'tq-44',
     moduleId: 't4',
     difficulty: 'moyen',
@@ -662,16 +647,6 @@ export const TLP_QUIZ_QUESTIONS: TlpQuizQuestion[] = [
     correctIndex: 0,
     explanation:
       'Un mot est irréductible s’il ne contient aucun des facteurs ba, ca, cb — autrement dit tous les a sont avant les b, qui sont avant les c : a^i b^j c^k.',
-  },
-  {
-    id: 'tq-47',
-    moduleId: 't4',
-    difficulty: 'facile',
-    question: 'Avec add(succ(x), y) ↪ add(x, succ(y)) et add(zero, x) ↪ x (Ex 4.7), combien d’étapes de réécriture réduit add(2, 2) en 4 ?',
-    options: ['3 étapes', '2 étapes', '4 étapes', '5 étapes'],
-    correctIndex: 0,
-    explanation:
-      'add(2, 2) → add(1, 3) → add(0, 4) → 4 : deux applications de la règle 1 puis une application de la règle 2, soit exactement 3 étapes.',
   },
   {
     id: 'tq-48',
@@ -732,7 +707,7 @@ export const TLP_QUIZ_QUESTIONS: TlpQuizQuestion[] = [
     ],
     correctIndex: 0,
     explanation:
-      'Lemme de Newman : Terminaison + Confluence locale ⇒ Confluence. Sans terminaison, le contre-exemple Ex 4.5 (c ← a ⇄ b → d) met le théorème en défaut.',
+      'Lemme de Newman : Terminaison + Confluence locale ⇒ Confluence. Sans terminaison, un système localement confluent peut ne pas être confluent.',
   },
   {
     id: 'tq-52',

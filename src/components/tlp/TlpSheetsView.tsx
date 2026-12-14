@@ -43,7 +43,6 @@ const TLP_TOC: Record<TlpModuleId, { id: string; label: string }[]> = {
     { id: 't4-notions', label: '01 · Clôtures & FN' },
     { id: 't4-terminaison', label: '02 · Mesures & Length-Lex' },
     { id: 't4-newman', label: '03 · Paires critiques & Newman' },
-    { id: 't4-termes', label: '04 · Peano & Dérivée' },
   ],
 };
 

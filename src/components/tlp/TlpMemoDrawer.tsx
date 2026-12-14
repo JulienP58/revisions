@@ -76,11 +76,11 @@ const MEMO_ITEMS: MemoItem[] = [
     tag: 'TD 4 · Réécriture',
     tex: '\\text{Terminant} \\;\\land\\; \\text{Localement confluent} \\xRightarrow{\\text{Newman}} \\text{Confluent (Convergent)} \\implies (u\\leftrightarrow^* v \\iff \\mathrm{NF}(u)=\\mathrm{NF}(v))',
     points: [
-      'Pour prouver la terminaison, on construit soit un morphisme additif h vers (ℕ, >) décroissant strictement sur chaque règle, soit on utilise l’ordre bien-fondé length-lex (longueur d’abord, puis ordre lexicographique) pour les règles de permutation comme ba ↪ ab.',
-      'Piège du Lemme de Newman : sans l’hypothèse de terminaison, un système localement confluent n’est pas nécessairement confluent (contre-exemple c ← a ⇄ b → d).',
+      'Pour prouver la terminaison, on construit soit un morphisme additif h vers (ℕ, >) décroissant strictement sur chaque règle (Ex 4.1, 4.2, 4.9), soit on utilise l’ordre bien-fondé length-lex (longueur d’abord, puis ordre lexicographique) pour les règles de permutation comme ba ↪ ab (Ex 4.6).',
+      'Piège du Lemme de Newman : l’hypothèse de terminaison est indispensable pour passer de la confluence locale à la confluence globale.',
       'La confluence locale se vérifie en calculant toutes les paires critiques (chevauchements des membres gauches) et en vérifiant que chacune rejoint un terme commun.',
     ],
-    keywords: 'newman confluence locale paire critique church rosser convergent forme normale terminaison length lex peano derivee',
+    keywords: 'newman confluence locale paire critique church rosser convergent forme normale terminaison length lex morphisme',
   },
 ];
 
