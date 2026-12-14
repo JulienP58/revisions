@@ -125,10 +125,104 @@ export const GlSheet6: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       </div>
     </div>
 
-    {/* 02 : Commande & Itérateur */}
+    {/* 02 : Stratégie & Objet nul (Cours 4.2 & 4.3) */}
+    <SectionHeading
+      id="g6-strategy-null"
+      num="02"
+      title="Patron Stratégie (Strategy) & Patron Objet nul (Null Object)"
+      subtitle="Algorithmes interchangeables à l’exécution (`Comparator`, `HttpServlet`) · Éliminer les tests `null` (`EmptyList`, `Optional`)."
+    />
+
+    <div className="grid gap-4 md:grid-cols-2">
+      <div className="rounded-2xl border border-emerald-200/80 dark:border-slate-800 bg-emerald-50/40 dark:bg-slate-950/50 p-4 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+        <p className="font-bold text-emerald-800 dark:text-emerald-300">
+          Stratégie (Strategy · Cours 4.2)
+        </p>
+        <p>
+          <strong>Intention</strong> : définir une <strong>famille d’algorithmes</strong>, encapsuler chacun d’eux et les
+          rendre <strong>interchangeables à l’exécution</strong> indépendamment des clients (ex.{' '}
+          <code className="font-mono text-xs">SortedList</code> ◇— <code className="font-mono text-xs">algorithm [1]</code> —{' '}
+          <code className="font-mono text-xs">SortAlgorithm</code> ← <code className="font-mono text-xs">BubbleSort</code>,{' '}
+          <code className="font-mono text-xs">QuickSort</code>, <code className="font-mono text-xs">MergeSort</code>).
+        </p>
+        <ul className="list-disc pl-5 space-y-1 text-xs">
+          <li><strong>(+)</strong> Famille réutilisable, alternative à l’héritage, supprime les longues conditionnelles.</li>
+          <li>
+            <strong>(−)</strong>{' '}
+            <Cloze active={cloze}>Le client doit connaître les différences entre stratégies pour choisir</Cloze> ; coût de
+            communication Contexte ↔ Stratégie ; multiplie le nombre d’objets.
+          </li>
+          <li>
+            <strong>C++ &amp; Java JDK</strong> : templates de classes en C++ ; en Java :{' '}
+            <Cloze active={cloze}><strong>java.util.Comparator</strong> (`Collections.sort/min/max`) et <strong>javax.servlet.http.HttpServlet</strong> (`HttpServletRequest` / `HttpServletResponse`)</Cloze>.
+          </li>
+        </ul>
+      </div>
+
+      <div className="rounded-2xl border border-amber-200/80 dark:border-slate-800 bg-amber-50/40 dark:bg-slate-950/50 p-4 space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+        <p className="font-bold text-amber-800 dark:text-amber-300">
+          Objet nul (Null Object · Cours 4.3 · Woolf 1996, Henney 2003)
+        </p>
+        <p>
+          <strong>Situation problématique</strong> : <code className="font-mono text-xs">Service</code> →{' '}
+          <code className="font-mono text-xs">[0,1] log</code> → <code className="font-mono text-xs">Log</code> obligé de
+          tester <code className="font-mono text-xs">if (log != null)</code> avant chaque usage.
+        </p>
+        <ul className="list-disc pl-5 space-y-1 text-xs">
+          <li>
+            <strong>Structure</strong> : <code className="font-mono">Client</code> → <code className="font-mono">AbstractCollaborator</code> ←{' '}
+            <code className="font-mono">ActualCollaborator</code> &amp; <code className="font-mono">NullCollaborator</code> (« Does nothing »).
+            Plusieurs collaborateurs nuls possibles si plusieurs façons de « ne rien faire ».
+          </li>
+          <li>
+            <strong>(+)</strong> Plus de tests <code className="font-mono">null</code>, comportement nul encapsulé/partageable,{' '}
+            <Cloze active={cloze}><strong>valeurs nulles typées</strong></Cloze>.
+          </li>
+          <li>
+            <strong>(−)</strong> 1 classe nulle par classe abstraite ; difficile si les clients ne s’accordent pas sur « ne rien faire » ;{' '}
+            <Cloze active={cloze}>un objet nul reste toujours nul et ne peut pas se transformer en objet réel</Cloze>.
+          </li>
+          <li>
+            <strong>Combinaisons</strong> : souvent un <strong>Singleton</strong> ; peut être une <strong>Stratégie</strong> ou un <strong>État</strong> particulier.
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <WorkedExample
+      title="Objet nul en Java : CustomerFactory, OpenJDK `Collections.EMPTY_LIST` & Alternative `Optional`"
+      prompt="Montrer comment `NullCustomer` et `Collections.emptyList()` (OpenJDK) éliminent les tests `null`, et comparer avec l’alternative `Optional<Customer>` (Cours 4.3 · Slides 8–12)."
+    >
+      <CodeBlock
+        label="NullCustomer, OpenJDK EmptyList & Optional (Cours 4.3)"
+        langColor="text-amber-200"
+        code={`// 1) AbstractCustomer / RealCustomer / NullCustomer + CustomerFactory
+public class NullCustomer extends AbstractCustomer {
+    @Override public String getName() { return "Not Available in Customer Database"; }
+    @Override public boolean isNil()  { return true; }
+}
+// CustomerFactory.getCustomer(name) : renvoie RealCustomer si dans {"Rob","Joe","Julie"}, sinon new NullCustomer()
+
+// 2) OpenJDK java.util.Collections — EmptyList (Singleton + Objet nul !)
+public static final List EMPTY_LIST = new EmptyList<>();
+private static class EmptyList<E> extends AbstractList<E> implements RandomAccess, Serializable {
+    public int size() { return 0; }
+    public boolean isEmpty() { return true; }
+    public void clear() {}                       // ne fait rien !
+    public boolean contains(Object obj) { return false; }
+    public boolean containsAll(Collection<?> c) { return c.isEmpty(); }
+}
+
+// 3) Alternative Java 8+ : Optional<Customer>
+Optional<Customer> customer = CustomerFactory.find("Bob"); // Optional.empty() / of(t) / ofNullable(t)
+customer.ifPresent(each -> System.out.println(each));`}
+      />
+    </WorkedExample>
+
+    {/* 03 : Commande & Itérateur */}
     <SectionHeading
       id="g6-command-iterator"
-      num="02"
+      num="03"
       title="Patron Commande (Lambdas & Macro) & Patron Itérateur"
       subtitle="Requêtes en objets (`Runnable`, `editor::open`) · Externe vs Interne, `modCount` & `NullIterator`."
     />
@@ -182,10 +276,10 @@ macro.addCommand(editor::open);
       ]}
     />
 
-    {/* 03 : Double Dispatch */}
+    {/* 04 : Double Dispatch */}
     <SectionHeading
       id="g6-dispatch"
-      num="03"
+      num="04"
       title="Simple Dispatch Java vs Patron Double Dispatch (TD 3.6.1)"
       subtitle="Pourquoi `d.display(gb)` affiche `Displaying a Graphic` et comment `MoneyBag.add(Money)` le résout."
     />

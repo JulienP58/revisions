@@ -10,7 +10,7 @@ export type PfModuleId = 'p1' | 'p2' | 'p3' | 'p4';
 
 export type Asd3ModuleId = 'a1' | 'a2' | 'a3' | 'a4' | 'a5' | 'a6';
 
-export type GlModuleId = 'g1' | 'g2' | 'g3' | 'g4' | 'g5' | 'g6';
+export type GlModuleId = 'g1' | 'g2' | 'g3' | 'g4' | 'g5' | 'g6' | 'g7';
 
 export type NavSection =
   | 'home'
@@ -360,77 +360,6 @@ export interface PfWorkshopChallenge {
   difficulty: 'facile' | 'moyen' | 'examen';
   problemCode?: string;
   problemLatex?: string;
-  contextNote: string;
-  steps: {
-    currentState: string;
-    prompt: string;
-    correctChoice: string;
-    choices: string[];
-    badge: string;
-    explanation: string;
-  }[];
-  finalSummary: string;
-}
-
-export interface GlModuleMeta {
-  id: GlModuleId;
-  number: number;
-  code: string;
-  td: string;
-  title: string;
-  shortTitle: string;
-  subtitle: string;
-  accent: string;
-  hex: string;
-}
-
-export interface GlFlashcard {
-  id: string;
-  moduleId: GlModuleId;
-  question: string;
-  questionCode?: string;
-  answer: string;
-  answerCode?: string;
-  tag: string;
-}
-
-export interface GlQuizQuestion {
-  id: string;
-  moduleId: GlModuleId;
-  question: string;
-  code?: string;
-  options: string[];
-  correctIndex: number;
-  explanation: string;
-  difficulty: 'facile' | 'moyen' | 'examen';
-  isProcedural?: boolean;
-}
-
-export interface GlTrueFalseItem {
-  id: string;
-  moduleId: GlModuleId;
-  statement: string;
-  code?: string;
-  isTrue: boolean;
-  explanation: string;
-  trapLabel?: string;
-}
-
-export interface GlMatchDeck {
-  id: string;
-  title: string;
-  subtitle: string;
-  moduleId: GlModuleId | 'all';
-  pairs: { id: string; left: string; right: string; isCode?: boolean }[];
-}
-
-export interface GlWorkshopChallenge {
-  id: string;
-  moduleId: GlModuleId;
-  kindLabel: string;
-  title: string;
-  difficulty: 'facile' | 'moyen' | 'examen';
-  problemCode?: string;
   contextNote: string;
   steps: {
     currentState: string;

@@ -185,54 +185,145 @@ export const GlSheet3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       />
     </WorkedExample>
 
-    {/* 03 : 7 Code Smells & Kerievsky */}
+    {/* 03 : 6 Familles & 18 Code Smells (Cours 6 + Refactorings) */}
     <SectionHeading
       id="g3-smells"
       num="03"
-      title="Les 7 Code Smells & Refactorings de Kerievsky (TD 3.5)"
-      subtitle="Repérer où améliorer la maintenabilité et appliquer Méthode Composée / Factory Methods."
+      title="Les 6 Familles de Code Smells (18 Odeurs) & Refactorings de Kerievsky"
+      subtitle="Kent Beck : « Un Code smell est un indice que quelque chose a mal tourné quelque part dans votre code. »"
     />
 
+    <Callout type="tip" title="Qu’est-ce qu’un Code Smell ? (Cours 6 · Slides 3–5)">
+      <p>
+        Un <strong>Code Smell</strong> (odeur de code) est une <strong>heuristique</strong> : ce n’est{' '}
+        <em>pas forcément une erreur ni forcément mauvais</em>, mais <strong>c’est toujours laid</strong> et c’est le
+        signal qu’il faut examiner la conception.
+      </p>
+      <p>
+        Citation sur le nommage (Leon Bambrick) :{' '}
+        <em>« There are 2 hard problems in computer science: cache invalidation, naming things, and off-by-1 errors. »</em>
+      </p>
+    </Callout>
+
     <SheetTable
-      headers={['Code Smell (Slides 30–37)', 'Signe révélateur', 'Remède recommandé']}
+      headers={['Famille (Cours 6)', 'Odeurs de code exactes & Exemples du cours', 'Principe violé / Remède clé']}
       rows={[
         [
-          <strong>1. Méthode trop longue</strong>,
-          'Nombreuses étapes bas niveau, commentaires au milieu',
-          <Cloze active={cloze}>Extract Method (Méthode Composée) aux repères de commentaires</Cloze>,
+          <strong>1. Comprehensive</strong>,
+          <span>
+            • <strong>Code dupliqué</strong> (copier-coller ou devs indépendants)<br />
+            • <strong>Commentaires</strong> (Ron Jeffries : <em>« Le code ne ment jamais, mais parfois les commentaires le font »</em> ; ex. <code className="font-mono text-xs">// convert to meters; a = x * 1000</code>)<br />
+            • <strong>Code mort</strong> (ex. <code className="font-mono text-xs">priceAfterTaxes</code> calculée mais jamais retournée)
+          </span>,
+          <Cloze active={cloze}>
+            Viole <em>« Une fois et une seule »</em> · Les commentaires doivent exprimer une <strong>intention</strong>, pas masquer un mauvais nom · Le code mort fausse la couverture de tests → supprimer / Push Up / Extract Method.
+          </Cloze>,
         ],
         [
-          <strong>2. Classe trop grande</strong>,
-          'Trop de responsabilités/champs distincts',
-          <Cloze active={cloze}>Extract Class / Extract Subclass (composition)</Cloze>,
+          <strong>2. Overweighted</strong>,
+          <span>
+            • <strong>Classes volumineuses</strong> (<code className="font-mono text-xs">org.eclipse.emf.common.util.URI</code> : 6 193 lignes, 2 034 instructions, 115 méthodes, 5 classes internes)<br />
+            • <strong>Classes omnipotentes (God Class)</strong> : contrôle plusieurs classes de données<br />
+            • <strong>Méthodes longues</strong> (<code className="font-mono text-xs">parseIntoURI</code> ~300 lignes ; unité minimale de redéfinition en héritage)
+          </span>,
+          <Cloze active={cloze}>
+            Viole <strong>SRP</strong>, faible cohésion, <strong>complexité cyclomatique</strong> élevée (difficile à tester) → Extract Class / Extract Method (Méthode Composée, même niveau d’abstraction).
+          </Cloze>,
         ],
         [
-          <strong>3. Liste de paramètres trop longue</strong>,
-          'Mêmes groupes de paramètres répétés',
-          <Cloze active={cloze}>Créer une classe (Parameter Object) + y placer ses méthodes</Cloze>,
+          <strong>3. Lack of abstraction</strong>,
+          <span>
+            • <strong>Obsession des types primitifs</strong> (<code className="font-mono text-xs">String email, String address</code>, <code className="font-mono text-xs">float weight</code>, <code className="font-mono text-xs">int ssn</code>)<br />
+            • <strong>Longue liste de paramètres</strong> (&gt; 3–4 params, <code className="font-mono text-xs">createHierarchicalURI</code>)<br />
+            • <strong>Groupes de données (Data Clumps)</strong> (<code className="font-mono text-xs">x1,y1,x2,y2</code> → <code className="font-mono text-xs">Point</code> ; <code className="font-mono text-xs">year..seconds</code> → <code className="font-mono text-xs">DateTime</code>)<br />
+            • <strong>Shotgun Surgery</strong> (modifier la règle <code className="font-mono text-xs">balance &lt;= 100</code> dans <code className="font-mono text-xs">debit</code>, <code className="font-mono text-xs">transfer</code>, <code className="font-mono text-xs">sendWarningMessage</code>)
+          </span>,
+          <Cloze active={cloze}>
+            Absence d’unités / permutation d’arguments / conflits de fusion &amp; oublis partiels → créer des <strong>Value Objects / Parameter Objects</strong> et centraliser la règle métier.
+          </Cloze>,
         ],
         [
-          <strong>4. Conditions imbriquées</strong>,
-          'Tests `getClass()`/`instanceof` ou `null`/`isEmpty()`',
-          <Cloze active={cloze}>Type → Polymorphisme ; null → Patron Objet nul (Null Object)</Cloze>,
+          <strong>4. OO Gluttons</strong>,
+          <span>
+            • <strong>Trop de méthodes privées</strong> (ni testables ni réutilisables)<br />
+            • <strong>Hiérarchies d’héritage parallèles</strong> (<code className="font-mono text-xs">Account</code> / <code className="font-mono text-xs">Withdraw</code>)<br />
+            • <strong>Chaînes de messages</strong> (<code className="font-mono text-xs">customer.getAddress().getState()</code>, <code className="font-mono text-xs">window.getBoundingbox().getOrigin().getX()</code>)<br />
+            • <strong>Généralité spéculative</strong> (<code className="font-mono text-xs">Currency ← EuropeanCurrency ← Euro</code>)<br />
+            • <strong>Intermédiaire (Middle Man)</strong> (<code className="font-mono text-xs">Professor.getManager()</code> → <code className="font-mono text-xs">department.getManager()</code>)
+          </span>,
+          <Cloze active={cloze}>
+            • Chaînes de messages : viole la <strong>Loi de Déméter</strong> (<em>« Ne parlez qu’à vos amis immédiats »</em>)<br />
+            • Généralité spéculative : contraire à <strong>YAGNI</strong> (<em>You Ain’t Gonna Need It</em>)<br />
+            • Middle Man : sauf patrons légitimes <strong>Médiateur</strong> et <strong>Façade</strong> · Méthodes publiques sauf si elles violent un invariant.
+          </Cloze>,
         ],
         [
-          <strong>5. Hiérarchies parallèles</strong>,
-          'Ajouter une sous-classe dans H1 oblige à en ajouter une dans H2',
-          <Cloze active={cloze}>Move Method + Move Field pour fusionner les hiérarchies</Cloze>,
+          <strong>5. OO Timidness</strong>,
+          <span>
+            • <strong>Classes de données (Data Class)</strong> (<code className="font-mono text-xs">Company</code> = champs + getters/setters uniquement)<br />
+            • <strong>Feature Envy</strong> (<code className="font-mono text-xs">EnterpriseGroup.toString()</code> fouillant <code className="font-mono text-xs">Enterprise</code>)<br />
+            • <strong>Code profondément imbriqué</strong> (<code className="font-mono text-xs">for</code>/<code className="font-mono text-xs">for</code>/<code className="font-mono text-xs">if</code> dans <code className="font-mono text-xs">getMappedField</code>)<br />
+            • <strong>Attributs temporaires</strong> (<code className="font-mono text-xs">null</code> hors cas particulier, viole SRP)<br />
+            • <strong>Héritage refusé (Refused Bequest)</strong> (<code className="font-mono text-xs">Company extends Government</code>)<br />
+            • <strong>Classes similaires aux interfaces différentes</strong> (<code className="font-mono text-xs">Converter.convert</code> vs <code className="font-mono text-xs">Translator.translate</code>)<br />
+            • <strong>Méthodes utilitaires</strong> (<code className="font-mono text-xs">static boolean isLeapYear(int)</code> sans <code className="font-mono text-xs">this</code>)
+          </span>,
+          <Cloze active={cloze}>
+            • Data Class : viole l’encapsulation, réduit la cohésion<br />
+            • Feature Envy : Move Method vers la classe enviée<br />
+            • Héritage refusé : viole <strong>LSP (Liskov)</strong> → préférer la composition<br />
+            • Méthodes utilitaires : viole SRP &amp; testabilité.
+          </Cloze>,
         ],
         [
-          <strong>6. Code dupliqué</strong>,
-          'Blocs identiques dans plusieurs sous-classes',
-          <Cloze active={cloze}>Push Up, Extract Method, Template Method ou Strategy</Cloze>,
-        ],
-        [
-          <strong>7. Généralité spéculative</strong>,
-          'Classes abstraites vides, délégations et paramètres inutilisés',
-          <Cloze active={cloze}>Inline Class, supprimer classes vides/paramètres, renommer concrètement</Cloze>,
+          <strong>6. Naming</strong>,
+          <span>
+            • <strong>Type inclus dans le nom</strong> (<code className="font-mono text-xs">int priceInt = 5</code>, <code className="font-mono text-xs">addCourse(Course c)</code>)<br />
+            • <strong>Nom peu explicite</strong> (<code className="font-mono text-xs">process(data, data2, data3)</code>, <code className="font-mono text-xs">modp</code> dans Scalaz <code className="font-mono text-xs">Lens</code>)<br />
+            • <strong>Noms incohérents</strong> (<code className="font-mono text-xs">ClientService</code> / <code className="font-mono text-xs">DocumentProcessor</code> / <code className="font-mono text-xs">ProductManager</code> ; <code className="font-mono text-xs">Factory</code> / <code className="font-mono text-xs">Provider</code> / <code className="font-mono text-xs">Creator</code> / <code className="font-mono text-xs">Builder</code>)
+          </span>,
+          <Cloze active={cloze}>
+            Inclure le type oblige à renommer partout si le type change · Harmoniser le vocabulaire métier et les conventions de suffixes dans tout le projet.
+          </Cloze>,
         ],
       ]}
     />
+
+    <Callout type="trap" title="Rappel Refactorings (Slides 30–37) : Conditions imbriquées & Remèdes express">
+      <p>
+        • <strong>Tests de type</strong> (<code className="font-mono">getClass()</code> / <code className="font-mono">instanceof</code>) →{' '}
+        <Cloze active={cloze}><strong>Polymorphisme</strong> (déplacer la méthode dans chaque classe concernée)</Cloze>.<br />
+        • <strong>Tests répétés de nullité</strong> (<code className="font-mono">null</code> / <code className="font-mono">isEmpty()</code>) →{' '}
+        <Cloze active={cloze}><strong>Patron Objet nul (Null Object)</strong></Cloze>.<br />
+        • <strong>Hiérarchies parallèles</strong> → <Cloze active={cloze}>Move Method + Move Field pour fusionner</Cloze> ·{' '}
+        <strong>Généralité spéculative</strong> → <Cloze active={cloze}>Inline Class + supprimer classes abstraites vides</Cloze>.
+      </p>
+    </Callout>
+
+    <WorkedExample
+      title="Diagnostiquer 3 Code Smells classiques du Cours 6"
+      prompt="Identifie pour chaque extrait l’odeur exacte, sa famille et le principe orienté objet violé : (1) `window.getBoundingbox().getOrigin().getX()`, (2) `if (balance <= 100)` recopié dans `debit()`, `transfer()` et `sendWarningMessage()`, (3) `class Company extends Government` qui ne réutilise que 20 % de `Government`."
+    >
+      <div className="space-y-2 text-xs sm:text-sm">
+        <p>
+          <strong>(1) Chaîne de messages</strong> (famille <em>OO Gluttons</em>) : viole la{' '}
+          <strong>Loi de Déméter</strong> (<em>« Ne parlez qu’à vos amis immédiats »</em>). Remède : exposer une
+          méthode métier dédiée sur <code className="font-mono">Window</code> (ex. <code className="font-mono">window.getOriginX()</code>).
+        </p>
+        <p>
+          <strong>(2) Shotgun Surgery / Modifications dispersées</strong> (famille <em>Lack of abstraction</em>) : si le
+          seuil minimal de compte passe de 100 à 500, il faut éditer plusieurs méthodes/classes → risque d’oubli et de
+          conflits de fusion. Remède : encapsuler la règle dans une seule méthode/classe métier (ex.{' '}
+          <code className="font-mono">isUnderMinimumBalance()</code>).
+        </p>
+        <p>
+          <strong>(3) Héritage refusé / Refused Bequest</strong> (famille <em>OO Timidness</em>) : viole le{' '}
+          <strong>principe de substitution de Liskov (LSP)</strong> car une <code className="font-mono">Company</code>{' '}
+          n’est pas substituable à un <code className="font-mono">Government</code>. Remède : remplacer l’héritage par la
+          délégation/composition.
+        </p>
+      </div>
+    </WorkedExample>
 
     <MiniExercise
       title="Kerievsky : pourquoi remplacer les constructeurs de Loan par des méthodes fabrique ?"

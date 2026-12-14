@@ -128,10 +128,13 @@ export const GlSheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         [
           <strong>Singleton</strong>,
           <span>
-            Assure une <strong>instance unique</strong> (<code className="font-mono text-xs">Factory.INSTANCE</code>,{' '}
-            <code className="font-mono text-xs">FabriqueCaractere.INSTANCE</code>) avec constructeur <code className="font-mono text-xs">private</code>.
+            Garantit une <strong>instance unique</strong> + point d’accès global +{' '}
+            <strong>instanciation paresseuse</strong> (file d’impression, système de fichiers, gestionnaire de fenêtres).
+            UML : <code className="font-mono text-xs">-make() &laquo;create&raquo;</code>,{' '}
+            <code className="font-mono text-xs">+instance()</code> (statique), auto-association{' '}
+            <code className="font-mono text-xs">[1] uniqueInstance</code>.
           </span>,
-          'Utile pour un générateur d’identifiants uniques (`nextId`) ou une fabrique Flyweight.',
+          <Cloze active={cloze}>Une variable globale rend l’objet accessible mais n’empêche PAS la création de plusieurs instances ! Utiliser la classe porteuse `Holder` en Java multithread.</Cloze>,
         ],
         [
           <strong>Flyweight (Poids-mouche)</strong>,
@@ -144,6 +147,72 @@ export const GlSheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         ],
       ]}
     />
+
+    <div className="grid gap-4 md:grid-cols-2">
+      <div className="rounded-2xl border border-emerald-200/80 dark:border-slate-800 bg-emerald-50/40 dark:bg-slate-950/50 p-4 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+        <p className="font-bold text-emerald-800 dark:text-emerald-300">
+          Singleton — Les 4 Avantages (Cours 4.1 · Slide 5)
+        </p>
+        <ol className="list-decimal pl-5 space-y-1 text-xs">
+          <li><strong>Accès contrôlé</strong> à l’unique instance (constructeur privé).</li>
+          <li><strong>Réduction de l’espace de noms</strong> (évite les variables globales polluantes).</li>
+          <li><strong>Possibilité de faire varier le nombre d’instances</strong> (ex. pool de <em>N</em> instances) sans changer les clients.</li>
+          <li><strong>Plus flexible que des méthodes de classe (statiques)</strong> : extensible par sous-classe / polymorphisme.</li>
+        </ol>
+      </div>
+      <div className="rounded-2xl border border-rose-200/80 dark:border-slate-800 bg-rose-50/40 dark:bg-slate-950/50 p-4 space-y-1.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+        <p className="font-bold text-rose-800 dark:text-rose-300">
+          Singleton — Les 4 Inconvénients (Cours 4.1 · Slide 6)
+        </p>
+        <ol className="list-decimal pl-5 space-y-1 text-xs">
+          <li><strong>Enfreint le principe de responsabilité unique (SRP)</strong> (gère à la fois son métier ET son cycle de vie).</li>
+          <li><strong>Peut masquer une mauvaise conception</strong> (couplage fort caché entre composants).</li>
+          <li>
+            <strong>En contexte multithread</strong>,{' '}
+            <Cloze active={cloze}>peut être créé plusieurs fois si l’implémentation paresseuse est naïve</Cloze>.
+          </li>
+          <li>
+            <strong>Réduit la contrôlabilité des classes clientes</strong>,{' '}
+            <Cloze active={cloze}>qui deviennent plus difficiles à tester unitairement</Cloze> (impossible de substituer facilement un bouchon/mock).
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <WorkedExample
+      title="Singleton en Java (Naïf vs Classe porteuse `Holder` thread-safe) & Langages natifs (Ruby, Scala, Groovy)"
+      prompt="Comparer l’implémentation paresseuse naïve en Java (dangereuse en multithread) avec le Singleton par classe porteuse (`Holder`), puis rappeler les syntaxes natives en Ruby, Scala et Groovy (Cours 4.1 · Slides 7–10)."
+    >
+      <CodeBlock
+        label="Singleton Java (Holder thread-safe + paresseux) & Ruby / Scala / Groovy"
+        langColor="text-amber-200"
+        code={`// 1) Java — Naïf paresseux (NON thread-safe : 2 threads peuvent passer le if !)
+public class NaiveSingleton {
+    private static NaiveSingleton instance;
+    private NaiveSingleton() {}
+    public static NaiveSingleton getInstance() {
+        if (instance == null) { instance = new NaiveSingleton(); }
+        return instance;
+    }
+}
+
+// 2) Java — Classe porteuse (Holder) : paresseux ET sûr en multithread !
+public class Singleton {
+    private Singleton() {}
+    private static class Holder {
+        public static final Singleton instance = new Singleton();
+    }
+    public static Singleton getInstance() {
+        return Holder.instance; // Holder n'est chargée par la JVM qu'au 1er appel !
+    }
+}
+
+// 3) Singletons intégrés aux langages (Slide 7) :
+// Ruby   : require 'singleton' ; class Config ; include Singleton ; end  -> Config.instance
+// Scala  : object Logger: def info(message: String): Unit = ...
+// Groovy : @Singleton class Util { ... }  (ou @Singleton(lazy=true))    -> Util.instance`}
+      />
+    </WorkedExample>
 
     <WorkedExample
       title="Flyweight en pratique : Integer.valueOf(int) & FabriqueCaractere"

@@ -133,8 +133,8 @@ const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
     { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier ASD 3', icon: Gamepad2 },
   ],
   gl: [
-    { id: 'home', label: 'Accueil', sub: 'Patrons GoF, Tests & Refact.', icon: Home },
-    { id: 'fiches', label: 'Fiches de cours', sub: '6 chapitres + Schémas UML', icon: BookOpen },
+    { id: 'home', label: 'Accueil', sub: 'Patrons GoF, Tests & Évol.', icon: Home },
+    { id: 'fiches', label: 'Fiches de cours', sub: '7 chapitres + Schémas UML', icon: BookOpen },
     { id: 'exercices', label: 'Exercices corrigés', sub: `${GL_WORKED_EXERCISES.length} exos TD (§3.2–3.6)`, icon: ClipboardCheck },
     { id: 'flashcards', label: 'Flashcards', sub: `${GL_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
     { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier Patrons', icon: Gamepad2 },

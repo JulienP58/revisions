@@ -66,7 +66,7 @@ export const GlQuizSuiteView: React.FC<GlQuizSuiteViewProps> = ({
             Quiz &amp; Jeux de Mémorisation — Génie Logiciel &amp; Patrons GoF
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            6 modes complémentaires sur les 15 PDFs : QCM, générateur infini, pièges Vrai/Faux, association, atelier pas à pas et examen blanc.
+            6 modes complémentaires sur les 19 supports de cours et le TD : QCM, générateur infini, pièges Vrai/Faux, association, atelier pas à pas et examen blanc.
           </p>
         </div>
 
@@ -77,7 +77,7 @@ export const GlQuizSuiteView: React.FC<GlQuizSuiteViewProps> = ({
               icon: ListChecks,
               title: 'QCM Ciblé par Chapitre',
               badge: `${GL_QUIZ_QUESTIONS.length} questions`,
-              desc: 'Coding, JUnit/Maven, Refactorings, Création/Flyweight, Structuraux et Comportementaux.',
+              desc: 'Coding, JUnit/Maven, Smells & Refactorings, Singleton/Création, Structuraux, Comportementaux et Évolution/ISO.',
               color: 'text-rose-600 dark:text-rose-400 bg-rose-500/12',
             },
             {
@@ -100,8 +100,8 @@ export const GlQuizSuiteView: React.FC<GlQuizSuiteViewProps> = ({
               id: 'match' as GlQuizMode,
               icon: Link2,
               title: 'Association Éclair',
-              badge: '6 decks chrono',
-              desc: 'Variabilité→Patrons, Code Smells→Remèdes, UML→JCF, Exemples JDK/Cours, Coding et Tests.',
+              badge: `${GL_MATCH_DECKS.length} decks chrono`,
+              desc: 'Variabilité→Patrons, 6 Familles de Smells, UML→JCF, Exemples JDK, Coding, Tests et Évolution/Lehman.',
               color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/12',
             },
             {
@@ -117,7 +117,7 @@ export const GlQuizSuiteView: React.FC<GlQuizSuiteViewProps> = ({
               icon: GraduationCap,
               title: 'Examen Blanc GL & Patrons',
               badge: '20 Q · 20 min',
-              desc: '20 questions mixtes couvrant les 6 chapitres (cours + aléatoire), chronomètre 20 min, note /20 et bilan.',
+              desc: '20 questions mixtes couvrant les 7 chapitres (cours + aléatoire), chronomètre 20 min, note /20 et bilan.',
               color: 'text-pink-600 dark:text-pink-400 bg-pink-500/12',
             },
           ].map((card) => {
@@ -321,9 +321,10 @@ const GlProceduralRunner: React.FC<{
     { id: 'g1', label: 'Logs & Seuils' },
     { id: 'g2', label: 'Maven & JUnit' },
     { id: 'g3', label: 'Smells & Précond.' },
-    { id: 'g4', label: 'UML↔JCF & Flyweight' },
+    { id: 'g4', label: 'UML, Singleton & FW' },
     { id: 'g5', label: 'Structuraux' },
-    { id: 'g6', label: 'Double Dispatch' },
+    { id: 'g6', label: 'Stratégie, Null & DD' },
+    { id: 'g7', label: 'Évolution & ISO' },
   ];
 
   return (
@@ -1020,7 +1021,7 @@ const GlMockExamRunner: React.FC = () => {
           Examen Blanc GL &amp; Patrons (20 Q · 20 min)
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          14 questions tirées des 15 PDFs + 6 scénarios générés aléatoirement. Note sur 20, correction complète et bilan
+          14 questions tirées des 7 chapitres (19 cours + TD) + 6 scénarios générés aléatoirement. Note sur 20, correction complète et bilan
           par chapitre à la fin.
         </p>
         <button

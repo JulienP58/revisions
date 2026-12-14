@@ -29,11 +29,11 @@ export const GL_MODULES: GlModuleMeta[] = [
     id: 'g3',
     number: 3,
     code: 'G3',
-    td: 'Cours & TD 3.4–3.5',
-    title: 'Refactorings, Préconditions & Code Smells',
-    shortTitle: 'Refactorings',
+    td: 'Cours 6, Refactorings & TD 3.4–3.5',
+    title: 'Refactorings, Préconditions & 6 Familles de Code Smells',
+    shortTitle: 'Refactorings & Smells',
     subtitle:
-      'Évolution (Prototype/Expand/Consolidate), opérations & préconditions Java, 5 stratégies, variabilité→patrons, 7 Code Smells & refactorings de Kerievsky.',
+      'Évolution (Prototype/Expand/Consolidate), opérations & préconditions Java, 5 stratégies, variabilité→patrons, 18 Code Smells (Déméter, YAGNI, LSP, Shotgun Surgery, Feature Envy…) & Kerievsky.',
     accent: 'fuchsia',
     hex: '#c026d3',
   },
@@ -41,11 +41,11 @@ export const GL_MODULES: GlModuleMeta[] = [
     id: 'g4',
     number: 4,
     code: 'G4',
-    td: '4.4, 5.7–5.8 & TD 3.2–3.3',
-    title: 'Patrons de Création, Flyweight & Domaine UML↔Java',
+    td: '4.1, 4.4, 5.7–5.8 & TD 3.2–3.3',
+    title: 'Patrons de Création (Singleton Holder), Flyweight & Domaine UML↔Java',
     shortTitle: 'Création & UML',
     subtitle:
-      'Principes des patrons (Alexander, GoF), Factory Method, Abstract Factory, Singleton, Flyweight, Mutables/Immuables, Risk UML↔JCF & associations bidirectionnelles.',
+      'Principes des patrons (Alexander, GoF), Factory Method, Abstract Factory, Singleton (4 avantages/4 inconvénients, classe Holder, Ruby/Scala/Groovy), Flyweight, Immuables & Risk UML↔JCF.',
     accent: 'amber',
     hex: '#d97706',
   },
@@ -65,13 +65,25 @@ export const GL_MODULES: GlModuleMeta[] = [
     id: 'g6',
     number: 6,
     code: 'G6',
-    td: '2.2, 5.1, 5.3, 5.5 & TD 3.6',
-    title: 'Patrons Comportementaux : État, Template, Commande, Itérateur & Double Dispatch',
+    td: '2.2, 4.2–4.3, 5.1, 5.3, 5.5 & TD 3.6',
+    title: 'Patrons Comportementaux : État, Stratégie, Objet nul, Template, Commande & Itérateur',
     shortTitle: 'Comportementaux',
     subtitle:
-      'Patron État (TCP/IP, Connection), Template Method & crochets, Commande (Runnable, Macro, Lambdas), Itérateur (externe/interne, modCount, NullIterator) & Double Dispatch.',
+      'État (TCP/IP, Connection), Stratégie (SortedList, Comparator, HttpServlet), Objet nul (Log, EmptyList, Optional), Template Method, Commande (Runnable, Macro), Itérateur (modCount) & Double Dispatch.',
     accent: 'indigo',
     hex: '#4f46e5',
+  },
+  {
+    id: 'g7',
+    number: 7,
+    code: 'G7',
+    td: 'Cours 3',
+    title: 'Évolution Logicielle, Lois de Lehman, Maintenance & Métriques',
+    shortTitle: 'Évolution & ISO',
+    subtitle:
+      'Vieillissement (Parnas), dette technique, legacy (Stroustrup), statique vs dynamique, 8 Lois de Lehman (Type E, FEAST, Open Source), 4 types de maintenance, Réingénierie (MoDisco), métriques & ISO/IEC 14764.',
+    accent: 'teal',
+    hex: '#0d9488',
   },
 ];
 
@@ -103,5 +115,9 @@ export const GL_MODULE_COLORS: Record<GlModuleId, { badge: string; softBg: strin
   g6: {
     badge: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
     softBg: 'bg-indigo-50/70 dark:bg-indigo-950/30',
+  },
+  g7: {
+    badge: 'bg-teal-500/12 text-teal-700 dark:text-teal-300 border-teal-500/30',
+    softBg: 'bg-teal-50/70 dark:bg-teal-950/30',
   },
 };

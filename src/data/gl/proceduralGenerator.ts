@@ -253,6 +253,58 @@ function genCodeSmellQuestion(): GlQuizQuestion {
       ],
       explanation: 'Slide 36 : éliminer la duplication par Push Up (généralisation), Extract Method, Template Method ou délégation dans un composant commun (Strategy).',
     },
+    {
+      symptom: 'Le code appelle en chaîne `window.getBoundingbox().getOrigin().getX()` en traversant 3 objets internes.',
+      smell: 'Chaîne de messages (OO Gluttons)',
+      remedy: 'Respecter la Loi de Déméter (« Ne parlez qu’à vos amis immédiats ») en exposant une méthode métier dédiée sur Window',
+      wrongRemedies: [
+        'Ajouter un 4e niveau de getter pour masquer l’appel',
+        'Rendre tous les champs de Origin et BoundingBox static',
+        'Remplacer Window par un Proxy distant Java RMI',
+        'Appliquer le principe YAGNI en supprimant la classe Window',
+        'Convertir getX() en méthode utilitaire static',
+      ],
+      explanation: 'Cours 6 (OO Gluttons) : une chaîne de messages couple le client à la structure interne des objets indirects et viole la Loi de Déméter.',
+    },
+    {
+      symptom: 'Changer le seuil `balance <= 100` impose de modifier 4 méthodes différentes (`debit`, `transfer`, `sendWarningMessage`, …).',
+      smell: 'Shotgun Surgery (Lack of abstraction)',
+      remedy: 'Centraliser la règle métier dans une seule méthode/classe pour éviter les oublis partiels et conflits de fusion',
+      wrongRemedies: [
+        'Dupliquer le seuil dans 2 classes supplémentaires par sécurité',
+        'Remplacer le nombre 100 par une chaîne de caractères',
+        'Supprimer la méthode transfer() avec Delete Method',
+        'Passer le champ balance en attribut temporaire null',
+        'Transformer Account en Data Class sans méthodes métier',
+      ],
+      explanation: 'Cours 6 (Lack of abstraction) : Shotgun Surgery = une petite règle éparpillée impose des modifications dispersées à chaque évolution.',
+    },
+    {
+      symptom: 'La sous-classe `Company extends Government` n’utilise qu’une petite fraction des méthodes héritées et invalide les autres.',
+      smell: 'Héritage refusé / Refused Bequest (OO Timidness)',
+      remedy: 'Corriger la violation du principe de Liskov (LSP) en remplaçant cet héritage abusif par la composition / délégation',
+      wrongRemedies: [
+        'Ajouter une classe intermédiaire abstraite EuropeanGovernment',
+        'Passer toutes les méthodes de Government en private',
+        'Laisser l’héritage et lever NullPointerException dans les méthodes inutilisées',
+        'Transformer Government en Singleton paresseux',
+        'Appliquer Extract Constant sur le nom de la classe',
+      ],
+      explanation: 'Cours 6 (OO Timidness) : Refused Bequest viole le principe de substitution de Liskov (LSP) ; préférer la délégation à l’héritage.',
+    },
+    {
+      symptom: 'La méthode `EnterpriseGroup.toString()` passe son temps à interroger les getters de `Enterprise` plutôt que ses propres champs.',
+      smell: 'Feature Envy (OO Timidness)',
+      remedy: 'Déplacer (Move Method) la logique de formatage dans la classe enviée (`Enterprise`) pour restaurer la cohésion',
+      wrongRemedies: [
+        'Copier tous les champs de Enterprise dans EnterpriseGroup',
+        'Renommer tous les getters en incluant le type String',
+        'Ajouter un Middle Man entre EnterpriseGroup et Enterprise',
+        'Rendre EnterpriseGroup.toString() static',
+        'Remplacer toString() par un commentaire explicatif',
+      ],
+      explanation: 'Cours 6 (OO Timidness) : Feature Envy = une méthode utilise davantage les fonctionnalités d’une autre classe que les siennes propres.',
+    },
   ];
 
   const c = pick(cases);
@@ -639,13 +691,220 @@ function genStructuralPatternQuestion(): GlQuizQuestion {
   };
 }
 
+function genSingletonQuestion(): GlQuizQuestion {
+  const items: { prompt: string; answer: string; wrong: string[]; exp: string }[] = [
+    {
+      prompt: 'Comment implémenter un Singleton Java à la fois paresseux (lazy) ET sûr en multithread sans `synchronized` ?',
+      answer: 'Avec une classe interne statique porteuse (`private static class Holder { public static final Singleton instance = new Singleton(); }`)',
+      wrong: [
+        'Avec un simple `if (instance == null) instance = new Singleton();` non synchronisé',
+        'Avec une variable globale publique `public static Singleton s;` et constructeur public',
+        'En héritant de `java.util.AbstractList`',
+        'En ajoutant `@BeforeEach` sur le constructeur',
+      ],
+      exp: 'Cours 4.1 (slide 10) : la classe interne `Holder` n’est chargée par la JVM qu’au premier appel de `getInstance()`, de manière thread-safe.',
+    },
+    {
+      prompt: 'Dans quel langage parmi ceux du Cours 4.1 déclare-t-on un Singleton natif via `object Logger:` ?',
+      answer: 'Scala (alors que Ruby utilise `include Singleton` et Groovy `@Singleton`)',
+      wrong: [
+        'Ruby (alors que Scala utilise `@Singleton`)',
+        'Groovy (alors que Ruby utilise `object Logger:`)',
+        'Java 8 (mot-clé natif `object`)',
+        'C++ (via `friend object`)',
+      ],
+      exp: 'Slide 7 Singleton : Scala = `object Logger:` ; Ruby = `require \'singleton\'` + `include Singleton` (`Config.instance`) ; Groovy = `@Singleton` (`Util.instance`).',
+    },
+    {
+      prompt: 'Lequel de ces problèmes est l’un des 4 inconvénients officiels du patron Singleton (Cours 4.1, slide 6) ?',
+      answer: 'Enfreint SRP, peut masquer une mauvaise conception, risque de créations multiples en multithread et rend les clients difficiles à tester',
+      wrong: [
+        'Empêche totalement de faire varier le nombre d’instances par la suite',
+        'Est moins flexible que des méthodes statiques de classe',
+        'Pollue l’espace de noms avec davantage de variables globales',
+        'Empêche d’utiliser un constructeur privé',
+      ],
+      exp: 'Slide 6 Singleton : les 4 inconvénients sont SRP violé, couplage/mauvaise conception masquée, multithread naïf et contrôlabilité/testabilité réduite.',
+    },
+  ];
+  const s = pick(items);
+  const { options, correctIndex } = buildOptions(s.answer, s.wrong);
+  return {
+    id: `gl-proc-sgl-${Date.now()}-${randInt(100, 999)}`,
+    moduleId: 'g4',
+    question: s.prompt,
+    options,
+    correctIndex,
+    explanation: s.exp,
+    difficulty: 'moyen',
+    isProcedural: true,
+  };
+}
+
+function genStrategyNullQuestion(): GlQuizQuestion {
+  const items: { prompt: string; answer: string; wrong: string[]; exp: string }[] = [
+    {
+      prompt: 'Tu conçois `SortedList` devant interchanger dynamiquement `BubbleSort`, `QuickSort` et `MergeSort` pendant l’exécution. Quel patron appliques-tu ?',
+      answer: 'Stratégie (Strategy)',
+      wrong: ['Objet nul (Null Object)', 'Singleton', 'Façade', 'Composite', 'Proxy virtuel'],
+      exp: 'Cours 4.2 : encapsuler une famille d’algorithmes interchangeables à l’exécution = patron Stratégie (`Comparator`, `HttpServlet`).',
+    },
+    {
+      prompt: 'Dans le JDK / JEE, quels deux couples illustrent le patron Stratégie dans le Cours 4.2 ?',
+      answer: 'Collections + java.util.Comparator, et HttpServlet + HttpServletRequest / HttpServletResponse',
+      wrong: [
+        'Collections.EMPTY_LIST + AbstractList',
+        'InputStream + FilterInputStream',
+        'Executor + Runnable',
+        'UnicastRemoteObject + RemoteObject_Stub',
+      ],
+      exp: 'Slides 8–9 Stratégie : `Collections` (context) + `Comparator` (strategy), et `HttpServlet` (context) + `HttpServletRequest`/`HttpServletResponse` (strategy).',
+    },
+    {
+      prompt: 'Un `Service` détient un collaborateur facultatif `[0,1] log : Log` et répète `if (log != null)` partout. Quel patron fournit un substitut typé qui « ne fait rien » ?',
+      answer: 'Objet nul (Null Object — souvent combiné avec Singleton)',
+      wrong: ['Proxy de protection', 'Template Method', 'Double Dispatch', 'Abstract Factory', 'Composite'],
+      exp: 'Cours 4.3 : l’Objet nul fournit une valeur nulle typée (`NullLog`, `NullCustomer`, OpenJDK `Collections.EMPTY_LIST`) évitant les tests `null`.',
+    },
+    {
+      prompt: 'Quelle limitation importante caractérise le patron Objet nul (Cours 4.3, slide 6) ?',
+      answer: 'Un objet nul reste toujours un collaborateur nul et ne peut pas se transformer ultérieurement en collaborateur réel',
+      wrong: [
+        'Il interdit d’utiliser le patron Singleton pour l’objet nul',
+        'Il oblige les clients à ajouter encore plus de tests `if (x != null)`',
+        'Il ne peut jamais servir de Stratégie ou d’État particulier',
+        'Il impose d’utiliser des templates C++',
+      ],
+      exp: 'Slide 6 Objet nul : un objet nul ne peut pas devenir un collaborateur réel ; de plus, il peut falloir une classe nulle par classe abstraite.',
+    },
+  ];
+  const s = pick(items);
+  const { options, correctIndex } = buildOptions(s.answer, s.wrong);
+  return {
+    id: `gl-proc-stn-${Date.now()}-${randInt(100, 999)}`,
+    moduleId: 'g6',
+    question: s.prompt,
+    options,
+    correctIndex,
+    explanation: s.exp,
+    difficulty: 'moyen',
+    isProcedural: true,
+  };
+}
+
+function genEvolutionQuestion(): GlQuizQuestion {
+  const items: { prompt: string; answer: string; wrong: string[]; exp: string }[] = [
+    {
+      prompt: 'Une équipe modifie un progiciel pour intégrer un nouveau taux de TVA et une fusion bancaire. Quel type de maintenance est-ce ?',
+      answer: 'Maintenance adaptative (branche Amélioration, ~20–25 %)',
+      wrong: [
+        'Maintenance corrective (branche Correction, ~20 %)',
+        'Maintenance préventive (branche Correction, ~5 %)',
+        'Maintenance perfective (branche Amélioration, ~50–55 %)',
+        'Retrait du service (ISO 14764)',
+      ],
+      exp: 'Cours 3 (slide 21) : s’adapter à un changement de l’environnement (lois, taxes, rachat, OS/BD) = maintenance adaptative.',
+    },
+    {
+      prompt: 'Des clients demandent une interface plus ergonomique, de meilleures performances et une option d’export supplémentaire. Quel type de maintenance et quelle part pèse-t-il ?',
+      answer: 'Maintenance perfective — part majoritaire (~50–55 % de l’effort total)',
+      wrong: [
+        'Maintenance corrective (~20 %)',
+        'Maintenance préventive (~5 %)',
+        'Maintenance adaptative (~20–25 %)',
+        'Rétro-ingénierie uniquement',
+      ],
+      exp: 'Cours 3 (slide 21) : la maintenance perfective représente ~50–55 % de toute la maintenance (plus de la moitié !).',
+    },
+    {
+      prompt: 'Un développeur refactorise un module sans bug apparent pour réduire sa complexité et faciliter les futures évolutions. Quel type de maintenance ?',
+      answer: 'Maintenance préventive (branche Correction, ~5 %)',
+      wrong: [
+        'Maintenance corrective (~20 %)',
+        'Maintenance adaptative (~20–25 %)',
+        'Maintenance perfective (~50–55 %)',
+        'Évolution dynamique',
+      ],
+      exp: 'Cours 3 (slide 21) : prévenir les futurs défauts en améliorant modularité, testabilité et maintenabilité = maintenance préventive (~5 %).',
+    },
+    {
+      prompt: 'On double le nombre de développeurs sur un gros système de type E, mais le rythme de livraison reste quasiment constant. Quelle loi de Lehman s’illustre ?',
+      answer: '4e loi : Conservation de la stabilité organisationnelle',
+      wrong: [
+        '1re loi : Changement continu',
+        '2e loi : Complexité croissante',
+        '6e loi : Croissance continue',
+        '7e loi : Dégradation de la qualité',
+      ],
+      exp: 'Cours 3 (slide 16) : l’ajout de ressources accroît la communication, les réunions et la formation → le rythme reste approximativement constant (4e loi).',
+    },
+    {
+      prompt: 'Sur un système de type E, le couplage et la complexité cyclomatique augmentent à chaque version car aucun refactoring n’est financé. Quelle loi de Lehman ?',
+      answer: '2e loi : Complexité croissante',
+      wrong: [
+        '3e loi : Autorégulation',
+        '4e loi : Conservation de la stabilité organisationnelle',
+        '5e loi : Conservation de la familiarité',
+        '8e loi : Système à rétroaction',
+      ],
+      exp: 'Cours 3 (slide 15) : sans investissement explicite pour simplifier l’architecture, la complexité augmente inexorablement (2e loi).',
+    },
+    {
+      prompt: 'Que conclut l’étude de 2009 appliquant les 8 lois de Lehman aux projets Open Source ?',
+      answer: 'Les 4 premières lois sont confirmées, mais pas les 4 suivantes',
+      wrong: [
+        'Toutes les 8 lois sont intégralement confirmées',
+        'Aucune des 8 lois n’est confirmée en Open Source',
+        'Seules les lois 5 à 8 sont confirmées',
+        'Seule la 8e loi (rétroaction) est confirmée',
+      ],
+      exp: 'Cours 3 (slide 19) : l’étude Open Source 2009 confirme les lois 1 à 4 (changement continu, complexité croissante, autorégulation, stabilité organisationnelle), pas les lois 5 à 8.',
+    },
+    {
+      prompt: 'Quel outil est cité en Cours 3 pour la phase de rétro-ingénierie (extraire un modèle abstrait depuis du code legacy) lors d’une Réingénierie ?',
+      answer: 'Eclipse MoDisco (suivi de l’ingénierie directe pour reconstruire le nouveau système)',
+      wrong: [
+        'Code City (qui est un outil de visualisation de métriques)',
+        'Maven Failsafe',
+        'Google Truth',
+        'JFlex',
+      ],
+      exp: 'Slides 27–28 : Réingénierie = Rétro-ingénierie (ex. Eclipse MoDisco) + Ingénierie directe.',
+    },
+    {
+      prompt: 'Dans la norme ISO/IEC 14764:2006, à quelle activité appartient l’exécution des tests de non-régression après codage de la correction ?',
+      answer: 'Activité 3 : Mise en œuvre de la modification (entre l’Analyse #2 et la Revue/Acceptation #4)',
+      wrong: [
+        'Activité 1 : Mise en place du processus',
+        'Activité 5 : Migration',
+        'Activité 6 : Retrait du service',
+        'Hors norme ISO/IEC 14764',
+      ],
+      exp: 'Slides 32–39 : 1. Mise en place → 2. Analyse (reproduire TDD, estimer, autoriser) → 3. Mise en œuvre (+ non-régression) → 4. Revue/Acceptation → 5. Migration → 6. Retrait.',
+    },
+  ];
+  const s = pick(items);
+  const { options, correctIndex } = buildOptions(s.answer, s.wrong);
+  return {
+    id: `gl-proc-evo-${Date.now()}-${randInt(100, 999)}`,
+    moduleId: 'g7',
+    question: s.prompt,
+    options,
+    correctIndex,
+    explanation: s.exp,
+    difficulty: 'moyen',
+    isProcedural: true,
+  };
+}
+
 export function generateGlProceduralQuestion(moduleFilter: GlModuleId | 'all' = 'all'): GlQuizQuestion {
   if (moduleFilter === 'g1') return genLoggingThresholdQuestion();
   if (moduleFilter === 'g2') return pick([genMavenPluginQuestion, genJunitCountQuestion])();
   if (moduleFilter === 'g3') return pick([genCodeSmellQuestion, genRefactoringPreconditionQuestion])();
-  if (moduleFilter === 'g4') return pick([genUmlJcfQuestion, genFlyweightCacheQuestion])();
+  if (moduleFilter === 'g4') return pick([genUmlJcfQuestion, genFlyweightCacheQuestion, genSingletonQuestion])();
   if (moduleFilter === 'g5') return genStructuralPatternQuestion();
-  if (moduleFilter === 'g6') return genDoubleDispatchQuestion();
+  if (moduleFilter === 'g6') return pick([genDoubleDispatchQuestion, genStrategyNullQuestion])();
+  if (moduleFilter === 'g7') return genEvolutionQuestion();
 
   const generators = [
     genPatternScenario,
@@ -655,7 +914,10 @@ export function generateGlProceduralQuestion(moduleFilter: GlModuleId | 'all' = 
     genDoubleDispatchQuestion,
     genJunitCountQuestion,
     genFlyweightCacheQuestion,
+    genSingletonQuestion,
     genStructuralPatternQuestion,
+    genStrategyNullQuestion,
+    genEvolutionQuestion,
   ];
   return pick(generators)();
 }

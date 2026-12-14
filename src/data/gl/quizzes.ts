@@ -919,4 +919,432 @@ LOG.finest("Really not important");`,
     explanation:
       '`select` utilise `Predicate<T>` → `Collection<T>` ; `forAll` utilise `Predicate<T>` → `boolean` ; `forEach` utilise `Consumer<T>` → `void` ; `collect` utilise `Function<T, R>` → `Collection<R>`.',
   },
+
+  /* ===================== SINGLETON COMPLET (G4) ===================== */
+  {
+    id: 'gl-q61',
+    moduleId: 'g4',
+    difficulty: 'facile',
+    question: 'Pourquoi une variable globale ne résout-elle pas complètement le problème adressé par le patron Singleton (Cours 4.1) ?',
+    options: [
+      'Elle rend bien l’objet accessible partout mais n’empêche pas les clients de créer plusieurs instances de la classe',
+      'Une variable globale ne peut jamais être lue depuis plusieurs classes',
+      'Java interdit totalement les champs statiques publics',
+      'Une variable globale crée toujours une dépendance circulaire de compilation',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Slide 2 Singleton : une variable globale rend l’objet accessible mais ne contrôle pas l’instanciation (le constructeur reste accessible). Le Singleton garantit une instance unique via constructeur privé et méthode statique `instance()`.',
+  },
+  {
+    id: 'gl-q62',
+    moduleId: 'g4',
+    difficulty: 'moyen',
+    question: 'Lequel de ces défauts fait partie des 4 inconvénients du Singleton listés dans le Cours 4.1 ?',
+    options: [
+      'Il enfreint le principe de responsabilité unique (SRP) et réduit la contrôlabilité/testabilité des classes clientes',
+      'Il interdit toute forme d’initialisation paresseuse',
+      'Il empêche totalement de faire varier ultérieurement le nombre d’instances',
+      'Il est moins flexible que des méthodes statiques de classe',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Slide 6 Singleton : 4 inconvénients = enfreint SRP, masque une mauvaise conception, risque de créations multiples en multithread, et réduit la contrôlabilité (tests plus difficiles). À l’inverse, faire varier le nombre d’instances et être plus flexible que des méthodes de classe sont des AVANTAGES (slide 5).',
+  },
+  {
+    id: 'gl-q63',
+    moduleId: 'g4',
+    difficulty: 'examen',
+    question: 'Pourquoi l’idiome Java du Singleton avec classe porteuse interne (`private static class Holder { public static final Singleton instance = new Singleton(); }`) est-il recommandé ?',
+    options: [
+      'Il garantit à la fois l’initialisation paresseuse (au premier appel) ET une création sûre en contexte multithread',
+      'Il permet d’instancier plusieurs Singletons en parallèle sans erreur',
+      'Il supprime le besoin de déclarer le constructeur privé',
+      'Il n’est valide qu’en Groovy et Scala, pas en Java',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Slide 10 Singleton : la JVM ne charge la classe interne `Holder` que lors du premier accès à `Holder.instance`, et le chargement de classe en Java est garanti thread-safe !',
+  },
+  {
+    id: 'gl-q64',
+    moduleId: 'g4',
+    difficulty: 'facile',
+    question: 'Parmi ces syntaxes de langages intégrant nativement le patron Singleton (Cours 4.1, slide 7), laquelle est exacte ?',
+    options: [
+      'Scala : `object Logger:` · Ruby : `include Singleton` · Groovy : `@Singleton`',
+      'Scala : `@Singleton` · Ruby : `object Config` · Groovy : `include Singleton`',
+      'Java : `singleton class S {}` · Ruby : `object Config` · Scala : `#singleton`',
+      'Ruby, Scala et Groovy n’ont aucun support intégré pour Singleton',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Slide 7 Singleton : Ruby utilise `require \'singleton\'` + `include Singleton` (`Config.instance`), Scala utilise `object Logger:`, et Groovy utilise `@Singleton` / `@Singleton(lazy=true)` (`Util.instance`).',
+  },
+
+  /* ===================== STRATÉGIE & OBJET NUL (G6) ===================== */
+  {
+    id: 'gl-q65',
+    moduleId: 'g6',
+    difficulty: 'facile',
+    question: 'Quelle classe de la bibliothèque standard Java illustre le patron Stratégie dans le Cours 4.2 (aux côtés de `java.util.Comparator`) ?',
+    options: [
+      'javax.servlet.http.HttpServlet (contexte) avec HttpServletRequest et HttpServletResponse (stratégies)',
+      'java.io.FilterInputStream',
+      'java.awt.Container',
+      'java.rmi.server.UnicastRemoteObject',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Slides 8–9 Stratégie : 1) `Collections` (context) + `Comparator` (strategy) ; 2) `HttpServlet` (`doGet`, `doPost`, `service`) = context + `HttpServletRequest` / `HttpServletResponse` = strategy.',
+  },
+  {
+    id: 'gl-q66',
+    moduleId: 'g6',
+    difficulty: 'moyen',
+    question: 'Lequel de ces points est un INCONVÉNIENT du patron Stratégie (Cours 4.2, slide 5) ?',
+    options: [
+      'Le client doit connaître les différences entre les stratégies disponibles pour choisir celle qui convient, et le nombre d’objets augmente',
+      'Il est impossible de changer de stratégie pendant l’exécution du programme',
+      'Il oblige à utiliser l’héritage multiple pour chaque algorithme',
+      'Il impose de conserver de longues conditionnelles switch dans le contexte',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Slide 5 Stratégie : (−) les clients doivent connaître les différences entre stratégies, coût de communication Contexte ↔ Stratégie, et multiplication du nombre d’objets.',
+  },
+  {
+    id: 'gl-q67',
+    moduleId: 'g6',
+    difficulty: 'facile',
+    question: 'Dans le patron Objet nul (Cours 4.3), quel est le rôle exact de `NullCollaborator` (ex. `NullCustomer` ou `EmptyList`) ?',
+    options: [
+      'Partager la même interface que le collaborateur réel en fournissant un comportement neutre (« ne fait rien » / valeur par défaut) pour supprimer les tests `null` chez les clients',
+      'Lever systématiquement une NullPointerException avec un message personnalisé',
+      'Se transformer automatiquement en collaborateur réel dès qu’une donnée arrive',
+      'Remplacer toutes les interfaces Java par des variables globales',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Slides 3–6 Objet nul : `NullCollaborator` fournit des valeurs nulles typées qui masquent l’absence de collaborateur réel. Attention : un objet nul ne peut PAS se transformer ultérieurement en collaborateur réel !',
+  },
+  {
+    id: 'gl-q68',
+    moduleId: 'g6',
+    difficulty: 'moyen',
+    question: 'Dans OpenJDK `java.util.Collections`, comment `EmptyList` implémente-t-elle `containsAll(Collection<?> c)` (Cours 4.3, slide 11) ?',
+    options: [
+      'return c.isEmpty(); (car une liste vide ne contient tous les éléments de c que si c est elle-même vide)',
+      'return false; (dans tous les cas)',
+      'return true; (dans tous les cas)',
+      'Elle lève toujours UnsupportedOperationException',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Slide 11 Objet nul (code OpenJDK exact) : `size() -> 0`, `isEmpty() -> true`, `clear() {}`, `contains(Object) -> false`, et `containsAll(Collection<?> c) { return c.isEmpty(); }`.',
+  },
+  {
+    id: 'gl-q69',
+    moduleId: 'g6',
+    difficulty: 'moyen',
+    question: 'Quelle combinaison de patrons est classiquement utilisée avec l’Objet nul, et quelle alternative Java 8+ est présentée en fin de Cours 4.3 ?',
+    options: [
+      'Souvent un Singleton (et parfois une Stratégie ou un État particulier) ; alternative Java 8+ : Optional<T> avec ifPresent(...)',
+      'Toujours un Proxy distant RMI ; alternative : StringBuilder',
+      'Toujours un Composite ; alternative : java -ea',
+      'Toujours une Abstract Factory ; alternative : IdentityHashMap',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Slides 7 & 12 Objet nul : comme un objet nul n’a pas d’état propre, il est très souvent un Singleton (ex. `Collections.EMPTY_LIST`). Il peut aussi servir de Stratégie ou d’État particulier. Alternative moderne : `Optional<Customer>`.',
+  },
+
+  /* ===================== 6 FAMILLES DE CODE SMELLS (G3) ===================== */
+  {
+    id: 'gl-q70',
+    moduleId: 'g3',
+    difficulty: 'facile',
+    question: 'Selon le Cours 6 (Code Smells), quel principe orienté objet est violé par une Chaîne de messages comme `customer.getAddress().getState()` ?',
+    options: [
+      'La Loi de Déméter (« Ne parlez qu’à vos amis immédiats »)',
+      'Le principe YAGNI (« You Ain’t Gonna Need It »)',
+      'La 4e loi de Lehman',
+      'Le principe de substitution de Liskov (LSP)',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 6 (OO Gluttons) : les chaînes de messages (`window.getBoundingbox().getOrigin().getX()`) couplent le client à toute la structure interne et violent la Loi de Déméter.',
+  },
+  {
+    id: 'gl-q71',
+    moduleId: 'g3',
+    difficulty: 'moyen',
+    question: 'Modifier une seule règle métier (`balance <= 100`) t’oblige à ouvrir et éditer 4 méthodes différentes (`debit`, `transfer`, `sendWarningMessage`, …). Quel Code Smell est-ce ?',
+    options: [
+      'Shotgun Surgery (Modifications dispersées — famille Lack of abstraction)',
+      'Feature Envy (famille OO Timidness)',
+      'Intermédiaire / Middle Man (famille OO Gluttons)',
+      'Héritage refusé / Refused Bequest (famille OO Timidness)',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 6 (Lack of abstraction) : Shotgun Surgery = une simple évolution métier impose une multitude de micro-modifications éparpillées dans plusieurs méthodes/classes → oublis partiels et conflits de fusion.',
+  },
+  {
+    id: 'gl-q72',
+    moduleId: 'g3',
+    difficulty: 'moyen',
+    question: 'La classe `Company extends Government` n’utilise qu’une petite partie des méthodes héritées de `Government` et laisse les autres invalides. Quel Code Smell et quel principe violé ?',
+    options: [
+      'Héritage refusé (Refused Bequest — OO Timidness) : viole le principe de substitution de Liskov (LSP)',
+      'Généralité spéculative (OO Gluttons) : viole la Loi de Déméter',
+      'Groupes de données (Data Clumps) : viole SRP',
+      'Code mort (Comprehensive) : fausse la couverture de tests',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 6 (OO Timidness) : Refused Bequest (`Company extends Government`) survient lorsqu’une sous-classe hérite pour réutiliser partiellement du code sans respecter la relation « est-un » → violation de LSP.',
+  },
+  {
+    id: 'gl-q73',
+    moduleId: 'g3',
+    difficulty: 'moyen',
+    question: 'La méthode `EnterpriseGroup.toString()` passe son temps à appeler `((Enterprise) persons.get(i)).getCompanyName()` et d’autres getters de `Enterprise`. Quel Code Smell ?',
+    options: [
+      'Feature Envy (Envie de fonctionnalités — famille OO Timidness)',
+      'Intermédiaire (Middle Man — famille OO Gluttons)',
+      'Obsession des types primitifs (Lack of abstraction)',
+      'Noms incohérents (Naming)',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 6 (OO Timidness) : Feature Envy = une méthode utilise beaucoup plus les données et méthodes d’une autre classe que les siennes propres (signe qu’elle devrait probablement être déplacée dans la classe enviée).',
+  },
+  {
+    id: 'gl-q74',
+    moduleId: 'g3',
+    difficulty: 'facile',
+    question: 'Créer une hiérarchie `Currency ← EuropeanCurrency ← Euro` « au cas où on en aurait besoin plus tard » illustre quel Code Smell et quel principe contraire ?',
+    options: [
+      'Généralité spéculative (OO Gluttons) — contraire au principe YAGNI (You Ain’t Gonna Need It)',
+      'Hiérarchies d’héritage parallèles — contraire à la Loi de Déméter',
+      'Classes de données (Data Class) — contraire à LSP',
+      'Code mort (Comprehensive) — contraire à SRP',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 6 (OO Gluttons) : la généralité spéculative (école « Et si… ») ajoute des abstractions inutiles contraires au principe YAGNI.',
+  },
+  {
+    id: 'gl-q75',
+    moduleId: 'g3',
+    difficulty: 'moyen',
+    question: 'Le Code Smell « Intermédiaire (Middle Man) » désigne une classe qui ne fait que déléguer ses appels. Quels 2 patrons font pourtant exception en tant qu’intermédiaires légitimes ?',
+    options: [
+      'Médiateur (Mediator) et Façade (Facade)',
+      'Singleton et Flyweight',
+      'Itérateur et Template Method',
+      'Builder et Prototype',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 6 (OO Gluttons, Middle Man) : si une classe ne fait que relayer (`Professor.getManager()` → `department.getManager()`), c’est un smell, MAIS certains patrons de conception sont des intermédiaires légitimes : Médiateur et Façade.',
+  },
+  {
+    id: 'gl-q76',
+    moduleId: 'g3',
+    difficulty: 'facile',
+    question: 'Dans le Cours 6, pourquoi la présence de « Code mort » (ex. `priceAfterTaxes` calculée mais jamais retournée) est-elle particulièrement trompeuse ?',
+    options: [
+      'Elle encombre la lecture et fausse les métriques de couverture de tests',
+      'Elle empêche toujours la compilation javac',
+      'Elle provoque automatiquement un StackOverflowError',
+      'Elle viole la Loi de Déméter',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 6 (Comprehensive — Code mort) : variables, paramètres, méthodes ou classes jamais utilisés/exécutés alourdissent le code et faussent la mesure de couverture de tests.',
+  },
+  {
+    id: 'gl-q77',
+    moduleId: 'g3',
+    difficulty: 'moyen',
+    question: 'Quel Code Smell de la famille « Naming » illustrent `ClientFactory`, `CustomerProvider`, `ProductCreator` et `ConnectionBuilder` utilisés dans un même projet pour le même rôle ?',
+    options: [
+      'Noms incohérents (différents suffixes utilisés pour un même rôle conceptuel)',
+      'Type inclus dans le nom (comme int priceInt)',
+      'Groupes de données (Data Clumps)',
+      'Classes similaires aux interfaces différentes (OO Timidness)',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 6 (Naming) : utiliser `Service`/`Processor`/`Manager` ou `Factory`/`Provider`/`Creator`/`Builder` pour des rôles équivalents crée des noms incohérents qui nuisent à la compréhension du projet.',
+  },
+  {
+    id: 'gl-q78',
+    moduleId: 'g3',
+    difficulty: 'moyen',
+    question: 'Que reproche le Cours 6 au Code Smell « Méthodes utilitaires » (ex. `static boolean isLeapYear(int year)` dans `Date`, sans référence à `this`) ?',
+    options: [
+      'Il viole le principe de responsabilité unique (SRP), réduit la cohésion et nuit à la testabilité',
+      'Il rend impossible l’utilisation de la classe Date dans un HashSet',
+      'Il force la JVM à activer l’option -ea',
+      'Il viole le principe YAGNI',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 6 (OO Timidness — Méthodes utilitaires) : les méthodes qui n’accèdent jamais à `this`/`self` révèlent une approche procédurale qui viole SRP, diminue la cohésion et complique les tests.',
+  },
+
+  /* ===================== G7 : ÉVOLUTION LOGICIELLE ===================== */
+  {
+    id: 'gl-q79',
+    moduleId: 'g7',
+    difficulty: 'facile',
+    question: 'Selon la norme IEEE 610-12-1990, à quel moment intervient la maintenance logicielle ?',
+    options: [
+      'Après la livraison du produit logiciel (pour corriger des défauts, améliorer performances/caractéristiques ou l’adapter à un environnement modifié)',
+      'Uniquement avant la première compilation du prototype',
+      'Exclusivement lors du retrait définitif du logiciel',
+      'Uniquement lorsque le matériel informatique tombe en panne physique',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 3 (slide 4) : IEEE 610-12-1990 définit la maintenance comme la modification d’un produit logiciel APRÈS sa livraison.',
+  },
+  {
+    id: 'gl-q80',
+    moduleId: 'g7',
+    difficulty: 'facile',
+    question: 'Quelle est la différence clé entre évolution logicielle STATIQUE et évolution logicielle DYNAMIQUE ?',
+    options: [
+      'Statique = manuelle par un programmeur avec arrêt/redéploiement ; Dynamique = automatique pendant l’exécution (systèmes auto-adaptatifs)',
+      'Statique = utilise uniquement des méthodes static en Java ; Dynamique = utilise le polymorphisme',
+      'Statique = réservée à la maintenance corrective ; Dynamique = réservée à la migration de données',
+      'Statique = sans tests ; Dynamique = avec JUnit 5 uniquement',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 3 (slides 12–13) : l’évolution statique demande une intervention humaine et une interruption pour redéployer ; l’évolution dynamique s’opère automatiquement à l’exécution.',
+  },
+  {
+    id: 'gl-q81',
+    moduleId: 'g7',
+    difficulty: 'examen',
+    question: 'À quels systèmes s’appliquent les 8 lois de Lehman (projet FEAST), et quel résultat a donné l’étude sur l’Open Source de 2009 ?',
+    options: [
+      'Aux systèmes de type E (monolithiques en entreprise avec utilisateurs humains) ; l’étude Open Source 2009 confirme les 4 premières lois mais PAS les 4 suivantes',
+      'Aux progiciels sur étagère (COTS) uniquement ; l’étude Open Source 2009 confirme les 8 lois intégralement',
+      'Aux petits scripts personnels ; l’étude Open Source 2009 réfute les 8 lois',
+      'Aux systèmes embarqués sans utilisateurs ; l’étude Open Source 2009 confirme uniquement les lois 5 à 8',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 3 (slides 14–19) : les lois de Lehman s’appliquent aux systèmes de type E (pas aux COTS/petites orgas) et l’étude 2009 sur l’Open Source confirme les lois 1 à 4, mais pas les lois 5 à 8.',
+  },
+  {
+    id: 'gl-q82',
+    moduleId: 'g7',
+    difficulty: 'moyen',
+    question: 'Une entreprise ajoute 15 développeurs sur un gros logiciel de type E, mais le rythme global de livraison reste presque constant à cause des réunions, formations et communications. Quelle loi de Lehman ?',
+    options: [
+      '4e loi : Conservation de la stabilité organisationnelle',
+      '1re loi : Changement continu',
+      '6e loi : Croissance continue',
+      '7e loi : Dégradation de la qualité',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 3 (slide 16) : 4e loi de Lehman (Conservation de la stabilité organisationnelle) — le rythme de développement reste approximativement constant indépendamment des ressources ajoutées.',
+  },
+  {
+    id: 'gl-q83',
+    moduleId: 'g7',
+    difficulty: 'moyen',
+    question: 'Selon la 2e loi de Lehman (« Complexité croissante »), que se passe-t-il au fil des évolutions d’un système de type E ?',
+    options: [
+      'Sa structure se complexifie (complexité cyclomatique, couplage) à moins d’investir explicitement des ressources pour la simplifier',
+      'Sa complexité diminue naturellement grâce aux nouveaux compilateurs',
+      'Son nombre de lignes de code reste strictement constant',
+      'Tous les bugs disparaissent après la 3e version',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 3 (slide 15) : 2e loi de Lehman — la complexité augmente inexorablement au fil des changements si aucun travail dédié (refactoring / maintenance préventive) n’est investi pour la réduire.',
+  },
+  {
+    id: 'gl-q84',
+    moduleId: 'g7',
+    difficulty: 'facile',
+    question: 'Parmi les 4 types de maintenance (slide 21 du Cours 3), lequel représente la PLUS GROSSE PART de l’effort (~50–55 %) ?',
+    options: [
+      'La maintenance perfective (améliorer performances, ergonomie, fonctionnalités mineures demandées par les clients)',
+      'La maintenance corrective (~20 %)',
+      'La maintenance préventive (~5 %)',
+      'La maintenance adaptative (~20–25 %)',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 3 (slide 21) : contrairement à l’intuition, la correction de bugs (~20 %) est minoritaire ! La maintenance perfective (~50–55 %, branche Amélioration) représente plus de la moitié de l’effort.',
+  },
+  {
+    id: 'gl-q85',
+    moduleId: 'g7',
+    difficulty: 'moyen',
+    question: 'Une application bancaire doit être modifiée suite à une nouvelle loi fiscale (changement de taux de TVA) et au rachat d’une autre banque. De quel type de maintenance s’agit-il ?',
+    options: [
+      'Maintenance adaptative (branche Amélioration, ~20–25 %)',
+      'Maintenance corrective (branche Correction, ~20 %)',
+      'Maintenance préventive (branche Correction, ~5 %)',
+      'Retrait du service (ISO 14764)',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 3 (slide 21) : adapter le logiciel à un environnement externe modifié (nouvelles taxes/TVA, rachat de banque, changement d’OS/BD) relève de la maintenance adaptative.',
+  },
+  {
+    id: 'gl-q86',
+    moduleId: 'g7',
+    difficulty: 'moyen',
+    question: 'Quelle proportion du temps de maintenance est consacrée à la lecture et à la compréhension du code existant (Cours 3, slide 23) ?',
+    options: [
+      '40 % à 60 % du temps de maintenance',
+      'Moins de 5 % du temps de maintenance',
+      'Exactement 10 % du temps de maintenance',
+      '95 % à 100 % du temps de maintenance',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Cours 3 (slide 23) : 40 % à 60 % de l’effort de maintenance est dédié à la lecture et à la compréhension du code source (d’où l’importance capitale de la lisibilité et du nommage !).',
+  },
+  {
+    id: 'gl-q87',
+    moduleId: 'g7',
+    difficulty: 'facile',
+    question: 'Comment se décompose la Réingénierie (Cours 3, slides 27–28) et quel outil illustre sa première phase ?',
+    options: [
+      'Rétro-ingénierie (ex. Eclipse MoDisco : code existant → modèle abstrait) + Ingénierie directe (modèle cible → nouveau système)',
+      'Compilation directe + Suppression des tests unitaires',
+      'Code City + Maintenance corrective',
+      'Migration de données + Retrait du service',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Slides 27–28 Évolution Logicielle : Réingénierie = Rétro-ingénierie (Eclipse MoDisco pour extraire un modèle abstrait du legacy) + Ingénierie directe (implémentation du nouveau système).',
+  },
+  {
+    id: 'gl-q88',
+    moduleId: 'g7',
+    difficulty: 'examen',
+    question: 'Dans le processus normé ISO/IEC 14764:2006 (6 activités), quel est l’ordre correct des étapes 2, 3, 4 et 5 ?',
+    options: [
+      '2. Analyse du problème/modif (reproduire en test TDD) → 3. Mise en œuvre (+ tests de non-régression) → 4. Revue et acceptation (QA) → 5. Migration (parallèle, conversion données)',
+      '2. Migration → 3. Retrait du service → 4. Mise en œuvre → 5. Analyse du problème',
+      '2. Revue QA → 3. Analyse du problème → 4. Migration → 5. Mise en œuvre',
+      '2. Mise en œuvre directe → 3. Retrait du service → 4. Analyse → 5. Mise en place',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Slides 32–39 : 1) Mise en place → 2) Analyse du problème et de la modification → 3) Mise en œuvre (+ non-régression) → 4) Revue et acceptation → 5) Migration → 6) Retrait du service.',
+  },
 ];

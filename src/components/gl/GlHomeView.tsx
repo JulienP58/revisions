@@ -19,7 +19,7 @@ import { GL_MODULE_COLORS, GL_MODULES } from '../../data/gl/modules';
 import { GL_FLASHCARDS } from '../../data/gl/flashcards';
 import { GL_QUIZ_QUESTIONS } from '../../data/gl/quizzes';
 import { GL_WORKED_EXERCISES } from '../../data/gl/workedExercises';
-import { GL_TRUE_FALSE_ITEMS, GL_WORKSHOP_CHALLENGES } from '../../data/gl/games';
+import { GL_MATCH_DECKS, GL_TRUE_FALSE_ITEMS, GL_WORKSHOP_CHALLENGES } from '../../data/gl/games';
 
 interface GlHomeViewProps {
   onNavigate: (section: NavSection) => void;
@@ -52,10 +52,11 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
           </h1>
 
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            L’intégralité des 14 supports de cours et du polycopié de TD : Assertions/Guards/Optional/Logs, Tests
-            logiciels (JUnit 5, Truth, Maven Surefire/Failsafe), Refactorings &amp; 7 Code Smells, conception par le
-            domaine Risk (UML↔JCF &amp; associations bidirectionnelles), et les 10 patrons GoF + Double Dispatch.{' '}
-            {GL_WORKED_EXERCISES.length} exercices de TD corrigés en détail avec schémas UML restaurés, Mémo GL et 6 modes de quiz.
+            L’intégralité des 19 supports de cours et du polycopié de TD : Assertions/Guards/Optional/Logs, Tests
+            logiciels (JUnit 5, Truth, Maven), Refactorings &amp; 6 familles de Code Smells, Singleton (Holder &amp;
+            multi-langages), domaine Risk (UML↔JCF), 12 patrons GoF (dont Stratégie &amp; Objet nul) + Double Dispatch,
+            et Évolution logicielle (Lois de Lehman, 4 maintenances, MoDisco &amp; ISO 14764).{' '}
+            {GL_WORKED_EXERCISES.length} exercices de TD corrigés en détail, Mémo GL et 6 modes de quiz.
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">
@@ -64,7 +65,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
               className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-rose-500/25 hover:bg-rose-700 transition cursor-pointer"
             >
               <BookOpen className="h-4 w-4" />
-              Ouvrir les 6 Fiches de cours
+              Ouvrir les {GL_MODULES.length} Fiches de cours
             </button>
             <button
               onClick={() => onStartQuizMode('workshop', 'all')}
@@ -89,7 +90,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              Fiches de cours par chapitre (14 PDFs + TD)
+              Fiches de cours par chapitre (19 PDFs + TD)
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Code Java fidèle au cours, diagrammes UML SVG (dont ceux manquants du TD !), comparatifs et Mode Sans Notes.
@@ -160,7 +161,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
             {
               icon: Layers,
               title: `Flashcards (${GL_FLASHCARDS.length} cartes)`,
-              desc: 'Assertions/Guards, JUnit/Maven, 7 Code Smells, 10 Patrons GoF, UML↔JCF et Double Dispatch.',
+              desc: 'Assertions/Guards, JUnit/Maven, 18 Code Smells, 12 Patrons GoF, UML↔JCF, Double Dispatch & Évolution/Lehman.',
               accent: 'text-rose-600 dark:text-rose-400 bg-rose-500/12',
               onClick: () => onNavigate('flashcards'),
             },
@@ -187,15 +188,15 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
             },
             {
               icon: Link2,
-              title: 'Association Éclair (6 decks)',
-              desc: 'Variabilité→Patrons, Code Smells→Remèdes, UML→JCF, Exemples JDK/Cours, Coding et Tests/Maven.',
+              title: `Association Éclair (${GL_MATCH_DECKS.length} decks)`,
+              desc: 'Variabilité→Patrons, 6 Familles de Smells, UML→JCF, Exemples JDK, Coding, Tests et Évolution/Lehman.',
               accent: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/12',
               onClick: () => onStartQuizMode('match'),
             },
             {
               icon: Boxes,
               title: `Atelier Pratique GL (${GL_WORKSHOP_CHALLENGES.length} défis)`,
-              desc: 'Kerievsky ArrayList & Loan, Double Dispatch MoneyBag, Bidirectionnel Risk, État Connection, Choix GoF & Audit JUnit !',
+              desc: 'Kerievsky, Double Dispatch, Risk, État, GoF, Audit JUnit, Audit Smells (Déméter/LSP) & Évolution ISO 14764 !',
               accent: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/12',
               onClick: () => onStartQuizMode('workshop'),
             },
@@ -238,7 +239,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
             <div>
               <h3 className="text-base font-bold">Examen Blanc GL &amp; Patrons Chronométré (20 Q · 20 min)</h3>
               <p className="text-xs text-rose-50/90">
-                20 questions couvrant les 6 chapitres (cours + scénarios générés), note sur 20 et bilan détaillé par thème.
+                20 questions couvrant les {GL_MODULES.length} chapitres (cours + scénarios générés), note sur 20 et bilan détaillé par thème.
               </p>
             </div>
           </div>

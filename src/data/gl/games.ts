@@ -364,6 +364,150 @@ export const GL_TRUE_FALSE_ITEMS: GlTrueFalseItem[] = [
     isTrue: true,
     explanation: 'VRAI ! Slide 12 Itérateur : classe interne implémentant une interface externe en Java (équivalent du `friend` en C++).',
   },
+  {
+    id: 'gl-tf45',
+    moduleId: 'g4',
+    trapLabel: 'Singleton · Variable globale',
+    statement: 'Une simple variable globale en mémoire suffit à garantir qu’une seule instance d’une classe existe dans tout le programme.',
+    isTrue: false,
+    explanation: 'FAUX ! Cours 4.1 (slide 2) : une variable globale rend un objet accessible partout, mais n’empêche absolument pas d’appeler `new` ailleurs pour créer d’autres instances.',
+  },
+  {
+    id: 'gl-tf46',
+    moduleId: 'g4',
+    trapLabel: 'Singleton · Multithread & Holder',
+    statement: 'En Java, l’implémentation d’un Singleton avec une classe interne statique `Holder` assure à la fois l’initialisation paresseuse et la sûreté en contexte multithread.',
+    isTrue: true,
+    explanation: 'VRAI ! Cours 4.1 (slide 10) : `Holder` n’est chargée par la JVM qu’au premier appel de `getInstance()`, de façon atomique et thread-safe (contrairement au simple `if (instance == null)` naïf).',
+  },
+  {
+    id: 'gl-tf47',
+    moduleId: 'g4',
+    trapLabel: 'Singleton · Testabilité & SRP',
+    statement: 'Le patron Singleton respecte strictement le principe de responsabilité unique (SRP) et facilite les tests unitaires des classes clientes.',
+    isTrue: false,
+    explanation: 'FAUX ! Cours 4.1 (slide 6) : le Singleton enfreint SRP (métier + contrôle d’instance) et réduit la contrôlabilité des classes clientes, les rendant plus difficiles à tester.',
+  },
+  {
+    id: 'gl-tf48',
+    moduleId: 'g6',
+    trapLabel: 'Stratégie · Exécution',
+    statement: 'Le patron Stratégie permet à un contexte (`SortedList`) de changer d’algorithme de tri pendant l’exécution du programme.',
+    isTrue: true,
+    explanation: 'VRAI ! Cours 4.2 : `SortedList` possède `setAlgorithm(SortAlgorithm)` pour interchanger `BubbleSort`, `QuickSort` ou `MergeSort` dynamiquement à l’exécution.',
+  },
+  {
+    id: 'gl-tf49',
+    moduleId: 'g6',
+    trapLabel: 'Stratégie · HttpServlet',
+    statement: 'Dans les exemples Java du cours, `javax.servlet.http.HttpServlet` est présenté comme un exemple du patron Stratégie (avec `HttpServletRequest` et `HttpServletResponse`).',
+    isTrue: true,
+    explanation: 'VRAI ! Cours 4.2 (slide 9) : `HttpServlet` joue le rôle du contexte et `HttpServletRequest` / `HttpServletResponse` jouent le rôle de stratégie (comme `Collections` et `Comparator`).',
+  },
+  {
+    id: 'gl-tf50',
+    moduleId: 'g6',
+    trapLabel: 'Objet nul · Transformation',
+    statement: 'Un avantage du patron Objet nul est qu’un `NullCollaborator` peut se transformer dynamiquement en `ActualCollaborator` dès que la ressource devient disponible.',
+    isTrue: false,
+    explanation: 'FAUX ! Cours 4.3 (slide 6) : c’est un INCONVÉNIENT explicite du patron — un objet nul reste toujours un collaborateur nul et ne peut pas se transformer en objet réel.',
+  },
+  {
+    id: 'gl-tf51',
+    moduleId: 'g6',
+    trapLabel: 'Objet nul · OpenJDK',
+    statement: 'Dans OpenJDK, `Collections.emptyList()` (`EmptyList`) combine le patron Objet nul avec le patron Singleton (`EMPTY_LIST`).',
+    isTrue: true,
+    explanation: 'VRAI ! Cours 4.3 (slides 7 & 11) : `EMPTY_LIST` est une unique instance partagée d’`EmptyList` dont les opérations neutres (`clear() {}`, `size() -> 0`) éliminent les tests `null`.',
+  },
+  {
+    id: 'gl-tf52',
+    moduleId: 'g3',
+    trapLabel: 'Code Smells · Définition',
+    statement: 'Un Code Smell est nécessairement une erreur de compilation ou un bug fonctionnel dans le programme.',
+    isTrue: false,
+    explanation: 'FAUX ! Cours 6 : un Code Smell est une heuristique (Kent Beck : un indice que quelque chose a mal tourné). Ce n’est pas forcément faux ni mauvais, mais c’est toujours laid.',
+  },
+  {
+    id: 'gl-tf53',
+    moduleId: 'g3',
+    trapLabel: 'Code Smells · Déméter',
+    statement: 'Une chaîne d’appels comme `window.getBoundingbox().getOrigin().getX()` constitue le Code Smell « Chaîne de messages » et viole la Loi de Déméter.',
+    isTrue: true,
+    explanation: 'VRAI ! Famille OO Gluttons : la Loi de Déméter (« Ne parlez qu’à vos amis immédiats ») déconseille de naviguer dans la structure interne des collaborateurs.',
+  },
+  {
+    id: 'gl-tf54',
+    moduleId: 'g3',
+    trapLabel: 'Code Smells · YAGNI',
+    statement: 'Le Code Smell « Généralité spéculative » (`Currency ← EuropeanCurrency ← Euro`) va directement à l’encontre du principe YAGNI (You Ain’t Gonna Need It).',
+    isTrue: true,
+    explanation: 'VRAI ! Famille OO Gluttons : concevoir des abstractions prématurées selon l’école « Et si… » contredit YAGNI.',
+  },
+  {
+    id: 'gl-tf55',
+    moduleId: 'g3',
+    trapLabel: 'Code Smells · Refused Bequest',
+    statement: 'Le Code Smell « Héritage refusé » (Refused Bequest, ex. `Company extends Government`) viole le principe de substitution de Liskov (LSP).',
+    isTrue: true,
+    explanation: 'VRAI ! Famille OO Timidness : une sous-classe qui n’utilise qu’une fraction de sa mère et rejette le reste n’est pas substituable à sa mère → violation de LSP.',
+  },
+  {
+    id: 'gl-tf56',
+    moduleId: 'g3',
+    trapLabel: 'Code Smells · Middle Man',
+    statement: 'Toute classe qui délègue ses appels à d’autres objets est systématiquement un mauvais Code Smell à supprimer sans aucune exception.',
+    isTrue: false,
+    explanation: 'FAUX ! Cours 6 (Middle Man) : certains patrons de conception sont des intermédiaires parfaitement légitimes, notamment le Médiateur et la Façade.',
+  },
+  {
+    id: 'gl-tf57',
+    moduleId: 'g7',
+    trapLabel: 'Maintenance · Parts',
+    statement: 'La maintenance corrective (correction de bugs) représente à elle seule plus de 50 % du coût total de la maintenance logicielle.',
+    isTrue: false,
+    explanation: 'FAUX ! Cours 3 (slide 21) : la maintenance corrective représente environ 20 %. C’est la maintenance PERFECTIVE (~50–55 %, améliorations et nouvelles petites fonctions) qui dépasse la moitié !',
+  },
+  {
+    id: 'gl-tf58',
+    moduleId: 'g7',
+    trapLabel: 'Lois de Lehman · Open Source',
+    statement: 'L’étude de 2009 sur les projets Open Source a confirmé les 4 premières lois de Lehman, mais pas les 4 suivantes.',
+    isTrue: true,
+    explanation: 'VRAI ! Cours 3 (slide 19) : les lois 1 à 4 (changement continu, complexité croissante, autorégulation, stabilité organisationnelle) ont été confirmées en Open Source, contrairement aux lois 5 à 8.',
+  },
+  {
+    id: 'gl-tf59',
+    moduleId: 'g7',
+    trapLabel: 'Lecture de code',
+    statement: 'Un mainteneur passe en moyenne entre 40 % et 60 % de son temps de maintenance à lire et comprendre le code source existant.',
+    isTrue: true,
+    explanation: 'VRAI ! Cours 3 (slide 23) : 40 % à 60 % du temps de maintenance sert à la compréhension du programme existant.',
+  },
+  {
+    id: 'gl-tf60',
+    moduleId: 'g7',
+    trapLabel: 'Métriques · Tyranny of Metrics',
+    statement: 'Selon Jerry Z. Muller (The Tyranny of Metrics), il faut fixer le nombre de lignes de code (LOC) comme objectif chiffré de performance aux développeurs.',
+    isTrue: false,
+    explanation: 'FAUX ! Cours 3 (slide 31) : une métrique doit rester un MOYEN / outil de mesure, jamais un objectif ni une fin en soi (sinon elle induit des comportements pervers).',
+  },
+  {
+    id: 'gl-tf61',
+    moduleId: 'g7',
+    trapLabel: 'Réingénierie',
+    statement: 'La réingénierie consiste à combiner une phase de rétro-ingénierie (ex. Eclipse MoDisco) suivie d’une phase d’ingénierie directe.',
+    isTrue: true,
+    explanation: 'VRAI ! Cours 3 (slides 27–28) : rétro-ingénierie (code existant → modèle abstrait) + ingénierie directe (modèle cible → nouveau système).',
+  },
+  {
+    id: 'gl-tf62',
+    moduleId: 'g7',
+    trapLabel: 'Idées reçues · Maintenance',
+    statement: 'Si un logiciel est parfaitement conçu et développé dès le départ sans aucun bug, il n’aura quasiment plus besoin de maintenance.',
+    isTrue: false,
+    explanation: 'FAUX ! Cours 3 (slides 40–42, Nicolas Anquetil) : même sans bug, l’environnement, la législation, le matériel et les attentes clients évoluent (maintenance adaptative et perfective = ~75 % !).',
+  },
 ];
 
 export const GL_MATCH_DECKS: GlMatchDeck[] = [
@@ -449,6 +593,34 @@ export const GL_MATCH_DECKS: GlMatchDeck[] = [
       { id: 't4', left: 'Truth (assertThat)', right: 'Messages d’échec clairs (expected / but was)' },
       { id: 't5', left: 'Maven Surefire (phase test)', right: '**/Test*.java, **/*Test.java (ignore *Abstract*)' },
       { id: 't6', left: 'Maven Failsafe (integration-test)', right: '**/IT*.java, **/*IT.java, **/*ITCase.java' },
+    ],
+  },
+  {
+    id: 'gl-m7',
+    title: '6 Familles de Code Smells & Principes OO (Cours 6)',
+    subtitle: 'Associe chaque Code Smell avancé à son symptôme ou principe violé.',
+    moduleId: 'g3',
+    pairs: [
+      { id: 'cs1', left: 'Chaînes de messages (OO Gluttons)', right: 'a.getB().getC().getX() — viole la Loi de Déméter' },
+      { id: 'cs2', left: 'Généralité spéculative (OO Gluttons)', right: 'Currency←EuropeanCurrency←Euro — contraire à YAGNI' },
+      { id: 'cs3', left: 'Shotgun Surgery (Lack of abstraction)', right: '1 règle métier modifiée oblige à éditer plusieurs classes/méthodes' },
+      { id: 'cs4', left: 'Feature Envy (OO Timidness)', right: 'Méthode utilisant surtout les getters/données d’une autre classe' },
+      { id: 'cs5', left: 'Héritage refusé / Refused Bequest', right: 'Company extends Government — viole le principe de Liskov (LSP)' },
+      { id: 'cs6', left: 'Code mort (Comprehensive)', right: 'Variables/méthodes jamais exécutées — fausse la couverture de tests' },
+    ],
+  },
+  {
+    id: 'gl-m8',
+    title: 'Évolution Logicielle, Lois de Lehman & Maintenance (G7)',
+    subtitle: 'Relie chaque concept d’évolution logicielle à sa définition exacte.',
+    moduleId: 'g7',
+    pairs: [
+      { id: 'ev1', left: 'Maintenance Perfective (~50–55 %)', right: 'Part majoritaire : améliorer perfs, ergonomie, fonctions mineures' },
+      { id: 'ev2', left: 'Maintenance Adaptative (~20–25 %)', right: 'Adapter à un environnement modifié (TVA, lois, rachat de banque)' },
+      { id: 'ev3', left: 'Maintenance Préventive (~5 %)', right: 'Prévenir futurs problèmes (modularité, testabilité, refactoring)' },
+      { id: 'ev4', left: '4e loi de Lehman (Stabilité org.)', right: 'Rythme constant malgré l’ajout de développeurs (réunions/formation)' },
+      { id: 'ev5', left: 'Réingénierie (ex. Eclipse MoDisco)', right: 'Rétro-ingénierie (→ modèle abstrait) + Ingénierie directe' },
+      { id: 'ev6', left: 'Évolution Dynamique vs Statique', right: 'Automatique pendant l’exécution vs manuelle avec interruption' },
     ],
   },
 ];
@@ -887,5 +1059,147 @@ void testAllIntervals() {
     ],
     finalSummary:
       'Audit complet : 2 `@ParameterizedTest` à flux unique + `@BeforeEach` pour l’isolation + Guard défensif `Objects.requireNonNull` sur l’API publique !',
+  },
+  {
+    id: 'gl-w8',
+    moduleId: 'g3',
+    kindLabel: 'Cours 6 · Audit Code Smells',
+    title: 'Diagnostiquer 4 Code Smells avancés (Déméter, Shotgun, Feature Envy, LSP)',
+    difficulty: 'moyen',
+    problemCode: `// Extrait A : int x = window.getBoundingbox().getOrigin().getX();
+// Extrait B : if (balance <= 100) ... copié dans debit(), transfer(), sendWarning()
+// Extrait C : EnterpriseGroup.toString() appelle en boucle ((Enterprise) p).getCompanyName()
+// Extrait D : class Company extends Government { /* n'utilise que 2 méthodes sur 15 */ }`,
+    contextNote:
+      'Pour chacun des 4 extraits du Cours 6, identifie précisément le Code Smell, sa famille et le principe orienté objet en jeu.',
+    steps: [
+      {
+        currentState: 'Extrait A : `window.getBoundingbox().getOrigin().getX();`',
+        prompt: 'Quel Code Smell (famille OO Gluttons) et quel principe sont violés par cet appel en cascade ?',
+        badge: 'Extrait A · Chaîne',
+        correctChoice: 'Chaîne de messages — viole la Loi de Déméter (« Ne parlez qu’à vos amis immédiats »)',
+        choices: [
+          'Chaîne de messages — viole la Loi de Déméter (« Ne parlez qu’à vos amis immédiats »)',
+          'Généralité spéculative — contraire au principe YAGNI',
+          'Code mort — fausse la couverture de tests',
+          'Obsession des types primitifs — absence d’unités',
+        ],
+        explanation:
+          'Le client traverse `Window` → `BoundingBox` → `Origin` → `x` : toute modification interne casse le client (violation de la Loi de Déméter).',
+      },
+      {
+        currentState: 'Extrait B : le seuil `balance <= 100` est recopié dans `debit()`, `transfer()` et `sendWarningMessage()`.',
+        prompt: 'Comment s’appelle ce Code Smell de la famille « Lack of abstraction » et quel risque majeur provoque-t-il ?',
+        badge: 'Extrait B · Dispersion',
+        correctChoice: 'Shotgun Surgery (Modifications dispersées) — risque d’oublis partiels et de conflits de fusion à chaque changement de règle',
+        choices: [
+          'Shotgun Surgery (Modifications dispersées) — risque d’oublis partiels et de conflits de fusion à chaque changement de règle',
+          'Intermédiaire (Middle Man) — délégation inutile',
+          'Attributs temporaires — champs null hors cas particulier',
+          'Noms incohérents — vocabulaire non unifié',
+        ],
+        explanation:
+          'Cours 6 : la Shotgun Surgery éparpille une règle unique sur plusieurs méthodes/classes ; il faut centraliser la règle dans une méthode/abstraction unique.',
+      },
+      {
+        currentState: 'Extrait C : `EnterpriseGroup.toString()` passe son temps à fouiller les getters de `Enterprise`.',
+        prompt: 'Quel Code Smell de la famille « OO Timidness » est présent ici ?',
+        badge: 'Extrait C · Cohésion',
+        correctChoice: 'Feature Envy (Envie de fonctionnalités) — la logique devrait être déplacée vers `Enterprise`',
+        choices: [
+          'Feature Envy (Envie de fonctionnalités) — la logique devrait être déplacée vers `Enterprise`',
+          'Classe omnipotente (God Class)',
+          'Groupes de données (Data Clumps)',
+          'Type inclus dans le nom',
+        ],
+        explanation:
+          'Une méthode qui utilise davantage les membres d’une autre classe que les siens souffre de Feature Envy : on applique `Move Method` vers la classe enviée.',
+      },
+      {
+        currentState: 'Extrait D : `class Company extends Government` n’utilise qu’une petite fraction des méthodes de `Government`.',
+        prompt: 'Quel Code Smell (OO Timidness) et quel principe SOLID sont violés ici ?',
+        badge: 'Extrait D · Héritage',
+        correctChoice: 'Héritage refusé (Refused Bequest) — viole le principe de substitution de Liskov (LSP)',
+        choices: [
+          'Héritage refusé (Refused Bequest) — viole le principe de substitution de Liskov (LSP)',
+          'Hiérarchies d’héritage parallèles — viole YAGNI',
+          'Méthodes utilitaires — absence de `this`',
+          'Commentaires mensongers — citation de Ron Jeffries',
+        ],
+        explanation:
+          'Une `Company` ne peut pas se substituer à un `Government` (violation de LSP) : il faut remplacer cet héritage abusif par la composition/délégation.',
+      },
+    ],
+    finalSummary:
+      'Réflexe Cours 6 : `a.b().c().d()` = Chaîne de messages (Déméter) · 1 règle éparpillée = Shotgun Surgery · fouiller une autre classe = Feature Envy · mauvais héritage partiel = Refused Bequest (LSP) !',
+  },
+  {
+    id: 'gl-w9',
+    moduleId: 'g7',
+    kindLabel: 'Cours 3 · Évolution & ISO 14764',
+    title: 'Piloter l’évolution d’un système Legacy (Lehman, Maintenances & ISO 14764)',
+    difficulty: 'examen',
+    contextNote:
+      'Tu reprends un progiciel bancaire legacy de type E. Prends les bonnes décisions d’analyse à chaque étape selon le Cours 3.',
+    steps: [
+      {
+        currentState: 'Situation 1 : Deux demandes arrivent — (A) adapter le calcul de TVA à une nouvelle loi fiscale ; (B) améliorer le temps de réponse et l’ergonomie du tableau de bord à la demande des clients.',
+        prompt: 'Comment classes-tu (A) et (B) parmi les 4 types de maintenance (et lequel pèse ~50–55 % du budget global) ?',
+        badge: '4 Types de Maintenance',
+        correctChoice: '(A) = Maintenance Adaptative (~20–25 %) et (B) = Maintenance Perfective (~50–55 %, part majoritaire)',
+        choices: [
+          '(A) = Maintenance Adaptative (~20–25 %) et (B) = Maintenance Perfective (~50–55 %, part majoritaire)',
+          '(A) = Maintenance Corrective (~20 %) et (B) = Maintenance Préventive (~5 %)',
+          '(A) = Maintenance Préventive (~5 %) et (B) = Maintenance Adaptative (~20–25 %)',
+          '(A) = Retrait du service et (B) = Maintenance Corrective (~50–55 %)',
+        ],
+        explanation:
+          'Nouvelle loi/taxe = changement d’environnement → Adaptative (~20–25 %). Performances/ergonomie/fonctions mineures = Perfective (~50–55 %, la plus grosse part !).',
+      },
+      {
+        currentState: 'Situation 2 : La direction veut doubler les effectifs pour livrer 2× plus vite et supprimer tout travail de refactoring sur ce système de type E.',
+        prompt: 'Quelles deux lois de Lehman avertissent que cette stratégie va échouer ?',
+        badge: 'Lois de Lehman',
+        correctChoice: '2e loi (Complexité croissante sans ressources de simplification) et 4e loi (Stabilité organisationnelle : le rythme reste constant malgré l’ajout de devs)',
+        choices: [
+          '2e loi (Complexité croissante sans ressources de simplification) et 4e loi (Stabilité organisationnelle : le rythme reste constant malgré l’ajout de devs)',
+          '3e loi (Autorégulation) et Loi de Déméter',
+          'Principe YAGNI et Principe de Liskov',
+          'Aucune : les lois de Lehman ne concernent jamais les systèmes de type E',
+        ],
+        explanation:
+          'Sur un système de type E, couper le refactoring fait exploser la complexité (loi 2), et ajouter massivement des devs n’accélère pas proportionnellement la vélocité à cause de la communication/formation (loi 4).',
+      },
+      {
+        currentState: 'Situation 3 : On décide de moderniser un vieux module legacy sans documentation à jour en extrayant d’abord son modèle métier avec Eclipse MoDisco puis en reconstruisant la nouvelle version.',
+        prompt: 'Quel nom porte cette démarche globale et quelles deux phases combine-t-elle ?',
+        badge: 'Réingénierie',
+        correctChoice: 'Réingénierie = Rétro-ingénierie (système existant → modèle abstrait) + Ingénierie directe (modèle cible → nouveau système)',
+        choices: [
+          'Réingénierie = Rétro-ingénierie (système existant → modèle abstrait) + Ingénierie directe (modèle cible → nouveau système)',
+          'Évolution dynamique = recompilation à chaud sans modèle',
+          'Code City = visualisation 3D suivie de suppression de tests',
+          'Double Dispatch = 2 appels polymorphes sur le legacy',
+        ],
+        explanation:
+          'Cours 3 (slides 27–28) : la réingénierie remonte d’abord au modèle abstrait (rétro-ingénierie, ex. MoDisco) avant de redescendre vers l’implémentation modernisée (ingénierie directe).',
+      },
+      {
+        currentState: 'Situation 4 : Un bug critique est signalé en production. On applique le processus normé ISO/IEC 14764:2006.',
+        prompt: 'Que doit-on faire à l’activité 2 (Analyse) puis à l’activité 3 (Mise en œuvre) avant la Revue QA (activité 4) ?',
+        badge: 'ISO/IEC 14764:2006',
+        correctChoice: 'Activité 2 : reproduire le bug (ex. test automatisé TDD), classer, estimer et obtenir l’autorisation ; Activité 3 : corriger ET exécuter les tests de non-régression',
+        choices: [
+          'Activité 2 : reproduire le bug (ex. test automatisé TDD), classer, estimer et obtenir l’autorisation ; Activité 3 : corriger ET exécuter les tests de non-régression',
+          'Activité 2 : migrer directement en production ; Activité 3 : archiver et retirer le logiciel',
+          'Activité 2 : fixer un objectif de LOC aux développeurs ; Activité 3 : désactiver les tests existants',
+          'Activité 2 : réécrire tout le logiciel ; Activité 3 : supprimer l’ancien système sans sauvegarde',
+        ],
+        explanation:
+          'ISO/IEC 14764:2006 : reproduire (TDD), estimer et autoriser (étape 2), puis implémenter avec tests de non-régression (étape 3), puis revue/acceptation QA (étape 4), avant la migration (étape 5) et le retrait (étape 6).',
+      },
+    ],
+    finalSummary:
+      'Maîtrise Cours 3 complète : Perfective (~50–55 %) > Adaptative (~20–25 %) > Corrective (~20 %) > Préventive (~5 %) · 8 Lois de Lehman · Réingénierie (MoDisco) · 6 activités ISO/IEC 14764 !',
   },
 ];

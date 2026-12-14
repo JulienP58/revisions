@@ -504,4 +504,243 @@ d.display(ga); d.display(gb); d.display(s);`,
     answer:
       '• `select(Predicate<T> p)` → renvoie une `Collection<T>` des éléments vérifiant `p`.\n• `forAll(Predicate<T> p)` → renvoie `boolean` (`true` si tous vérifient `p`).\n• `forEach(Consumer<T> action)` → exécute `action.accept(e)` sur chaque élément.\n• `<R> Collection<R> collect(Function<T, R> f)` → applique `f` et renvoie la nouvelle `Collection<R>` de même taille.',
   },
+
+  /* ===================== SINGLETON COMPLET (G4) ===================== */
+  {
+    id: 'gl-f61',
+    moduleId: 'g4',
+    tag: 'Singleton · Motivation',
+    question: 'Pourquoi une simple variable globale ne suffit-elle pas à remplacer le patron Singleton ?',
+    answer:
+      'Une variable globale rend bien un objet accessible partout, mais elle N’EMPÊCHE PAS la création de plusieurs instances de la classe.\nLe Singleton encapsule l’instance unique (constructeur privé `-make()`), offre un point d’accès global (`+instance()` statique) et supporte l’instanciation paresseuse.',
+  },
+  {
+    id: 'gl-f62',
+    moduleId: 'g4',
+    tag: 'Singleton · Conséquences',
+    question: 'Quels sont les 4 inconvénients majeurs du patron Singleton listés en cours (4.1, slide 6) ?',
+    answer:
+      '1) Enfreint le principe de responsabilité unique (SRP).\n2) Peut masquer une mauvaise conception (fort couplage caché).\n3) En contexte multithread, l’instance peut être créée plusieurs fois si l’implémentation est naïve.\n4) Réduit la contrôlabilité des classes clientes, qui deviennent plus difficiles à tester.',
+  },
+  {
+    id: 'gl-f63',
+    moduleId: 'g4',
+    tag: 'Singleton · Holder Java',
+    question: 'Comment écrire en Java un Singleton à la fois paresseux (lazy) ET sûr en contexte multithread sans `synchronized` ?',
+    answer:
+      'Utiliser une classe interne statique porteuse (`Holder`) : la JVM ne charge `Holder` qu’au premier appel de `getInstance()`, de manière atomique et thread-safe.',
+    answerCode: `public class Singleton {
+    private Singleton() {}
+    private static class Holder {
+        public static final Singleton instance = new Singleton();
+    }
+    public static Singleton getInstance() { return Holder.instance; }
+}`,
+  },
+  {
+    id: 'gl-f64',
+    moduleId: 'g4',
+    tag: 'Singleton · Multi-langages',
+    question: 'Comment déclare-t-on nativement un Singleton en Ruby, Scala et Groovy (Cours 4.1, slide 7) ?',
+    answer:
+      '• Ruby : `require \'singleton\'` puis `include Singleton` dans la classe → accès par `Config.instance`.\n• Scala : mot-clé `object Logger:` (objet compagnon/singleton natif).\n• Groovy : annotation `@Singleton` (ou `@Singleton(lazy=true)`) sur la classe → accès par `Util.instance`.',
+  },
+
+  /* ===================== STRATÉGIE & OBJET NUL (G6) ===================== */
+  {
+    id: 'gl-f65',
+    moduleId: 'g6',
+    tag: 'Stratégie · Intention',
+    question: 'Quelle est l’intention du patron Stratégie (`SortedList` / `SortAlgorithm`) et quels sont ses 3 inconvénients ?',
+    answer:
+      'Intention : définir une famille d’algorithmes, encapsuler chacun d’eux et les rendre interchangeables à l’exécution indépendamment des clients.\nInconvénients :\n1) Le client doit connaître les différences entre stratégies pour choisir la bonne.\n2) Surcoût de communication entre le Contexte et la Stratégie.\n3) Multiplie le nombre d’objets dans l’application.',
+  },
+  {
+    id: 'gl-f66',
+    moduleId: 'g6',
+    tag: 'Stratégie · Exemples Java',
+    question: 'Citer les 2 exemples de la bibliothèque Java donnés dans le cours Stratégie (4.2) ainsi que l’astuce en C++.',
+    answer:
+      '1) `java.util.Comparator` : `Collections` (`sort`, `min`, `max`) = Contexte, `Comparator` (`compare()`) = Stratégie.\n2) `javax.servlet.http.HttpServlet` : `HttpServlet` (`doGet`, `doPost`, `service`) = Contexte, `HttpServletRequest` et `HttpServletResponse` = Stratégie.\n• En C++ : les templates de classes peuvent configurer une classe avec une stratégie à la compilation.',
+  },
+  {
+    id: 'gl-f67',
+    moduleId: 'g6',
+    tag: 'Objet nul · Structure',
+    question: 'Quel problème résout le patron Objet nul (`Service` → `[0,1] Log`) et quels sont ses 3 inconvénients ?',
+    answer:
+      'Problème : éviter de tester `if (log != null)` avant chaque usage d’un collaborateur facultatif, grâce à un `NullCollaborator` partageant la même interface mais qui « ne fait rien » (valeurs nulles typées).\nInconvénients :\n1) Peut obliger à créer une classe nulle par classe abstraite.\n2) Difficile si les clients ne s’accordent pas sur « ne rien faire ».\n3) Un objet nul reste toujours nul : il ne peut pas se transformer en objet réel.',
+  },
+  {
+    id: 'gl-f68',
+    moduleId: 'g6',
+    tag: 'Objet nul · Combos & JDK',
+    question: 'Avec quels patrons l’Objet nul se combine-t-il souvent, et quel exemple concret existe dans OpenJDK `java.util.Collections` ?',
+    answer:
+      '• Combinaisons : l’Objet nul est souvent un Singleton ; il peut aussi jouer le rôle d’une Stratégie ou d’un État particulier.\n• OpenJDK : `Collections.EMPTY_LIST` / `Collections.emptyList()` retourne une instance unique de `EmptyList<E>` (`size() -> 0`, `isEmpty() -> true`, `clear() {}`, `containsAll(c) -> c.isEmpty()`).\n• Alternative Java 8+ : `Optional<T>` (`Optional.empty()`, `ifPresent(...)`).',
+  },
+  {
+    id: 'gl-f69',
+    moduleId: 'g6',
+    tag: 'Objet nul · Code & Auteurs',
+    question: 'Dans l’exemple `AbstractCustomer` / `NullCustomer` (`CustomerFactory`), que renvoie `NullCustomer`, et qui sont les auteurs cités pour Null Object ?',
+    answer:
+      '• `NullCustomer` implémente `isNil() -> true` et `getName() -> "Not Available in Customer Database"`. `CustomerFactory.getCustomer(name)` renvoie un `RealCustomer` si trouvé dans `{"Rob", "Joe", "Julie"}`, sinon `new NullCustomer()`.\n• Auteurs : Bobby Woolf (1996), Panu Viljamaa (1997, Smart Nil), Jeffery Walker (2002), Kevlin Henney (2003).',
+  },
+
+  /* ===================== 6 FAMILLES DE CODE SMELLS (G3) ===================== */
+  {
+    id: 'gl-f70',
+    moduleId: 'g3',
+    tag: 'Code Smells · Définition',
+    question: 'Comment Kent Beck définit-il un « Code Smell », et quelles sont les 6 grandes familles du Cours 6 ?',
+    answer:
+      'Kent Beck : « Un Code smell est un indice que quelque chose a mal tourné quelque part dans votre code. » (Heuristique : pas forcément un bug, mais toujours laid).\nLes 6 familles :\n1) Comprehensive · 2) Overweighted · 3) Lack of abstraction · 4) OO Gluttons · 5) OO Timidness · 6) Naming.',
+  },
+  {
+    id: 'gl-f71',
+    moduleId: 'g3',
+    tag: 'Smells · Comprehensive',
+    question: 'Quels sont les 3 Code Smells de la famille « Comprehensive » et que dit Ron Jeffries sur les commentaires ?',
+    answer:
+      '1) Code dupliqué (viole « Une fois et une seule »).\n2) Commentaires — Ron Jeffries : « Le code ne ment jamais, mais parfois les commentaires le font. » Un commentaire doit décrire une INTENTION, pas expliquer une action triviale ou masquer un mauvais nommage.\n3) Code mort (variables/méthodes jamais exécutées, ex. `priceAfterTaxes`) : fausse la couverture de tests.',
+  },
+  {
+    id: 'gl-f72',
+    moduleId: 'g3',
+    tag: 'Smells · Overweighted',
+    question: 'Quelle différence entre Classe volumineuse, God Class (classe omnipotente) et Méthode longue ?',
+    answer:
+      '• Classe volumineuse : trop de lignes/méthodes (ex. `org.eclipse.emf.common.util.URI` : 6 193 lignes, 115 méthodes), masque plusieurs concepts et viole SRP.\n• God Class : contrôle plusieurs autres classes (souvent des Data Classes), faible cohésion.\n• Méthode longue (`parseIntoURI` ~300 lignes) : forte complexité cyclomatique (dure à tester) et mauvaise granularité pour la redéfinition en héritage.',
+  },
+  {
+    id: 'gl-f73',
+    moduleId: 'g3',
+    tag: 'Smells · Lack of abstraction',
+    question: 'Expliquer « Obsession des types primitifs », « Groupes de données (Data Clumps) » et « Shotgun Surgery ».',
+    answer:
+      '• Obsession des primitifs : `String email, String address`, `float weight` → pas d’unités, risque de permuter les arguments.\n• Groupes de données (Data Clumps) : champs/paramètres toujours ensemble (`x1, y1, x2, y2` → `Point` ; `year..seconds` → `DateTime`).\n• Shotgun Surgery (modifications dispersées) : changer une règle simple (`balance <= 100`) impose des micro-modifs dans plusieurs méthodes/classes → oublis partiels et conflits de fusion.',
+  },
+  {
+    id: 'gl-f74',
+    moduleId: 'g3',
+    tag: 'Smells · Loi de Déméter',
+    question: 'À quel Code Smell correspond `window.getBoundingbox().getOrigin().getX()` et quel principe viole-t-il ?',
+    answer:
+      'Code Smell : Chaîne de messages (famille OO Gluttons).\nPrincipe violé : la Loi de Déméter (« Ne parlez qu’à vos amis immédiats »), car le client navigue dans la structure interne d’objets indirects et se couple à toute la chaîne.',
+  },
+  {
+    id: 'gl-f75',
+    moduleId: 'g3',
+    tag: 'Smells · OO Gluttons',
+    question: 'Expliquer « Généralité spéculative » (YAGNI), « Intermédiaire (Middle Man) » et « Trop de méthodes privées ».',
+    answer:
+      '• Généralité spéculative (`Currency ← EuropeanCurrency ← Euro`) : école « Et si… », contraire au principe YAGNI (You Ain’t Gonna Need It).\n• Intermédiaire (Middle Man) : classe ne faisant que déléguer (`Professor.getManager()` → `department.getManager()`), sauf patrons légitimes Médiateur et Façade.\n• Trop de méthodes privées : ni testables ni réutilisables (publiques sauf si elles violent un invariant).',
+  },
+  {
+    id: 'gl-f76',
+    moduleId: 'g3',
+    tag: 'Smells · OO Timidness',
+    question: 'Expliquer « Data Class », « Feature Envy », « Héritage refusé (Refused Bequest) » et « Méthodes utilitaires ».',
+    answer:
+      '• Data Class : uniquement champs + getters/setters (`Company`) → viole encapsulation, faible cohésion.\n• Feature Envy : méthode utilisant surtout les membres d’une autre classe (`EnterpriseGroup.toString()`).\n• Héritage refusé (`Company extends Government`) : sous-classe n’utilisant qu’une partie de sa mère → viole LSP (Liskov).\n• Méthodes utilitaires (`static boolean isLeapYear(int)`) : sans `this`, viole SRP et testabilité.',
+  },
+  {
+    id: 'gl-f77',
+    moduleId: 'g3',
+    tag: 'Smells · Naming',
+    question: 'Quels sont les 3 Code Smells de la famille « Naming » (Cours 6) et la blague de Leon Bambrick ?',
+    answer:
+      'Leon Bambrick : « There are 2 hard problems in CS: cache invalidation, naming things, and off-by-1 errors. »\n1) Type inclus dans le nom (`int priceInt = 5`, `addCourse(Course c)`) : oblige à renommer si le type change.\n2) Nom peu explicite (`process(data, data2, data3)`, `modp` dans Scalaz Lens).\n3) Noms incohérents (`ClientService`/`DocumentProcessor`/`ProductManager` ; `Factory`/`Provider`/`Creator`/`Builder`).',
+  },
+
+  /* ===================== G7 : ÉVOLUTION LOGICIELLE ===================== */
+  {
+    id: 'gl-f78',
+    moduleId: 'g7',
+    tag: 'Évolution vs Maintenance',
+    question: 'Quelles sont les définitions officielles d’Évolution logicielle (Lehman & Ramil, 2000) et de Maintenance logicielle (IEEE 610-12-1990) ?',
+    answer:
+      '• Évolution logicielle : toute activité de programmation visant à produire une nouvelle version d’un logiciel à partir d’une version antérieure opérationnelle.\n• Maintenance logicielle (IEEE) : modifier un produit logiciel APRÈS sa livraison pour corriger des défauts, améliorer performances/caractéristiques, ou l’adapter à un environnement modifié.',
+  },
+  {
+    id: 'gl-f79',
+    moduleId: 'g7',
+    tag: 'Vieillissement & Dette',
+    question: 'Pourquoi les logiciels « vieillissent-ils » (Parnas, 1994), qu’est-ce que la dette technique et que dit Bjarne Stroustrup sur le code Legacy ?',
+    answer:
+      '• Vieillissement (Parnas) : le code ne s’use pas physiquement, mais l’architecture s’érode (duplication, perte de modularité, doc obsolète, pression délais, évolution du matériel/lois).\n• Dette technique : travail futur causé par un raccourci à court terme au lieu de la meilleure solution (accumule des « intérêts composés »).\n• Legacy (Stroustrup) : résiste aux modifs mais forte valeur métier — « le code hérité fonctionne réellement et supporte le passage à l’échelle ».',
+  },
+  {
+    id: 'gl-f80',
+    moduleId: 'g7',
+    tag: 'Statique vs Dynamique',
+    question: 'Quelle différence entre évolution logicielle STATIQUE et évolution logicielle DYNAMIQUE ?',
+    answer:
+      '• Évolution statique : réalisée manuellement par un programmeur, avec interruption du logiciel pour déployer la nouvelle version.\n• Évolution dynamique : appliquée automatiquement PENDANT l’exécution (sans interruption) — ex. systèmes auto-adaptatifs, programmation orientée contexte.',
+  },
+  {
+    id: 'gl-f81',
+    moduleId: 'g7',
+    tag: 'Lois de Lehman · Type E',
+    question: 'Sur quels systèmes portent les 8 lois de Lehman (projet FEAST), et qu’a montré l’étude Open Source de 2009 ?',
+    answer:
+      '• Systèmes de type E : grands systèmes monolithiques en entreprise résolvant un problème réel avec des utilisateurs humains (non applicables aux COTS, petites orgas ou systèmes moyens).\n• Étude Open Source (2009) : confirme les 4 PREMIÈRES lois de Lehman, mais PAS les 4 suivantes !',
+  },
+  {
+    id: 'gl-f82',
+    moduleId: 'g7',
+    tag: 'Lois de Lehman 1 à 4',
+    question: 'Énoncer les 4 premières lois de Lehman (celles confirmées même en Open Source).',
+    answer:
+      '1) Changement continu : doit évoluer en continu sinon devient moins utile.\n2) Complexité croissante : la structure se complexifie sauf si on investit des ressources pour la simplifier.\n3) Autorégulation : taille, délai entre versions et erreurs suivent un rythme quasi invariant.\n4) Conservation de la stabilité organisationnelle : le rythme reste quasi constant même en ajoutant des ressources (effet communication/réunions/formation).',
+  },
+  {
+    id: 'gl-f83',
+    moduleId: 'g7',
+    tag: 'Lois de Lehman 5 à 8',
+    question: 'Énoncer les lois 5 à 8 de Lehman.',
+    answer:
+      '5) Conservation de la familiarité : les changements incrémentaux par version restent constants ou diminuent pour garder l’équipe familière.\n6) Croissance continue : le nombre de fonctionnalités doit croître pour satisfaire les clients.\n7) Dégradation de la qualité : perçu comme perdant en qualité (sécurité, perfs, apparence) s’il n’est pas entretenu.\n8) Système à rétroaction : processus multi-boucles, multi-agents, multi-niveaux.',
+  },
+  {
+    id: 'gl-f84',
+    moduleId: 'g7',
+    tag: '4 Types de Maintenance',
+    question: 'Quels sont les 4 types de maintenance, leurs 2 branches et leur répartition approximative (Cours 3, slide 21) ?',
+    answer:
+      '• Branche Correction : Corrective (~20 %, corriger défauts) + Préventive (~5 %, prévenir problèmes futurs / modularité / testabilité).\n• Branche Amélioration : Adaptative (~20–25 %, environnement modifié : taxes/TVA, rachat de banque) + Perfective (~50–55 %, LA PLUS GROSSE PART : perfs, ergonomie, fonctions mineures).',
+  },
+  {
+    id: 'gl-f85',
+    moduleId: 'g7',
+    tag: 'Lecture & Connaissances',
+    question: 'Quelle part du temps de maintenance est consacrée à lire/comprendre le code, et quels sont les 5 types de connaissances requis ?',
+    answer:
+      '• 40 % à 60 % du temps de maintenance sert à lire et comprendre le code !\n• Citations : R. C. Martin (« La vérité ne se trouve qu’à un seul endroit : le code ») vs G. Booch (« Le code est la vérité, mais pas toute la vérité »).\n• 5 connaissances : Domaine d’application, Structure organisationnelle, Processus, Système logiciel, Techniques & outils.',
+  },
+  {
+    id: 'gl-f86',
+    moduleId: 'g7',
+    tag: 'Réingénierie & MoDisco',
+    question: 'Quelles sont les deux étapes de la Réingénierie et quel outil est cité en exemple dans le cours ?',
+    answer:
+      'Réingénierie = Rétro-ingénierie + Ingénierie directe.\n1) Rétro-ingénierie (ex. Eclipse MoDisco) : remonter du système existant vers un modèle abstrait (comprendre architecture/règles métier).\n2) Ingénierie directe : redescendre du modèle cible vers un nouveau système implémenté.',
+  },
+  {
+    id: 'gl-f87',
+    moduleId: 'g7',
+    tag: 'Métriques & Code City',
+    question: 'Quelles sont les 4 familles de métriques (DeMarco 1982), qu’est-ce que Code City et quel danger dénonce Jerry Z. Muller ?',
+    answer:
+      '• 4 familles : Taille (LOC), Effort (heures-personnes), Calendrier, Qualité (nb d’erreurs).\n• DeMarco (1982) : « On ne peut pas gérer ce que l’on ne maîtrise pas, ni maîtriser ce que l’on ne mesure pas. »\n• Code City : visualisation 3D de la base de code (ex. Google Guava).\n• Prudence (The Tyranny of Metrics, J. Z. Muller) : une métrique est un MOYEN/OUTIL, jamais une fin ni un objectif.',
+  },
+  {
+    id: 'gl-f88',
+    moduleId: 'g7',
+    tag: 'Norme ISO/IEC 14764',
+    question: 'Quelles sont les 6 activités du processus de maintenance selon la norme ISO/IEC 14764:2006 ?',
+    answer:
+      '1) Mise en place du processus.\n2) Analyse du problème et de la modification (reproduire via test TDD, classer, estimer, autoriser).\n3) Mise en œuvre de la modification (+ tests de non-régression).\n4) Revue et acceptation de la maintenance (QA).\n5) Migration (planifier, parallèle, conversion données, sauvegarde, informer).\n6) Retrait du service (fin de vie, archiver).',
+  },
 ];

@@ -16,6 +16,7 @@ import { GlSheet3 } from './sheets/GlSheet3';
 import { GlSheet4 } from './sheets/GlSheet4';
 import { GlSheet5 } from './sheets/GlSheet5';
 import { GlSheet6 } from './sheets/GlSheet6';
+import { GlSheet7 } from './sheets/GlSheet7';
 
 interface GlSheetsViewProps {
   selectedModule: GlModuleId;
@@ -38,11 +39,11 @@ const GL_TOC: Record<GlModuleId, { id: string; label: string }[]> = {
   g3: [
     { id: 'g3-ops', label: '01 · Opérations & Matrix' },
     { id: 'g3-variabilite', label: '02 · 5 Stratégies & Variabilité' },
-    { id: 'g3-smells', label: '03 · 7 Code Smells & Kerievsky' },
+    { id: 'g3-smells', label: '03 · 6 Familles de Code Smells' },
   ],
   g4: [
     { id: 'g4-principes', label: '01 · Fondamentaux Patrons' },
-    { id: 'g4-creation', label: '02 · Factory, Singleton & Flyweight' },
+    { id: 'g4-creation', label: '02 · Factory, Singleton Holder & Flyweight' },
     { id: 'g4-domaine', label: '03 · Immuables & Risk UML↔Java' },
   ],
   g5: [
@@ -52,8 +53,15 @@ const GL_TOC: Record<GlModuleId, { id: string; label: string }[]> = {
   ],
   g6: [
     { id: 'g6-state-template', label: '01 · État & Template Method' },
-    { id: 'g6-command-iterator', label: '02 · Commande & Itérateur' },
-    { id: 'g6-dispatch', label: '03 · Double Dispatch' },
+    { id: 'g6-strategy-null', label: '02 · Stratégie & Objet nul' },
+    { id: 'g6-command-iterator', label: '03 · Commande & Itérateur' },
+    { id: 'g6-dispatch', label: '04 · Double Dispatch' },
+  ],
+  g7: [
+    { id: 'g7-fondamentaux', label: '01 · Vieillissement, Dette & Legacy' },
+    { id: 'g7-lehman', label: '02 · 8 Lois de Lehman' },
+    { id: 'g7-maintenance', label: '03 · 4 Maintenances & Réingénierie' },
+    { id: 'g7-metriques-iso', label: '04 · Métriques & ISO 14764' },
   ],
 };
 
@@ -174,6 +182,7 @@ export const GlSheetsView: React.FC<GlSheetsViewProps> = ({
         {selectedModule === 'g4' && <GlSheet4 cloze={clozeMode} />}
         {selectedModule === 'g5' && <GlSheet5 cloze={clozeMode} />}
         {selectedModule === 'g6' && <GlSheet6 cloze={clozeMode} />}
+        {selectedModule === 'g7' && <GlSheet7 cloze={clozeMode} />}
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800 pt-6">
           {prevMod ? (
@@ -197,10 +206,10 @@ export const GlSheetsView: React.FC<GlSheetsViewProps> = ({
             </button>
           ) : (
             <button
-              onClick={() => onStartModuleQuiz('g6')}
+              onClick={() => onStartModuleQuiz('g7')}
               className="inline-flex items-center gap-1.5 rounded-xl bg-pink-600 px-4 py-2 text-xs font-semibold text-white hover:bg-pink-700 transition cursor-pointer"
             >
-              Passer au QCM Patrons Comportementaux <Play className="h-3.5 w-3.5" />
+              Passer au QCM Évolution Logicielle <Play className="h-3.5 w-3.5" />
             </button>
           )}
         </footer>

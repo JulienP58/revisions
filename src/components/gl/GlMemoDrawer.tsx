@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookMarked, Search, X } from 'lucide-react';
 
-type GlMemoTab = 'coding-tests' | 'refactorings' | 'crea-struct' | 'behav-uml';
+type GlMemoTab = 'coding-tests' | 'refactorings' | 'crea-struct' | 'behav-uml' | 'evolution';
 
 interface GlMemoItem {
   tab: GlMemoTab;
@@ -40,20 +40,24 @@ Failsafe (integration-test) : **/IT*.java, **/*IT.java, **/*ITCase.java`,
   },
   {
     tab: 'refactorings',
-    title: '7 Code Smells, Préconditions & Kerievsky',
-    tag: 'Cours & TD 3.4–3.5',
+    title: '6 Familles / 18 Code Smells (Cours 6) & Kerievsky',
+    tag: 'Cours 6 & TD 3.4–3.5',
     code: `if (readOnly) return;
 if (atCapacity()) grow();
 addElement(child);`,
-    text: 'Refactoring = préserve le comportement visible (et donc aussi les bugs !), tests verts avant/après. Smells : Méthode longue (Extract Method), Classe grande (Extract Class), Paramètres longs (Parameter Object), Conditions imbriquées (type→Polymorphisme, null→Null Object), Hiérarchies parallèles (Move), Duplication (Push Up / Strategy / Template Method), Généralité spéculative (Inline Class / supprimer classes abstraites vides). Factory Methods statiques (Loan) : noms explicites + même signature possible + constructeurs private.',
-    keywords: 'refactoring code smell preconditions pullup pushdown move kerievsky methode composee loan arraylist generalite speculative',
+    text: '• Comprehensive : Code dupliqué, Commentaires (Ron Jeffries : le code ne ment jamais ; exprimer une intention), Code mort (fausse couverture).\n• Overweighted : Classes volumineuses (URI 6193 lignes), God Class, Méthodes longues (complexité cyclomatique).\n• Lack of abstraction : Obsession primitifs, Longue liste de params, Data Clumps, Shotgun Surgery (balance<=100 dispersé).\n• OO Gluttons : Trop de privées, Hiérarchies parallèles, Chaînes de messages (viole Loi de Déméter), Généralité spéculative (contraire YAGNI), Middle Man (sauf Médiateur/Façade).\n• OO Timidness : Data Class, Feature Envy, Code imbriqué, Attributs temporaires, Refused Bequest (viole LSP), Méthodes utilitaires.\n• Naming : Type dans le nom (priceInt), Nom peu explicite (modp), Noms incohérents.',
+    keywords: 'refactoring code smell preconditions demeter yagni lsp shotgun surgery feature envy middle man data class god class refused bequest dead code kerievsky loan',
   },
   {
     tab: 'crea-struct',
-    title: 'Création & Flyweight : Factory Method, Abstract Factory, Singleton',
-    tag: '4.4 · 5.7 · 5.8',
-    text: '6 éléments d’un patron : Nom, Contexte, Problème, Forces, Solution, Auteur & date (Alexander 1977, GoF 1994/95). Factory Method (`Editor.createSupportFormat`) : délègue 1 produit aux sous-classes. Abstract Factory (`WidgetFactory` Motif/PM) : familles cohérentes (changer de famille = facile, nouveau type de produit = difficile ; souvent Singletons). Flyweight (`ADN`, `FabriqueCaractere`, `Integer.valueOf`, TD `ImmutableInt` 0..255) : partager l’état intrinsèque immuable, externaliser l’état extrinsèque.',
-    keywords: 'factory method abstract factory singleton flyweight poids mouche adn integer valueof alexander gof',
+    title: 'Création & Flyweight : Factory Method, Abstract Factory, Singleton Holder',
+    tag: '4.1 · 4.4 · 5.7 · 5.8',
+    code: `// Singleton Java paresseux ET thread-safe (Holder) :
+private static class Holder {
+  public static final Singleton instance = new Singleton();
+} // Ruby: include Singleton · Scala: object Logger · Groovy: @Singleton`,
+    text: '6 éléments d’un patron : Nom, Contexte, Problème, Forces, Solution, Auteur & date (Alexander 1977, GoF 1994/95). Factory Method (`Editor.createSupportFormat`) : 1 produit délégué aux sous-classes. Abstract Factory (`WidgetFactory`) : familles cohérentes (souvent Singletons). Singleton : variable globale n’empêche PAS multiples instances ; 4 inconvénients = viole SRP, masque mauvaise conception, multithread naïf, clients durs à tester. Flyweight (`ADN`, `FabriqueCaractere`, `Integer.valueOf`, TD `ImmutableInt` 0..255).',
+    keywords: 'factory method abstract factory singleton holder ruby scala groovy srp multithread flyweight poids mouche adn integer valueof alexander gof',
   },
   {
     tab: 'crea-struct',
@@ -64,12 +68,13 @@ addElement(child);`,
   },
   {
     tab: 'behav-uml',
-    title: 'Comportementaux : État, Template Method, Commande, Itérateur & Double Dispatch',
-    tag: '5.1 · 5.3 · 5.5 · TD 3.6',
+    title: 'Comportementaux : État, Stratégie, Objet nul, Template, Commande, Itérateur & Double Dispatch',
+    tag: '4.2–4.3 · 5.1 · 5.3 · 5.5 · TD 3.6',
     code: `// Double Dispatch (MoneyBag.add) :
-public Money add(Money amount) { return amount.addMoneyBag(this); }`,
-    text: '• État (`TCP/IP`, `Connection`) : 1 classe par état, partageable si sans attributs.\n• Template Method (`Application.openDocument`) : squelette + crochets (préfixe `Do-`, minimiser les primitives).\n• Commande (`Executor`/`Runnable`, `Macro` + `editor::open`) : requête en objet, Undo/Redo, Composite.\n• Itérateur : Externe (souple, 2 collections) vs Interne (`forEach`, `select`/`forAll`/`collect`, idéal Composite) ; `modCount` fail-fast ; classe interne Java (`friend` C++) ; `NullIterator` (`isDone()==true`).\n• Double Dispatch : Java = receveur dynamique, arguments STATIQUES (`d.display(gb)` → Graphic !).',
-    keywords: 'state etat template method crochet command runnable lambda macro iterateur modcount nulliterator double dispatch moneybag',
+public Money add(Money amount) { return amount.addMoneyBag(this); }
+// Objet nul OpenJDK : Collections.EMPTY_LIST / Optional.ifPresent(...)`,
+    text: '• État (`TCP/IP`, `Connection`) : 1 classe par état, partageable si sans propriétés.\n• Stratégie (`SortedList`, `Comparator`, `HttpServlet`, templates C++) : famille d’algos interchangeables à l’exécution.\n• Objet nul (`Service→Log`, `NullCustomer`, `Collections.EMPTY_LIST`) : valeurs nulles typées sans tests `null` ; souvent Singleton ; ne peut PAS se transformer en objet réel ; alt. `Optional<T>`.\n• Template Method (`Application.openDocument`) : squelette + crochets (`Do-`).\n• Commande (`Executor`/`Runnable`, `Macro` + `editor::open`).\n• Itérateur : Externe vs Interne ; `modCount` fail-fast ; `NullIterator` (`isDone()==true`).\n• Double Dispatch : receveur dynamique, arguments STATIQUES.',
+    keywords: 'state etat strategy strategie comparator httpservlet null object objet nul emptylist optional template method crochet command runnable lambda macro iterateur modcount nulliterator double dispatch moneybag',
   },
   {
     tab: 'behav-uml',
@@ -77,6 +82,20 @@ public Money add(Money amount) { return amount.addMoneyBag(this); }`,
     tag: 'TD 3.2 & 3.3',
     text: 'Immuable : `final class` + champs `private final` (thread-safe, clé fiable de Map, `Math.addExact` contre overflow). JCF : `{unique, unordered}` → `Set<T>` (`HashSet`) ; `{unique, ordered}` → `LinkedHashSet`/`SortedSet` ; `{nonunique, ordered}` → `List<T>` ; `{nonunique, unordered}` → `Collection<T>`. Visibilités UML : `-` privé, `+` public, `#` protégé, `~` paquet. Bidirectionnel (`Game↔Player`, `Player↔SecretMission`) : rompre anciens liens des 2 côtés + méthodes internes `basic*` sans récursion infinie !',
     keywords: 'uml java jcf set list collection unique ordered immuable mutable bidirectionnel integrite referentielle any wrapper',
+  },
+  {
+    tab: 'evolution',
+    title: 'Évolution Logicielle, 8 Lois de Lehman & 4 Types de Maintenance',
+    tag: 'Cours 3 · Slides 3–22',
+    text: '• Définitions : Évolution (Lehman & Ramil 2000) vs Maintenance (IEEE 610-12-1990 : après livraison). Vieillissement (Parnas 1994), Dette technique (intérêts composés), Legacy (Stroustrup : fonctionne et passe à l’échelle). Statique (manuelle + arrêt) vs Dynamique (auto à l’exécution).\n• 8 Lois de Lehman (Type E, projet FEAST ; Open Source 2009 confirme les 4 premières, pas les 4 suivantes) : 1. Changement continu · 2. Complexité croissante · 3. Autorégulation · 4. Stabilité organisationnelle · 5. Familiarité · 6. Croissance continue · 7. Dégradation qualité · 8. Rétroaction.\n• 4 Maintenances : Correction = Corrective (~20 %) + Préventive (~5 %) ; Amélioration = Adaptative (~20–25 %, lois/TVA/rachat) + Perfective (~50–55 % ★, part majoritaire !).',
+    keywords: 'evolution maintenance lehman feast open source parnas dette technique legacy stroustrup statique dynamique corrective preventive adaptative perfective',
+  },
+  {
+    tab: 'evolution',
+    title: 'Lecture (40–60 %), Réingénierie (MoDisco), Métriques & ISO/IEC 14764',
+    tag: 'Cours 3 · Slides 23–42',
+    text: '• 40–60 % du temps de maintenance = lire et comprendre le code (R. C. Martin vs G. Booch ; 5 types de connaissances).\n• Réingénierie = Rétro-ingénierie (ex. Eclipse MoDisco : code → modèle abstrait) + Ingénierie directe (modèle → nouveau système).\n• Métriques (DeMarco 1982) : Taille (LOC), Effort, Calendrier, Qualité · Code City (Guava) · Tyranny of Metrics (J. Z. Muller : moyen, jamais une fin).\n• ISO/IEC 14764:2006 (6 activités) : 1. Mise en place → 2. Analyse (reproduire TDD, estimer, autoriser) → 3. Mise en œuvre (+ non-régression) → 4. Revue/Acceptation (QA) → 5. Migration (parallèle, données, backup) → 6. Retrait du service.',
+    keywords: 'lecture code reingenierie retro-ingenierie modisco metriques demarco code city tyranny of metrics iso 14764 non-regression migration retrait anquetil',
   },
 ];
 
@@ -119,7 +138,7 @@ export const GlMemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({
                 Mémo Express — Génie Logiciel &amp; Patrons GoF
               </h2>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                Coding, Tests/Maven, Refactorings, 10 Patrons GoF, Double Dispatch &amp; UML↔Java · Échap pour fermer
+                Coding, Tests, Smells, 12 Patrons GoF, Double Dispatch, UML↔Java &amp; Évolution ISO 14764 · Échap pour fermer
               </p>
             </div>
           </div>
@@ -139,7 +158,7 @@ export const GlMemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher (ex : Flyweight, Proxy, RMI, Surefire, Double Dispatch, modCount, Optional…)"
+              placeholder="Rechercher (ex : Holder, Strategy, EmptyList, Déméter, Lehman, MoDisco, ISO 14764, RMI…)"
               className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 pl-9 pr-8 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:border-rose-500 focus:outline-none"
             />
             {query && (
@@ -156,9 +175,10 @@ export const GlMemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({
             <div className="flex flex-wrap gap-1.5">
               {[
                 { id: 'coding-tests' as GlMemoTab, label: 'Coding & Tests' },
-                { id: 'refactorings' as GlMemoTab, label: 'Refactorings' },
+                { id: 'refactorings' as GlMemoTab, label: 'Refactorings & Smells' },
                 { id: 'crea-struct' as GlMemoTab, label: 'Création & Structuraux' },
                 { id: 'behav-uml' as GlMemoTab, label: 'Comportementaux & UML' },
+                { id: 'evolution' as GlMemoTab, label: 'Évolution & ISO 14764' },
               ].map((t) => (
                 <button
                   key={t.id}

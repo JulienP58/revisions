@@ -70,7 +70,7 @@ export const GlFlashcardsView: React.FC<{ onOpenMemo: () => void }> = ({ onOpenM
             Flashcards GL — Coding, Tests, Refactorings &amp; Patrons GoF
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            {GL_FLASHCARDS.length} cartes recto/verso couvrant les 15 PDFs (raccourcis Espace, ← et →).
+            {GL_FLASHCARDS.length} cartes recto/verso couvrant les 7 chapitres (19 cours + TD · raccourcis Espace, ← et →).
           </p>
         </div>
 
