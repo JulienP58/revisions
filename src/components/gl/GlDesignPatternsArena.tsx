@@ -22,6 +22,7 @@ import {
   PatternQuizAngle,
   generateDesignPatternInfinite,
 } from '../../data/gl/designPatternsQuiz';
+import { useQuizKeyboard } from '../../hooks/useQuizKeyboard';
 
 type ArenaTab = 'quiz' | 'duel' | 'infinite' | 'catalogue';
 
@@ -503,6 +504,13 @@ const PatternQuestionBox: React.FC<{
   const answered = selected !== null;
   const isRight = selected === q.correctIndex;
 
+  useQuizKeyboard({
+    optionCount: q.options.length,
+    isAnswered: answered,
+    onSelect,
+    onNext,
+  });
+
   return (
     <div className="studio-card mx-auto max-w-3xl rounded-2xl p-6 sm:p-8 space-y-5">
       <div className="flex items-center justify-between gap-2">
@@ -574,10 +582,13 @@ const PatternQuestionBox: React.FC<{
         >
           <p className="font-bold">{isRight ? 'Exact !' : 'Correction à retenir :'}</p>
           <p className="leading-relaxed">{q.explanation}</p>
-          <div className="flex justify-end pt-1">
+          <div className="flex items-center justify-between gap-2 pt-1">
+            <span className="hidden sm:inline font-mono text-[11px] opacity-65">
+              Raccourcis : 1–4 / A–D · Entrée →
+            </span>
             <button
               onClick={onNext}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 dark:bg-white px-4 py-2 text-xs font-bold text-white dark:text-zinc-950 hover:opacity-90 cursor-pointer"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 dark:bg-white px-4 py-2 text-xs font-bold text-white dark:text-zinc-950 hover:opacity-90 cursor-pointer"
             >
               {nextLabel} <ArrowRight className="h-3.5 w-3.5" />
             </button>

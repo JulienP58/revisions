@@ -101,7 +101,7 @@ export const MiniCalculator: React.FC<MiniCalculatorProps> = ({ open, onClose })
         <div className="flex items-center gap-2">
           <Calculator className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
           <span className="font-display text-xs font-bold text-slate-900 dark:text-white">
-            Mini Calculatrice Archi
+            Mini Calculatrice L3
           </span>
         </div>
         <div className="flex items-center gap-1">
@@ -153,7 +153,7 @@ export const MiniCalculator: React.FC<MiniCalculatorProps> = ({ open, onClose })
                   onClose();
                 }
               }}
-              placeholder="Ex: 26%8 ou 1000/133"
+              placeholder="Ex: 8192/8 ou 256/16"
               className="w-full bg-transparent text-right font-mono text-xs text-slate-500 dark:text-slate-400 focus:outline-none"
             />
             <p className="font-mono text-2xl font-extrabold text-slate-900 dark:text-white truncate">
@@ -161,26 +161,26 @@ export const MiniCalculator: React.FC<MiniCalculatorProps> = ({ open, onClose })
             </p>
           </div>
 
-          {/* Archi special function strip */}
+          {/* Utility math function strip */}
           <div className="grid grid-cols-5 gap-1 font-mono text-[11px] font-bold">
             <button
               onClick={() => applyUnary('⌈·⌉', Math.ceil)}
               className="rounded-lg bg-teal-500/12 text-teal-700 dark:text-teal-300 py-1.5 hover:bg-teal-500/20 cursor-pointer"
-              title="Arrondi supérieur (Wait States)"
+              title="Arrondi supérieur"
             >
               ⌈x⌉
             </button>
             <button
               onClick={() => applyUnary('⌊·⌋', Math.floor)}
               className="rounded-lg bg-teal-500/12 text-teal-700 dark:text-teal-300 py-1.5 hover:bg-teal-500/20 cursor-pointer"
-              title="Partie entière (Bloc / Tag Cache)"
+              title="Partie entière"
             >
               ⌊x⌋
             </button>
             <button
               onClick={() => append('%')}
               className="rounded-lg bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 py-1.5 hover:bg-indigo-500/20 cursor-pointer"
-              title="Modulo (Index Cache)"
+              title="Modulo"
             >
               mod
             </button>
@@ -192,11 +192,11 @@ export const MiniCalculator: React.FC<MiniCalculatorProps> = ({ open, onClose })
               2ˣ
             </button>
             <button
-              onClick={() => applyUnary('1000/', (x) => (x === 0 ? NaN : 1000 / x))}
+              onClick={() => applyUnary('log₂', (x) => (x <= 0 ? NaN : Math.log2(x)))}
               className="rounded-lg bg-amber-500/12 text-amber-700 dark:text-amber-300 py-1.5 hover:bg-amber-500/20 cursor-pointer"
-              title="MHz ↔ ns (1000 / x)"
+              title="Logarithme en base 2"
             >
-              1000/x
+              log₂
             </button>
           </div>
 

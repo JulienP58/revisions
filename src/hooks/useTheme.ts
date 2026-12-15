@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const THEME_KEY = 'archi_lab_theme';
+const THEME_KEY = 'revisions_l3_theme';
 
 export function useTheme() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {

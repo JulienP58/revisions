@@ -31,6 +31,7 @@ import {
   generateBd3ProceduralQuestion,
 } from '../../data/bd3/proceduralGenerator';
 import { MathFormula } from '../MathText';
+import { useQuizKeyboard } from '../../hooks/useQuizKeyboard';
 
 interface Bd3QuizSuiteViewProps {
   mode: Bd3QuizMode;
@@ -89,7 +90,7 @@ export const Bd3QuizSuiteView: React.FC<Bd3QuizSuiteViewProps> = ({
               icon: Zap,
               title: 'Générateur Infini BD 3',
               badge: 'Illimité',
-              desc: 'Exos aléatoires neufs : fermetures X+, Heath SPI/SPDF, sélectivité AND/OR, capacités B+ et sérialisabilité.',
+              desc: 'Questions rapides de tête : petites fermetures, formes normales, sélectivité, routage B+ et conflits.',
               color: 'text-sky-600 dark:text-sky-400 bg-sky-500/12',
             },
             {
@@ -336,11 +337,11 @@ const Bd3ProceduralRunner: React.FC<{
 
   const genModules: { id: Bd3ModuleId | 'all'; label: string }[] = [
     { id: 'all', label: 'Tous thèmes' },
-    { id: 'b2', label: 'TD 2 Fermetures X+' },
-    { id: 'b3', label: 'TD 3 Heath SPI/SPDF' },
-    { id: 'b4', label: 'TD 4 Sélectivité & Octets' },
-    { id: 'b5', label: 'TD 5 Capacités B+' },
-    { id: 'b6', label: 'TD 6 Sérialisabilité' },
+    { id: 'b2', label: 'TD 2 Fermetures' },
+    { id: 'b3', label: 'TD 3 Normalisation & Heath' },
+    { id: 'b4', label: 'TD 4 Sélectivité & Coûts' },
+    { id: 'b5', label: 'TD 5 Routage B+' },
+    { id: 'b6', label: 'TD 6 Conflits & Cycles' },
   ];
 
   return (
@@ -351,7 +352,7 @@ const Bd3ProceduralRunner: React.FC<{
             <Zap className="h-5 w-5 text-sky-500" /> Générateur Infini d’Exercices BD 3
           </h2>
           <p className="text-xs text-slate-500">
-            Nouveaux calculs aléatoires à chaque clic (utilise la calculatrice en haut à droite si besoin !).
+            Questions courtes générées à la volée — tout se fait de tête, sans brouillon !
           </p>
         </div>
 
@@ -397,6 +398,13 @@ const Bd3QuestionCard: React.FC<{
   const colors = BD3_MODULE_COLORS[question.moduleId];
   const isAnswered = selected !== null;
   const isRight = selected === question.correctIndex;
+
+  useQuizKeyboard({
+    optionCount: question.options.length,
+    isAnswered,
+    onSelect,
+    onNext,
+  });
 
   return (
     <div className="mx-auto max-w-3xl rounded-3xl border border-violet-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
@@ -487,10 +495,13 @@ const Bd3QuestionCard: React.FC<{
               <MathFormula block tex={question.explanationLatex} />
             </div>
           )}
-          <div className="pt-2 flex justify-end">
+          <div className="pt-2 flex items-center justify-between gap-2">
+            <span className="hidden sm:inline font-mono text-[11px] opacity-65">
+              Raccourcis : 1–4 / A–D · Entrée →
+            </span>
             <button
               onClick={onNext}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 text-xs font-bold text-white hover:bg-violet-700 cursor-pointer"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 text-xs font-bold text-white hover:bg-violet-700 cursor-pointer"
             >
               {nextLabel || 'Question suivante'} <ArrowRight className="h-3.5 w-3.5" />
             </button>

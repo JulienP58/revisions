@@ -50,26 +50,6 @@
    Clean Studio Subject Ambient Canvases (No noisy pastel graph paper!)
    Subtle top ambient radial tint + neutral editorial workspace
    ========================================================================== */
-.bg-blueprint {
-  background-color: #f7f8fa;
-  background-image: radial-gradient(ellipse 80% 38% at 50% -12%, rgba(99, 102, 241, 0.11), transparent 72%);
-  background-attachment: fixed;
-}
-.dark .bg-blueprint {
-  background-color: #09090b;
-  background-image: radial-gradient(ellipse 80% 38% at 50% -12%, rgba(99, 102, 241, 0.17), transparent 72%);
-}
-
-.bg-math-dots {
-  background-color: #f7f8fa;
-  background-image: radial-gradient(ellipse 80% 38% at 50% -12%, rgba(13, 148, 136, 0.11), transparent 72%);
-  background-attachment: fixed;
-}
-.dark .bg-math-dots {
-  background-color: #09090b;
-  background-image: radial-gradient(ellipse 80% 38% at 50% -12%, rgba(20, 184, 166, 0.16), transparent 72%);
-}
-
 .bg-db-grid {
   background-color: #f7f8fa;
   background-image: radial-gradient(ellipse 80% 38% at 50% -12%, rgba(124, 58, 237, 0.11), transparent 72%);

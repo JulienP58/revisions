@@ -29,6 +29,7 @@ import {
   generateGlProceduralBatch,
   generateGlProceduralQuestion,
 } from '../../data/gl/proceduralGenerator';
+import { useQuizKeyboard } from '../../hooks/useQuizKeyboard';
 import { GlDesignPatternsArena } from './GlDesignPatternsArena';
 import { DESIGN_PATTERN_DUELS, DESIGN_PATTERN_QUESTIONS } from '../../data/gl/designPatternsQuiz';
 
@@ -354,7 +355,7 @@ const GlProceduralRunner: React.FC<{
     { id: 'all', label: 'Tous thèmes' },
     { id: 'g1', label: 'Logs & Seuils' },
     { id: 'g2', label: 'Maven & JUnit' },
-    { id: 'g3', label: 'Smells & Précond.' },
+    { id: 'g3', label: 'Code Smells' },
     { id: 'g4', label: 'UML, Singleton & FW' },
     { id: 'g5', label: 'Structuraux' },
     { id: 'g6', label: 'Stratégie, Null & DD' },
@@ -369,7 +370,7 @@ const GlProceduralRunner: React.FC<{
             <Zap className="h-5 w-5 text-fuchsia-500" /> Générateur Infini GL &amp; Patrons
           </h2>
           <p className="text-xs text-slate-500">
-            Nouveaux scénarios de conception, refactorings et traces Java à chaque clic !
+            Questions rapides générées à la volée — tout se fait de tête, sans brouillon !
           </p>
         </div>
 
@@ -415,6 +416,13 @@ const GlQuestionCard: React.FC<{
   const colors = GL_MODULE_COLORS[question.moduleId];
   const isAnswered = selected !== null;
   const isRight = selected === question.correctIndex;
+
+  useQuizKeyboard({
+    optionCount: question.options.length,
+    isAnswered,
+    onSelect,
+    onNext,
+  });
 
   return (
     <div className="mx-auto max-w-3xl rounded-3xl border border-rose-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
@@ -499,10 +507,13 @@ const GlQuestionCard: React.FC<{
         >
           <p className="font-bold">{isRight ? 'Exact !' : 'À retenir pour l’examen :'}</p>
           <p className="text-xs sm:text-sm leading-relaxed">{question.explanation}</p>
-          <div className="pt-2 flex justify-end">
+          <div className="pt-2 flex items-center justify-between gap-2">
+            <span className="hidden sm:inline font-mono text-[11px] opacity-65">
+              Raccourcis : 1–4 / A–D · Entrée →
+            </span>
             <button
               onClick={onNext}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 cursor-pointer"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 cursor-pointer"
             >
               {nextLabel || 'Question suivante'} <ArrowRight className="h-3.5 w-3.5" />
             </button>

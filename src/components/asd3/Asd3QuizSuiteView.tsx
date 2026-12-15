@@ -31,6 +31,7 @@ import {
   generateAsd3ProceduralQuestion,
 } from '../../data/asd3/proceduralGenerator';
 import { MathFormula } from '../MathText';
+import { useQuizKeyboard } from '../../hooks/useQuizKeyboard';
 
 interface Asd3QuizSuiteViewProps {
   mode: Asd3QuizMode;
@@ -89,7 +90,7 @@ export const Asd3QuizSuiteView: React.FC<Asd3QuizSuiteViewProps> = ({
               icon: Zap,
               title: 'Générateur Infini ASD 3',
               badge: 'Illimité',
-              desc: 'Exos aléatoires neufs : dichotomie/R-quadtree, rotations AVL, Havel-Hakimi, coût Huffman et PLSSC.',
+              desc: 'Questions rapides de tête : dichotomie, parcours, ABR, rotations AVL, degrés de graphes, Huffman et PLSSC.',
               color: 'text-blue-600 dark:text-blue-400 bg-blue-500/12',
             },
             {
@@ -332,11 +333,12 @@ const Asd3ProceduralRunner: React.FC<{
 
   const genModules: { id: Asd3ModuleId | 'all'; label: string }[] = [
     { id: 'all', label: 'Tous thèmes' },
-    { id: 'a1', label: 'Dicho. & R-quadtree' },
+    { id: 'a1', label: 'Complexité & Arbres' },
+    { id: 'a2', label: 'ABR' },
     { id: 'a3', label: 'Rotations AVL' },
-    { id: 'a4', label: 'Havel-Hakimi' },
-    { id: 'a5', label: 'Coût Huffman' },
-    { id: 'a6', label: 'PLSSC' },
+    { id: 'a4', label: 'Graphes & Degrés' },
+    { id: 'a5', label: 'Gloutons & Huffman' },
+    { id: 'a6', label: 'Prog. Dyn. (PLSSC)' },
   ];
 
   return (
@@ -347,7 +349,7 @@ const Asd3ProceduralRunner: React.FC<{
             <Zap className="h-5 w-5 text-blue-500" /> Générateur Infini d’Exercices ASD 3
           </h2>
           <p className="text-xs text-slate-500">
-            Nouveaux exercices calculatoires aléatoires à chaque clic !
+            Questions rapides générées à la volée — tout se fait de tête, sans brouillon !
           </p>
         </div>
 
@@ -393,6 +395,13 @@ const Asd3QuestionCard: React.FC<{
   const colors = ASD3_MODULE_COLORS[question.moduleId];
   const isAnswered = selected !== null;
   const isRight = selected === question.correctIndex;
+
+  useQuizKeyboard({
+    optionCount: question.options.length,
+    isAnswered,
+    onSelect,
+    onNext,
+  });
 
   return (
     <div className="mx-auto max-w-3xl rounded-3xl border border-sky-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
@@ -483,10 +492,13 @@ const Asd3QuestionCard: React.FC<{
               <MathFormula block tex={question.explanationLatex} />
             </div>
           )}
-          <div className="pt-2 flex justify-end">
+          <div className="pt-2 flex items-center justify-between gap-2">
+            <span className="hidden sm:inline font-mono text-[11px] opacity-65">
+              Raccourcis : 1–4 / A–D · Entrée →
+            </span>
             <button
               onClick={onNext}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white hover:bg-sky-700 cursor-pointer"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white hover:bg-sky-700 cursor-pointer"
             >
               {nextLabel || 'Question suivante'} <ArrowRight className="h-3.5 w-3.5" />
             </button>

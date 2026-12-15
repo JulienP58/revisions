@@ -8,16 +8,13 @@ import {
   ChevronRight,
   ClipboardCheck,
   Code2,
-  Cpu,
   Database,
-  FileText,
   Gamepad2,
   Home,
   Layers,
   Menu,
   Moon,
   Network,
-  Sigma,
   Sparkles,
   Sun,
   X,
@@ -29,34 +26,15 @@ import {
   Bd3QuizMode,
   GlModuleId,
   GlQuizMode,
-  ModuleId,
   NavSection,
   PfModuleId,
   PfQuizMode,
-  QuizMode,
   SubjectId,
-  TlpModuleId,
-  TlpQuizMode,
 } from './types';
 import { useTheme } from './hooks/useTheme';
-import { HomeView } from './components/HomeView';
-import { StudySheetsView } from './components/StudySheetsView';
-import { ExercisesView } from './components/ExercisesView';
-import { FlashcardsView } from './components/FlashcardsView';
-import { QuizSuiteView } from './components/QuizSuiteView';
-import { RiscvFormulaDrawer } from './components/RiscvFormulaDrawer';
 import { MiniCalculator } from './components/MiniCalculator';
 import { ParCoeurView } from './components/ParCoeurView';
 import { PAR_COEUR_ITEMS } from './data/parCoeurData';
-
-import { TlpHomeView } from './components/tlp/TlpHomeView';
-import { TlpSheetsView } from './components/tlp/TlpSheetsView';
-import { TlpExercisesView } from './components/tlp/TlpExercisesView';
-import { TlpFlashcardsView } from './components/tlp/TlpFlashcardsView';
-import { TlpQuizSuiteView } from './components/tlp/TlpQuizSuiteView';
-import { TlpMemoDrawer } from './components/tlp/TlpMemoDrawer';
-import { TLP_WORKED_EXERCISES } from './data/tlp/workedExercises';
-import { TLP_FLASHCARDS } from './data/tlp/flashcards';
 
 import { Bd3HomeView } from './components/bd3/Bd3HomeView';
 import { Bd3SheetsView } from './components/bd3/Bd3SheetsView';
@@ -105,29 +83,13 @@ type NavEntry = {
 const countParCoeur = (s: SubjectId) => PAR_COEUR_ITEMS.filter((i) => i.subject === s).length;
 
 const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
-  archi: [
-    { id: 'home', label: 'Accueil', sub: 'Vue d’ensemble TD 1–7', icon: Home },
-    { id: 'fiches', label: 'Fiches de cours', sub: '7 modules détaillés', icon: BookOpen },
-    { id: 'exercices', label: 'Exercices corrigés', sub: '32 exos TD 1–7 + Annale', icon: ClipboardCheck },
-    { id: 'par-coeur', label: 'Par Cœur · Formules', sub: `${countParCoeur('archi')} formules & ABI`, badge: 'Drill', icon: Brain },
-    { id: 'flashcards', label: 'Flashcards', sub: '64 cartes recto/verso', icon: Layers },
-    { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Examen blanc', icon: Gamepad2 },
-  ],
-  tlp: [
-    { id: 'home', label: 'Accueil', sub: 'Programme TD 1–4', icon: Home },
-    { id: 'fiches', label: 'Fiches de cours', sub: '4 chapitres + Hasse/Newman', icon: BookOpen },
-    { id: 'exercices', label: 'Exercices corrigés', sub: `${TLP_WORKED_EXERCISES.length} exos officiels TD 1–4`, icon: ClipboardCheck },
-    { id: 'par-coeur', label: 'Par Cœur · Règles', sub: `${countParCoeur('tlp')} théorèmes & règles`, badge: 'Drill', icon: Brain },
-    { id: 'flashcards', label: 'Flashcards', sub: `${TLP_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
-    { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier Unif', icon: Gamepad2 },
-  ],
   bd3: [
     { id: 'home', label: 'Accueil', sub: 'Cours 1–4 & TD 1–6', icon: Home },
     { id: 'fiches', label: 'Fiches de cours', sub: '6 chapitres + B+ / 2PL', icon: BookOpen },
     { id: 'exercices', label: 'Exercices corrigés', sub: `${BD3_WORKED_EXERCISES.length} exos + Annale 2020`, icon: ClipboardCheck },
     { id: 'par-coeur', label: 'Par Cœur · Formules', sub: `${countParCoeur('bd3')} règles SGBD & B+`, badge: 'Drill', icon: Brain },
     { id: 'flashcards', label: 'Flashcards', sub: `${BD3_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
-    { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier BD 3', icon: Gamepad2 },
+    { id: 'quiz', label: 'Quiz & Jeux', sub: 'QCM rapides + Atelier BD 3', icon: Gamepad2 },
   ],
   pf: [
     { id: 'home', label: 'Accueil', sub: 'Programme TD 1–4 OCaml', icon: Home },
@@ -135,7 +97,7 @@ const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
     { id: 'exercices', label: 'Exercices corrigés', sub: `${PF_WORKED_EXERCISES.length} exos + Ex. 2018/22`, icon: ClipboardCheck },
     { id: 'par-coeur', label: 'Par Cœur · Types', sub: `${countParCoeur('pf')} signatures & pièges`, badge: 'Drill', icon: Brain },
     { id: 'flashcards', label: 'Flashcards', sub: `${PF_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
-    { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier OCaml', icon: Gamepad2 },
+    { id: 'quiz', label: 'Quiz & Jeux', sub: 'QCM rapides + Atelier OCaml', icon: Gamepad2 },
   ],
   asd3: [
     { id: 'home', label: 'Accueil', sub: 'Feuilles 1–10 · Algo & SD', icon: Home },
@@ -143,7 +105,7 @@ const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
     { id: 'exercices', label: 'Exercices corrigés', sub: `${ASD3_WORKED_EXERCISES.length} exos officiels F1–F10`, icon: ClipboardCheck },
     { id: 'par-coeur', label: 'Par Cœur · Formules', sub: `${countParCoeur('asd3')} formules & Θ/O/Ω`, badge: '★', icon: Brain },
     { id: 'flashcards', label: 'Flashcards', sub: `${ASD3_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
-    { id: 'quiz', label: 'Quiz & Jeux', sub: '6 modes + Atelier ASD 3', icon: Gamepad2 },
+    { id: 'quiz', label: 'Quiz & Jeux', sub: 'QCM rapides + Atelier ASD 3', icon: Gamepad2 },
   ],
   gl: [
     { id: 'home', label: 'Accueil', sub: 'Patrons GoF, Tests & Évol.', icon: Home },
@@ -151,7 +113,7 @@ const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
     { id: 'exercices', label: 'Exercices corrigés', sub: `${GL_WORKED_EXERCISES.length} exos TD (§3.2–3.6)`, icon: ClipboardCheck },
     { id: 'par-coeur', label: 'Spécial Patrons & Par Cœur', sub: '44 Q + 18 Duels + Drills', badge: '★', icon: Sparkles },
     { id: 'flashcards', label: 'Flashcards', sub: `${GL_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
-    { id: 'quiz', label: 'Quiz & Jeux', sub: '7 modes + Arène Patrons', icon: Gamepad2 },
+    { id: 'quiz', label: 'Quiz & Jeux', sub: 'QCM rapides + Arène Patrons', icon: Gamepad2 },
   ],
 };
 
@@ -171,32 +133,6 @@ const SUBJECT_META: Record<
     icon: React.ComponentType<{ className?: string }>;
   }
 > = {
-  archi: {
-    short: 'Archi',
-    title: 'Architecture',
-    code: 'XLG5IE290 · L3',
-    glyph: 'XL',
-    dot: 'bg-indigo-500',
-    bgClass: 'bg-blueprint',
-    badgeBg: 'bg-indigo-600',
-    activeIndicator: 'bg-indigo-500',
-    accentPill: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border-indigo-500/25',
-    pageTitle: 'Archi L3 · XLG5IE290 — Révisions Nantes Université',
-    icon: Cpu,
-  },
-  tlp: {
-    short: 'TLP',
-    title: 'Théorie Langages',
-    code: 'XLG5IU140 · L3',
-    glyph: 'λ',
-    dot: 'bg-teal-500',
-    bgClass: 'bg-math-dots',
-    badgeBg: 'bg-teal-600',
-    activeIndicator: 'bg-teal-500',
-    accentPill: 'bg-teal-500/12 text-teal-700 dark:text-teal-300 border-teal-500/25',
-    pageTitle: 'TLP L3 · XLG5IU140 — Révisions Nantes Université',
-    icon: Sigma,
-  },
   bd3: {
     short: 'BD 3',
     title: 'Bases de Données 3',
@@ -251,7 +187,7 @@ const SUBJECT_META: Record<
   },
 };
 
-const SUBJECT_ORDER: SubjectId[] = ['archi', 'tlp', 'bd3', 'pf', 'asd3', 'gl'];
+const SUBJECT_ORDER: SubjectId[] = ['bd3', 'pf', 'asd3', 'gl'];
 
 function getInitialSubject(): SubjectId {
   if (typeof window !== 'undefined') {
@@ -260,25 +196,14 @@ function getInitialSubject(): SubjectId {
     if (h.includes('asd3') || h.includes('algo')) return 'asd3';
     if (h.includes('pf') || h.includes('ocaml')) return 'pf';
     if (h.includes('bd3') || h.includes('bdd')) return 'bd3';
-    if (h.includes('tlp')) return 'tlp';
   }
-  return 'archi';
+  return 'bd3';
 }
 
 export function App() {
   const { darkMode, toggleDarkMode } = useTheme();
   const [subject, setSubject] = useState<SubjectId>(getInitialSubject);
   const [section, setSection] = useState<NavSection>('home');
-
-  // Archi state
-  const [selectedModule, setSelectedModule] = useState<ModuleId>('m1');
-  const [quizMode, setQuizMode] = useState<QuizMode>('hub');
-  const [quizModuleFilter, setQuizModuleFilter] = useState<ModuleId | 'all'>('all');
-
-  // TLP state
-  const [selectedTlpModule, setSelectedTlpModule] = useState<TlpModuleId>('t1');
-  const [tlpQuizMode, setTlpQuizMode] = useState<TlpQuizMode>('hub');
-  const [tlpQuizFilter, setTlpQuizFilter] = useState<TlpModuleId | 'all'>('all');
 
   // BD3 state
   const [selectedBd3Module, setSelectedBd3Module] = useState<Bd3ModuleId>('b1');
@@ -302,8 +227,6 @@ export function App() {
 
   // Drawers & overlays
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [formulaOpen, setFormulaOpen] = useState(false);
-  const [tlpMemoOpen, setTlpMemoOpen] = useState(false);
   const [bd3MemoOpen, setBd3MemoOpen] = useState(false);
   const [pfMemoOpen, setPfMemoOpen] = useState(false);
   const [asd3MemoOpen, setAsd3MemoOpen] = useState(false);
@@ -313,22 +236,20 @@ export function App() {
   const meta = SUBJECT_META[subject];
   const navItems = NAV_BY_SUBJECT[subject];
   const activeNavEntry = navItems.find((n) => n.id === section) || navItems[0];
-  const showCalc = subject === 'archi' || subject === 'bd3' || subject === 'asd3';
+  const showCalc = subject === 'bd3' || subject === 'asd3';
 
   useEffect(() => {
     document.title = meta.pageTitle;
   }, [meta.pageTitle]);
 
   const openActiveMemo = () => {
-    if (subject === 'archi') setFormulaOpen(true);
-    else if (subject === 'tlp') setTlpMemoOpen(true);
-    else if (subject === 'bd3') setBd3MemoOpen(true);
+    if (subject === 'bd3') setBd3MemoOpen(true);
     else if (subject === 'pf') setPfMemoOpen(true);
     else if (subject === 'asd3') setAsd3MemoOpen(true);
     else if (subject === 'gl') setGlMemoOpen(true);
   };
 
-  const activeMemoLabel = subject === 'archi' ? 'Formulaire RISC-V' : `Mémo ${meta.short}`;
+  const activeMemoLabel = `Mémo ${meta.short}`;
 
   const switchSubject = (next: SubjectId) => {
     if (next === subject) {
@@ -337,14 +258,10 @@ export function App() {
     }
     setSubject(next);
     setSection('home');
-    setQuizMode('hub');
-    setTlpQuizMode('hub');
     setBd3QuizMode('hub');
     setPfQuizMode('hub');
     setAsd3QuizMode('hub');
     setGlQuizMode('hub');
-    setFormulaOpen(false);
-    setTlpMemoOpen(false);
     setBd3MemoOpen(false);
     setPfMemoOpen(false);
     setAsd3MemoOpen(false);
@@ -359,8 +276,6 @@ export function App() {
   const navigate = (next: NavSection) => {
     setSection(next);
     if (next === 'quiz') {
-      setQuizMode('hub');
-      setTlpQuizMode('hub');
       setBd3QuizMode('hub');
       setPfQuizMode('hub');
       setAsd3QuizMode('hub');
@@ -398,8 +313,8 @@ export function App() {
             onClick={openActiveMemo}
             className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 cursor-pointer"
           >
-            {subject === 'archi' ? <FileText className="h-3.5 w-3.5" /> : <BookMarked className="h-3.5 w-3.5" />}
-            <span>{subject === 'archi' ? 'RISC-V' : 'Mémo'}</span>
+            <BookMarked className="h-3.5 w-3.5" />
+            <span>Mémo</span>
           </button>
           <button
             onClick={toggleDarkMode}
@@ -425,7 +340,7 @@ export function App() {
             <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
               Choisir une UE (L3 Nantes)
             </p>
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className="grid grid-cols-2 gap-1.5">
               {SUBJECT_ORDER.map((id) => {
                 const sm = SUBJECT_META[id];
                 const active = subject === id;
@@ -483,14 +398,14 @@ export function App() {
       {/* Desktop Studio Sidebar */}
       <aside className="hidden lg:flex lg:w-[272px] lg:shrink-0 lg:flex-col lg:justify-between border-r border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-[#0d0d10]/90 backdrop-blur-xl sticky top-0 h-screen p-4 overflow-y-auto">
         <div className="space-y-5">
-          {/* App Brand + 6 UE Switcher */}
+          {/* App Brand + 4 UE Switcher */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between px-1">
               <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-400">
                 L3 Info · Nantes
               </span>
               <span className="rounded-md bg-zinc-100 dark:bg-zinc-800/90 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
-                6 UE
+                4 UE
               </span>
             </div>
 
@@ -585,7 +500,7 @@ export function App() {
             className="flex w-full items-center justify-between rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/70 px-3 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600 transition cursor-pointer"
           >
             <span>{activeMemoLabel}</span>
-            {subject === 'archi' ? <FileText className="h-3.5 w-3.5 text-zinc-400" /> : <BookMarked className="h-3.5 w-3.5 text-zinc-400" />}
+            <BookMarked className="h-3.5 w-3.5 text-zinc-400" />
           </button>
 
           {showCalc && (
@@ -672,125 +587,9 @@ export function App() {
               })}
             </div>
 
-            {/* UNIVERSAL PAR COEUR SECTION (all 6 subjects!) */}
+            {/* UNIVERSAL PAR COEUR SECTION (all 4 subjects) */}
             {section === 'par-coeur' && (
               <ParCoeurView subject={subject} onOpenMemo={openActiveMemo} />
-            )}
-
-            {/* ARCHI VIEWS */}
-            {subject === 'archi' && section !== 'par-coeur' && (
-              <>
-                {section === 'home' && (
-                  <HomeView
-                    onNavigate={navigate}
-                    onOpenModuleFiche={(id) => {
-                      setSelectedModule(id);
-                      setSection('fiches');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onStartQuizMode={(mode, filter = 'all') => {
-                      setQuizModuleFilter(filter);
-                      setQuizMode(mode);
-                      setSection('quiz');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                  />
-                )}
-                {section === 'fiches' && (
-                  <StudySheetsView
-                    selectedModule={selectedModule}
-                    onSelectModule={setSelectedModule}
-                    onStartModuleQuiz={(id) => {
-                      setQuizModuleFilter(id);
-                      setQuizMode('qcm');
-                      setSection('quiz');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onOpenRiscvFormula={() => setFormulaOpen(true)}
-                    onToggleCalc={() => setCalcOpen((v) => !v)}
-                  />
-                )}
-                {section === 'exercices' && (
-                  <ExercisesView
-                    onOpenModuleFiche={(id) => {
-                      setSelectedModule(id);
-                      setSection('fiches');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onOpenRiscvFormula={() => setFormulaOpen(true)}
-                    onToggleCalc={() => setCalcOpen((v) => !v)}
-                  />
-                )}
-                {section === 'flashcards' && (
-                  <FlashcardsView onOpenRiscvFormula={() => setFormulaOpen(true)} />
-                )}
-                {section === 'quiz' && (
-                  <QuizSuiteView
-                    mode={quizMode}
-                    initialModuleFilter={quizModuleFilter}
-                    onChangeMode={setQuizMode}
-                    onOpenRiscvFormula={() => setFormulaOpen(true)}
-                    onToggleCalc={() => setCalcOpen((v) => !v)}
-                  />
-                )}
-              </>
-            )}
-
-            {/* TLP VIEWS */}
-            {subject === 'tlp' && section !== 'par-coeur' && (
-              <>
-                {section === 'home' && (
-                  <TlpHomeView
-                    onNavigate={navigate}
-                    onOpenModuleFiche={(id) => {
-                      setSelectedTlpModule(id);
-                      setSection('fiches');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onStartQuizMode={(mode, filter = 'all') => {
-                      setTlpQuizFilter(filter);
-                      setTlpQuizMode(mode);
-                      setSection('quiz');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onOpenMemo={() => setTlpMemoOpen(true)}
-                  />
-                )}
-                {section === 'fiches' && (
-                  <TlpSheetsView
-                    selectedModule={selectedTlpModule}
-                    onSelectModule={setSelectedTlpModule}
-                    onStartModuleQuiz={(id) => {
-                      setTlpQuizFilter(id);
-                      setTlpQuizMode('qcm');
-                      setSection('quiz');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onOpenMemo={() => setTlpMemoOpen(true)}
-                  />
-                )}
-                {section === 'exercices' && (
-                  <TlpExercisesView
-                    onOpenModuleFiche={(id) => {
-                      setSelectedTlpModule(id);
-                      setSection('fiches');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onOpenMemo={() => setTlpMemoOpen(true)}
-                  />
-                )}
-                {section === 'flashcards' && (
-                  <TlpFlashcardsView onOpenMemo={() => setTlpMemoOpen(true)} />
-                )}
-                {section === 'quiz' && (
-                  <TlpQuizSuiteView
-                    mode={tlpQuizMode}
-                    initialModuleFilter={tlpQuizFilter}
-                    onChangeMode={setTlpQuizMode}
-                    onOpenMemo={() => setTlpMemoOpen(true)}
-                  />
-                )}
-              </>
             )}
 
             {/* BD3 VIEWS */}
@@ -1030,8 +829,6 @@ export function App() {
         </main>
       </div>
 
-      <RiscvFormulaDrawer open={formulaOpen} onClose={() => setFormulaOpen(false)} />
-      <TlpMemoDrawer open={tlpMemoOpen} onClose={() => setTlpMemoOpen(false)} />
       <Bd3MemoDrawer open={bd3MemoOpen} onClose={() => setBd3MemoOpen(false)} />
       <PfMemoDrawer open={pfMemoOpen} onClose={() => setPfMemoOpen(false)} />
       <Asd3MemoDrawer open={asd3MemoOpen} onClose={() => setAsd3MemoOpen(false)} />

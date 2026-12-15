@@ -3,341 +3,377 @@ import { Bd3ModuleId, Bd3QuizQuestion } from '../../types';
 function randInt(min: number, max: number): number {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-
 function pick<T>(arr: T[]): T {
-  return arr[Math.floor(Math.random() * arr.length)];
+  return arr[randInt(0, arr.length - 1)];
 }
-
 function shuffle<T>(arr: T[]): T[] {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+  const c = [...arr];
+  for (let i = c.length - 1; i > 0; i--) {
+    const j = randInt(0, i);
+    [c[i], c[j]] = [c[j], c[i]];
   }
-  return copy;
+  return c;
+}
+function makeOptions(correct: string, distractors: string[]): { options: string[]; correctIndex: number } {
+  const unique = Array.from(new Set(distractors.filter((d) => d !== correct))).slice(0, 3);
+  const opts = shuffle([correct, ...unique]);
+  return { options: opts, correctIndex: opts.indexOf(correct) };
 }
 
-function buildOptions(correct: string, distractors: string[]): { options: string[]; correctIndex: number } {
-  const uniq = Array.from(new Set([correct, ...distractors.filter((d) => d !== correct)])).slice(0, 4);
-  const shuffled = shuffle(uniq);
-  return { options: shuffled, correctIndex: shuffled.indexOf(correct) };
-}
-
-let seq = 1;
-const uid = (p: string) => `${p}-${Date.now()}-${seq++}`;
-
-/* ============ B2 : FERMETURE X+ & CLÉ SUR SCHÉMA ALÉATOIRE ============ */
-function genClosureAndKey(): Bd3QuizQuestion {
-  const variants = [
+/* =====================================================================
+ * 1. FERMETURE RAPIDE (3–4 ATTRIBUTS, 2 DFs — FAISABLE DE TETE EN 5s)
+ * ===================================================================== */
+function genQuickClosure(): Bd3QuizQuestion {
+  const scenarios = [
     {
-      schema: 'R(A, B, C, D, E, F)',
-      df: '{ A → B ; B, C → D ; D → E ; E → F }',
-      target: '{A, C}',
-      closure: '{A, B, C, D, E, F}',
-      d1: '{A, B, C, D}',
-      d2: '{A, B, C, D, E}',
-      d3: '{A, C, D, E}',
-      expl: 'A → B donne {A,B,C} ; B,C → D donne {A,B,C,D} ; D → E puis E → F donnent tous les 6 attributs ! {A, C} est d’ailleurs l’unique clé de R.',
+      schema: 'R(A, B, C)',
+      dfs: 'A → B, B → C',
+      target: 'A+',
+      ans: '{A, B, C}',
+      wrong: ['{A, B}', '{A}', '{B, C}'],
+      exp: 'A donne B, puis B donne C : A+ = {A, B, C}.',
     },
     {
-      schema: 'R(A, B, C, D, E, F)',
-      df: '{ A, B → C ; C → D ; D, E → F ; B → E }',
-      target: '{A, B}',
-      closure: '{A, B, C, D, E, F}',
-      d1: '{A, B, C, D, E}',
-      d2: '{A, B, C, E}',
-      d3: '{A, B, C, D}',
-      expl: 'A,B → C → D, B → E, puis D,E → F : on obtient tous les 6 attributs !',
+      schema: 'R(A, B, C)',
+      dfs: 'A → B, B → C',
+      target: 'B+',
+      ans: '{B, C}',
+      wrong: ['{A, B, C}', '{B}', '{A, B}'],
+      exp: 'B donne C, mais aucune DF ne donne A : B+ = {B, C}.',
     },
     {
-      schema: 'R(A, B, C, D, E, F)',
-      df: '{ A → C ; C → E ; B, D → F ; E → B }',
-      target: '{A}',
-      closure: '{A, B, C, E}',
-      d1: '{A, C, E}',
-      d2: '{A, B, C, D, E, F}',
-      d3: '{A, B, C, E, F}',
-      expl: 'A → C → E → B. Comme D manque, la DF B,D → F ne se déclenche PAS ! Donc {A}+ = {A, B, C, E}.',
+      schema: 'R(A, B, C, D)',
+      dfs: 'A → B, C → D',
+      target: 'AC+',
+      ans: '{A, B, C, D}',
+      wrong: ['{A, C}', '{A, B, C}', '{A, C, D}'],
+      exp: 'A → B ajoute B et C → D ajoute D : AC+ = {A, B, C, D} (AC est clé).',
     },
     {
-      schema: 'R(A, B, C, D, E, F)',
-      df: '{ B → C ; C, D → E ; A → D ; E → F }',
-      target: '{A, B}',
-      closure: '{A, B, C, D, E, F}',
-      d1: '{A, B, C, D}',
-      d2: '{A, B, C, D, E}',
-      d3: '{A, B, D, E, F}',
-      expl: 'A → D, B → C, puis C,D → E et E → F : on atteint tous les attributs.',
+      schema: 'R(A, B, C, D)',
+      dfs: 'A → B, BC → D',
+      target: 'A+',
+      ans: '{A, B}',
+      wrong: ['{A, B, D}', '{A, B, C, D}', '{A}'],
+      exp: 'A → B ajoute B, mais sans C on ne peut pas déclencher BC → D : A+ = {A, B}.',
     },
     {
-      schema: 'R(A, B, C, D, E, F)',
-      df: '{ A, C → D ; D → F ; B → E ; C, E → A }',
-      target: '{B, C}',
-      closure: '{A, B, C, D, E, F}',
-      d1: '{B, C, E}',
-      d2: '{A, B, C, E}',
-      d3: '{A, B, C, D, E}',
-      expl: 'B → E, puis C,E → A, puis A,C → D, puis D → F : {B, C} est une clé de R !',
+      schema: 'R(A, B, C, D)',
+      dfs: 'A → B, BC → D',
+      target: 'AC+',
+      ans: '{A, B, C, D}',
+      wrong: ['{A, B, C}', '{A, C, D}', '{A, C}'],
+      exp: 'De {A, C} : A → B ajoute B, puis BC → D ajoute D ⇒ {A, B, C, D}.',
+    },
+    {
+      schema: 'R(A, B, C, D)',
+      dfs: 'AB → C, C → D',
+      target: 'AB+',
+      ans: '{A, B, C, D}',
+      wrong: ['{A, B, C}', '{A, B}', '{C, D}'],
+      exp: 'AB → C ajoute C, puis C → D ajoute D ⇒ {A, B, C, D}.',
+    },
+    {
+      schema: 'R(A, B, C, D)',
+      dfs: 'AB → C, C → D',
+      target: 'A+',
+      ans: '{A}',
+      wrong: ['{A, C}', '{A, C, D}', '{A, B}'],
+      exp: 'Il manque B pour déclencher AB → C, donc rien ne s’ajoute : A+ = {A}.',
+    },
+    {
+      schema: 'R(A, B, C, D)',
+      dfs: 'A → C, C → B, B → D',
+      target: 'C+',
+      ans: '{B, C, D}',
+      wrong: ['{A, B, C, D}', '{C, B}', '{C, D}'],
+      exp: 'C → B ajoute B, puis B → D ajoute D (A reste inaccessible) : C+ = {B, C, D}.',
     },
   ];
-  const v = pick(variants);
-  const { options, correctIndex } = buildOptions(v.closure, [v.d1, v.d2, v.d3]);
+  const s = pick(scenarios);
+  const { options, correctIndex } = makeOptions(s.ans, s.wrong);
   return {
-    id: uid('bproc-b2-clos'),
+    id: `bd3-proc-clos-${Date.now()}-${randInt(100, 999)}`,
     moduleId: 'b2',
-    difficulty: 'moyen',
-    isProcedural: true,
-    question: `Soit ${v.schema} muni de DF = ${v.df}. Quelle est la fermeture exacte ${v.target}+ ?`,
-    latex: `${v.target}^+ = \\;?`,
+    difficulty: 'facile',
+    question: `Sur ${s.schema} avec F = { ${s.dfs} }, que vaut ${s.target} ?`,
     options,
     correctIndex,
-    explanation: v.expl,
+    explanation: s.exp,
+    isProcedural: true,
   };
 }
 
-/* ============ B3 : DIAGNOSTIC HEATH (SPI / SPDF) ============ */
-function genHeathCheck(): Bd3QuizQuestion {
-  const cases = [
+/* =====================================================================
+ * 2. HEATH & FORMES NORMALES EXPRESS
+ * ===================================================================== */
+function genQuickNormAndHeath(): Bd3QuizQuestion {
+  const scenarios = [
     {
-      desc: 'R(A, B, C, D) avec DF = { A → B ; B → C ; C → D }, décomposée en R1(A, B, C) et R2(C, D).',
-      correct: 'SPI et SPDF (C → D rend Heath vrai sur R1 ∩ R2 = {C})',
-      d1: 'NON SPI et SPDF',
-      d2: 'SPI et NON SPDF',
-      d3: 'NON SPI et NON SPDF',
-      expl: 'R1 ∩ R2 = {C} et C → D donc C est clé de R2 (SPI OK !). Toutes les DF A→B, B→C (dans R1) et C→D (dans R2) sont préservées (SPDF OK !).',
+      q: 'On décompose R(A, B, C) avec A → B en R1(A, B) et R2(A, C). Cette décomposition est-elle SPI ?',
+      ans: 'Oui, car R1 ∩ R2 = {A} et A → B donc A → R1',
+      wrong: [
+        'Non, car A ne détermine pas C',
+        'Non, car R1 ∩ R2 doit être vide',
+        'Impossible à savoir sans les données',
+      ],
+      exp: 'Critère de Heath : R1 ∩ R2 = A et A → AB (= R1) ⇒ décomposition sans perte d’information (SPI).',
     },
     {
-      desc: 'R(A, B, C, D) avec DF = { A, B → C ; C → A ; C → D }, décomposée en R1(A, C, D) et R2(B, C).',
-      correct: 'SPI et NON SPDF (C est clé de R1, mais A, B → C est perdue !)',
-      d1: 'SPI et SPDF',
-      d2: 'NON SPI et SPDF',
-      d3: 'NON SPI et NON SPDF',
-      expl: 'R1 ∩ R2 = {C} et C+ = {C, A, D} = R1 ⇒ SPI. Mais DF1 = {C→A, C→D} et DF2 = ∅ ne génèrent plus A,B → C ⇒ NON SPDF.',
+      q: 'On décompose R(A, B, C) avec A → B en R1(A, B) et R2(B, C). Cette décomposition est-elle SPI ?',
+      ans: 'Non, car R1 ∩ R2 = {B} ne détermine ni A ni C',
+      wrong: [
+        'Oui, car B appartient aux deux relations',
+        'Oui, car A → B est préservée',
+        'Oui, toute décomposition en 2 tables est SPI',
+      ],
+      exp: 'Heath échoue : B+ = {B}, qui ne contient ni R1(A, B) ni R2(B, C). La jointure crée des tuples parasites.',
     },
     {
-      desc: 'R(A, B, C, D) avec DF = { A → C ; B → D }, décomposée en R1(A, C) et R2(B, D).',
-      correct: 'NON SPI et SPDF (intersection vide ⇒ produit cartésien !)',
-      d1: 'SPI et SPDF',
-      d2: 'SPI et NON SPDF',
-      d3: 'NON SPI et NON SPDF',
-      expl: 'Les 2 DF sont dans R1 et R2 (SPDF), mais R1 ∩ R2 = ∅ ⇒ NON SPI (il manque R3(A, B)).',
+      q: 'Sur R(A, B, C) de clé A avec F = { A → B, B → C }, quelle est la plus haute forme normale atteinte ?',
+      ans: '2FN (viole la 3FN à cause de B → C)',
+      wrong: ['FNBCK', '3FN (viole seulement FNBCK)', 'Aucune (pas même 1FN)'],
+      exp: 'Clé simple ⇒ 2FN automatiquement respectée, mais B → C est une dépendance transitive sur non-clé ⇒ pas 3FN.',
     },
     {
-      desc: 'R(A, B, C, D) avec DF = { A → B ; B → D }, décomposée en R1(A, D) et R2(B, C, D).',
-      correct: 'NON SPI et NON SPDF (D n’est clé ni de R1 ni de R2, et A→B est perdue)',
-      d1: 'SPI et SPDF',
-      d2: 'SPI et NON SPDF',
-      d3: 'NON SPI et SPDF',
-      expl: 'R1 ∩ R2 = {D} ne détermine ni A ni B,C (NON SPI) et la DF A → B ne figure dans aucune table (NON SPDF).',
+      q: 'Sur R(A, B, C) de clé AB avec F = { AB → C, A → C }, quelle forme normale est violée en premier ?',
+      ans: '2FN (dépendance partielle A → C sur la clé AB)',
+      wrong: ['3FN uniquement', 'FNBCK uniquement', 'Aucune, R est en FNBCK'],
+      exp: 'C (non-prime) dépend de A qui est une partie stricte de la clé AB : violation directe de 2FN.',
+    },
+    {
+      q: 'Sur R(A, B, C) avec F = { AB → C, C → B }, quelle est la plus haute forme normale atteinte ?',
+      ans: '3FN (mais pas FNBCK car C n’est pas super-clé)',
+      wrong: ['FNBCK', '2FN seulement', '1FN seulement'],
+      exp: 'Clés : AB et AC. Dans C → B, B est prime (donc OK pour 3FN), mais C n’est pas super-clé (donc viole FNBCK).',
+    },
+    {
+      q: 'Sur R(A, B, C) de clé A avec F = { A → B, A → C }, quelle est la plus haute forme normale ?',
+      ans: 'FNBCK (tout déterminant est super-clé)',
+      wrong: ['2FN seulement', '3FN mais pas FNBCK', '1FN seulement'],
+      exp: 'L’unique déterminant est A qui est clé de R ⇒ R est en FNBCK (donc aussi en 3FN, 2FN, 1FN).',
     },
   ];
-  const c = pick(cases);
-  const { options, correctIndex } = buildOptions(c.correct, [c.d1, c.d2, c.d3]);
+  const s = pick(scenarios);
+  const { options, correctIndex } = makeOptions(s.ans, s.wrong);
   return {
-    id: uid('bproc-b3-heath'),
+    id: `bd3-proc-norm-${Date.now()}-${randInt(100, 999)}`,
     moduleId: 'b3',
-    difficulty: 'examen',
-    isProcedural: true,
-    question: `On considère ${c.desc} Quelle est la qualité de cette décomposition ?`,
+    difficulty: 'moyen',
+    question: s.q,
     options,
     correctIndex,
-    explanation: c.expl,
+    explanation: s.exp,
+    isProcedural: true,
   };
 }
 
-/* ============ B4 : SELECTIVITE & VOLUME EN OCTETS ============ */
-function genSelectivityAndVolume(): Bd3QuizQuestion {
-  const mode = randInt(0, 1);
-  if (mode === 0) {
-    // Selectivity AND / OR
-    const nd1 = pick([4, 5, 10, 20]);
-    const nd2 = pick([2, 4, 5, 10]);
-    const isOr = Math.random() < 0.5;
-    const s1 = 1 / nd1;
-    const s2 = 1 / nd2;
-    const val = isOr ? s1 + s2 - s1 * s2 : s1 * s2;
-    const pct = (v: number) => `${+(v * 100).toFixed(2)} %`;
-
-    const correct = pct(val);
-    const d1 = pct(isOr ? s1 * s2 : s1 + s2 - s1 * s2);
-    const d2 = pct(s1 + s2);
-    const d3 = pct(Math.min(1, (s1 + s2) / 2));
-    const d4 = pct(Math.max(s1, s2));
-    const d5 = pct(Math.min(1, val + 0.05));
-    const { options, correctIndex } = buildOptions(correct, [d1, d2, d3, d4, d5]);
-
-    return {
-      id: uid('bproc-b4-sel'),
-      moduleId: 'b4',
-      difficulty: 'moyen',
-      isProcedural: true,
-      question: `Dans une relation où nd(A) = ${nd1} et nd(B) = ${nd2} (distribution uniforme, attributs indépendants), quelle est la sélectivité Sσ de « A = v1 ${isOr ? 'OR' : 'AND'} B = v2 » ?`,
-      latex: `S(A=v_1)=\\frac{1}{${nd1}},\\quad S(B=v_2)=\\frac{1}{${nd2}} \\implies S(A=v_1 \\;${isOr ? '\\lor' : '\\land'}\\; B=v_2) = \\;?`,
-      options,
-      correctIndex,
-      explanation: isOr
-        ? `Disjonction (OR) : S1 + S2 − S1·S2 = 1/${nd1} + 1/${nd2} − 1/${nd1 * nd2} = ${correct}.`
-        : `Conjonction (AND) : S1 × S2 = (1/${nd1}) × (1/${nd2}) = 1/${nd1 * nd2} = ${correct}.`,
-      explanationLatex: isOr
-        ? `\\frac{1}{${nd1}} + \\frac{1}{${nd2}} - \\frac{1}{${nd1 * nd2}} = ${+(val * 100).toFixed(2)}\\%`
-        : `\\frac{1}{${nd1}} \\times \\frac{1}{${nd2}} = \\frac{1}{${nd1 * nd2}} = ${+(val * 100).toFixed(2)}\\%`,
-    };
-  } else {
-    // Cardinality & Byte volume of SELECT * WHERE A = v
-    const T = pick([10000, 20000, 50000, 100000, 200000]);
-    const nd = pick([5, 10, 20, 25, 50]);
-    const tupleBytes = pick([12, 16, 20, 24, 30]);
-    const card = T / nd;
-    const bytes = card * tupleBytes;
-
-    const correct = `${card.toLocaleString('fr-FR')} tuples · ${bytes.toLocaleString('fr-FR')} octets`;
-    const d1 = `${T.toLocaleString('fr-FR')} tuples · ${(T * tupleBytes).toLocaleString('fr-FR')} octets`;
-    const d2 = `${card.toLocaleString('fr-FR')} tuples · ${(card * 4).toLocaleString('fr-FR')} octets`;
-    const d3 = `${(T / (nd * 2)).toLocaleString('fr-FR')} tuples · ${((T / (nd * 2)) * tupleBytes).toLocaleString('fr-FR')} octets`;
-    const d4 = `${(card * 2).toLocaleString('fr-FR')} tuples · ${(bytes * 2).toLocaleString('fr-FR')} octets`;
-    const { options, correctIndex } = buildOptions(correct, [d1, d2, d3, d4]);
-
-    return {
-      id: uid('bproc-b4-vol'),
-      moduleId: 'b4',
-      difficulty: 'facile',
-      isProcedural: true,
-      question: `Une relation R contient ${T.toLocaleString('fr-FR')} tuples de ${tupleBytes} octets chacun, et nd(A) = ${nd} (uniforme). Quelles sont la cardinalité et la taille en octets de SELECT * FROM R WHERE A = v ?`,
-      latex: `|R| = ${T},\\quad \\text{taille tuple} = ${tupleBytes}\\text{ o},\\quad nd(A) = ${nd}`,
-      options,
-      correctIndex,
-      explanation: `Sélectivité Sσ = 1/${nd} ⇒ cardinalité = ${T} / ${nd} = ${card.toLocaleString('fr-FR')} tuples. Comme on fait SELECT *, chaque tuple pèse ${tupleBytes} octets ⇒ ${bytes.toLocaleString('fr-FR')} octets.`,
-    };
-  }
-}
-
-/* ============ B5 : ARBRE B+ (CAPACITÉ BLOC & MIN/MAX CLÉS) ============ */
-function genBPlusMath(): Bd3QuizQuestion {
-  const mode = randInt(0, 1);
-  if (mode === 0) {
-    // Block size calculation: k*n + p*(n+1) <= B
-    const B = pick([2048, 4096, 8192, 16384]);
-    const k = pick([4, 8, 12]);
-    const p = pick([4, 8]);
-    const n = Math.floor((B - p) / (k + p));
-    const wrongNoPlusOne = Math.floor(B / (k + p));
-    const correct = `n = ${n} clés (et ${n + 1} pointeurs)`;
-    const { options, correctIndex } = buildOptions(correct, [
-      `n = ${wrongNoPlusOne === n ? n + 1 : wrongNoPlusOne} clés (et ${(wrongNoPlusOne === n ? n + 1 : wrongNoPlusOne) + 1} pointeurs)`,
-      `n = ${Math.floor(B / k)} clés`,
-      `n = ${n - 1} clés (et ${n} pointeurs)`,
-      `n = ${n + 2} clés (et ${n + 3} pointeurs)`,
+/* =====================================================================
+ * 3. SELECTIVITE & COUTS DE TETE (CHIFFRES RONDS)
+ * ===================================================================== */
+function genQuickSelectivity(): Bd3QuizQuestion {
+  const kind = pick(['eq', 'and', 'cost'] as const);
+  if (kind === 'eq') {
+    const n = pick([100, 200, 500, 1000, 2000, 5000]);
+    const nd = pick([2, 4, 5, 10, 20, 50]);
+    const ans = n / nd;
+    const { options, correctIndex } = makeOptions(`${ans} lignes`, [
+      `${nd} lignes`,
+      `${ans * 2} lignes`,
+      `${Math.max(1, Math.round(ans / 2))} lignes`,
+      `${ans + nd} lignes`,
+      `${n} lignes`,
     ]);
     return {
-      id: uid('bproc-b5-blk'),
-      moduleId: 'b5',
-      difficulty: 'moyen',
-      isProcedural: true,
-      question: `Un bloc disque B+ fait ${B} octets. Chaque clé occupe ${k} octets et chaque pointeur ${p} octets. Quel est le nombre maximal n de clés que peut contenir un bloc ?`,
-      latex: `${k}n + ${p}(n + 1) \\le ${B} \\implies n = \\;?`,
+      id: `bd3-proc-sel-${Date.now()}-${randInt(100, 999)}`,
+      moduleId: 'b4',
+      difficulty: 'facile',
+      question: `Table de ${n} lignes, attribut A avec ${nd} valeurs distinctes. Estimation pour \`A = v\` ?`,
       options,
       correctIndex,
-      explanation: `${k}n + ${p}(n+1) ≤ ${B} ⇔ ${k + p}n ≤ ${B - p} ⇔ n ≤ ⌊${B - p} / ${k + p}⌋ = ${n} clés (attention au pointeur supplémentaire +${p} octets !).`,
-      explanationLatex: `n = \\left\\lfloor \\frac{${B} - ${p}}{${k} + ${p}} \\right\\rfloor = \\left\\lfloor \\frac{${B - p}}{${k + p}} \\right\\rfloor = ${n}`,
-    };
-  } else {
-    // Max & Min keys for 3-level B+ tree (root + internal + leaves) with order n
-    const n = pick([3, 4, 5, 6, 7]);
-    const maxKeys = (n + 1) * (n + 1) * n;
-    const minInternPtrs = Math.ceil((n + 1) / 2);
-    const minLeafKeys = Math.floor((n + 1) / 2);
-    const minKeys = 2 * minInternPtrs * minLeafKeys;
-
-    const correct = `Max = ${maxKeys} clés  |  Min = ${minKeys} clés`;
-    const d1 = `Max = ${(n + 1) * n} clés  |  Min = ${2 * minLeafKeys} clés`;
-    const d2 = `Max = ${n * n * n} clés  |  Min = ${2 * minLeafKeys * minLeafKeys} clés`;
-    const d3 = `Max = ${(n + 1) * (n + 1) * (n + 1)} clés  |  Min = ${minInternPtrs * minInternPtrs * minLeafKeys} clés`;
-    const d4 = `Max = ${maxKeys} clés  |  Min = ${minKeys + 4} clés`;
-    const { options, correctIndex } = buildOptions(correct, [d1, d2, d3, d4]);
-
-    return {
-      id: uid('bproc-b5-cap'),
-      moduleId: 'b5',
-      difficulty: 'examen',
+      explanation: `Sélectivité = 1 / ${nd} ⇒ ${n} / ${nd} = ${ans} lignes estimées.`,
       isProcedural: true,
-      question: `Un arbre B+ a 3 niveaux (racine + 1 niveau intermédiaire + feuilles) avec au max n = ${n} clés par bloc. Combien de clés au MAX et au MIN peut-il indexer ?`,
-      latex: `n = ${n},\\quad 3 \\text{ niveaux (racine } \\to \\text{ internes } \\to \\text{ feuilles)}`,
-      options,
-      correctIndex,
-      explanation: `Max : (${n}+1) internes × (${n}+1) feuilles × ${n} clés = ${maxKeys}. Min : 2 internes × ⌈(${n}+1)/2⌉=${minInternPtrs} feuilles × ⌊(${n}+1)/2⌋=${minLeafKeys} clés = 2 × ${minInternPtrs} × ${minLeafKeys} = ${minKeys}.`,
-      explanationLatex: `\\max = ${n + 1}\\times ${n + 1}\\times ${n} = ${maxKeys} \\qquad;\\qquad \\min = 2 \\times ${minInternPtrs} \\times ${minLeafKeys} = ${minKeys}`,
     };
   }
-}
-
-/* ============ B6 : CONFLIT-SÉRIALISABILITÉ ALÉATOIRE ============ */
-function genTransactionSchedule(): Bd3QuizQuestion {
-  const cases = [
-    {
-      sched: 'l1(x) ; l2(x) ; e2(x) ; l1(y) ; e1(y)',
-      correct: 'Conflit-sérialisable — équivalent à T1 ; T2 (unique conflit l1(x) → e2(x))',
-      d1: 'Non conflit-sérialisable (cycle T1 ↔ T2)',
-      d2: 'Conflit-sérialisable — équivalent à T2 ; T1',
-      d3: 'Conflit-sérialisable — équivalent à T1 ; T2 ET T2 ; T1',
-      expl: 'l1(x) et l2(x) sont 2 lectures (pas de conflit). Seul l1(x) → e2(x) crée T1 → T2 (y n’est touché que par T1) ⇒ acyclique, équivalent à T1 ; T2 !',
-    },
-    {
-      sched: 'l1(x) ; e2(x) ; l2(y) ; e1(y)',
-      correct: 'Non conflit-sérialisable (cycle T1 → T2 sur x et T2 → T1 sur y)',
-      d1: 'Conflit-sérialisable — équivalent à T1 ; T2',
-      d2: 'Conflit-sérialisable — équivalent à T2 ; T1',
-      d3: 'Ordonnancement déjà séquentiel',
-      expl: 'Sur x : l1(x) précède e2(x) ⇒ T1 → T2. Sur y : l2(y) précède e1(y) ⇒ T2 → T1. Cycle T1 ↔ T2 !',
-    },
-    {
-      sched: 'l2(x) ; e2(x) ; l3(y) ; l1(x) ; e1(y) ; e3(z)',
-      correct: 'Conflit-sérialisable — équivalent à T2 ; T3 ; T1 (ou T3 ; T2 ; T1)',
-      d1: 'Non conflit-sérialisable (cycle T2 ↔ T1)',
-      d2: 'Conflit-sérialisable — équivalent à T1 ; T2 ; T3',
-      d3: 'Non conflit-sérialisable (cycle T1 ↔ T3)',
-      expl: 'Conflits : e2(x) → l1(x) donne T2 → T1 ; l3(y) → e1(y) donne T3 → T1. Aucune arête entre T2 et T3 ⇒ acyclique (T2;T3;T1 ou T3;T2;T1) !',
-    },
-    {
-      sched: 'e1(x) ; l2(x) ; e2(y) ; l3(y) ; e3(z) ; l1(z)',
-      correct: 'Non conflit-sérialisable (cycle T1 → T2 → T3 → T1 !)',
-      d1: 'Conflit-sérialisable — équivalent à T1 ; T2 ; T3',
-      d2: 'Conflit-sérialisable — équivalent à T3 ; T2 ; T1',
-      d3: 'Conflit-sérialisable — équivalent à T2 ; T3 ; T1',
-      expl: 'x donne T1 → T2, y donne T2 → T3, et z (e3(z) → l1(z)) ferme le cycle T3 → T1 !',
-    },
+  if (kind === 'and') {
+    const pairs = [
+      { s1: '0,5', s2: '0,2', ans: '0,10 (10 %)', wrong: ['0,70 (70 %)', '0,30 (30 %)', '0,25 (25 %)'], exp: '0,5 × 0,2 = 0,10.' },
+      { s1: '0,5', s2: '0,5', ans: '0,25 (25 %)', wrong: ['1,00 (100 %)', '0,50 (50 %)', '0,75 (75 %)'], exp: '0,5 × 0,5 = 0,25.' },
+      { s1: '0,2', s2: '0,1', ans: '0,02 (2 %)', wrong: ['0,30 (30 %)', '0,10 (10 %)', '0,20 (20 %)'], exp: '0,2 × 0,1 = 0,02.' },
+      { s1: '0,4', s2: '0,5', ans: '0,20 (20 %)', wrong: ['0,90 (90 %)', '0,45 (45 %)', '0,10 (10 %)'], exp: '0,4 × 0,5 = 0,20.' },
+    ];
+    const p = pick(pairs);
+    const { options, correctIndex } = makeOptions(p.ans, p.wrong);
+    return {
+      id: `bd3-proc-and-${Date.now()}-${randInt(100, 999)}`,
+      moduleId: 'b4',
+      difficulty: 'facile',
+      question: `Deux prédicats indépendants ont pour sélectivités ${p.s1} et ${p.s2}. Sélectivité de \`P1 AND P2\` ?`,
+      options,
+      correctIndex,
+      explanation: `Pour AND (indépendance) on multiplie : ${p.exp}`,
+      isProcedural: true,
+    };
+  }
+  const costs = [
+    { op: 'Balayage séquentiel (Full Scan) sur n tuples', ans: 'O(n)', wrong: ['O(1)', 'O(log n)', 'O(n²)'] },
+    { op: 'Recherche d’égalité dans un arbre B+ de n clés', ans: 'O(log n)', wrong: ['O(n)', 'O(n log n)', 'O(n²)'] },
+    { op: 'Recherche d’égalité dans un index par hachage', ans: 'O(1) en moyenne', wrong: ['O(n)', 'O(n log n)', 'O(n²)'] },
+    { op: 'Jointure par boucles imbriquées (Nested Loop) R(n) ⋈ S(m)', ans: 'O(n × m)', wrong: ['O(n + m)', 'O(log n)', 'O(n)'] },
+    { op: 'Jointure par hachage (Hash Join) R(n) ⋈ S(m)', ans: 'O(n + m)', wrong: ['O(n × m)', 'O(log(n + m))', 'O(n²)'] },
+    { op: 'Jointure tri-fusion (Sort-Merge) sur tables déjà triées', ans: 'O(n + m)', wrong: ['O(n × m)', 'O(n²)', 'O(log n)'] },
   ];
-  const c = pick(cases);
-  const { options, correctIndex } = buildOptions(c.correct, [c.d1, c.d2, c.d3]);
+  const c = pick(costs);
+  const { options, correctIndex } = makeOptions(c.ans, c.wrong);
   return {
-    id: uid('bproc-b6-ser'),
-    moduleId: 'b6',
-    difficulty: 'moyen',
-    isProcedural: true,
-    question: 'En construisant le graphe de dépendances, que conclut-on sur cet ordonnancement ?',
-    code: c.sched,
+    id: `bd3-proc-cost-${Date.now()}-${randInt(100, 999)}`,
+    moduleId: 'b4',
+    difficulty: 'facile',
+    question: `Quel est le coût typique de : « ${c.op} » ?`,
     options,
     correctIndex,
-    explanation: c.expl,
+    explanation: `${c.op} a un coût en ${c.ans}.`,
+    isProcedural: true,
   };
 }
 
-const GENERATORS: Record<Bd3ModuleId, (() => Bd3QuizQuestion)[]> = {
-  b1: [genSelectivityAndVolume],
-  b2: [genClosureAndKey],
-  b3: [genHeathCheck],
-  b4: [genSelectivityAndVolume],
-  b5: [genBPlusMath],
-  b6: [genTransactionSchedule],
-};
-
-export function generateBd3ProceduralQuestion(filter: Bd3ModuleId | 'all' = 'all'): Bd3QuizQuestion {
-  const pool: Bd3ModuleId[] = ['b2', 'b3', 'b4', 'b5', 'b6'];
-  const modId: Bd3ModuleId = filter === 'all' ? pick(pool) : filter;
-  return pick(GENERATORS[modId])();
+/* =====================================================================
+ * 4. ROUTAGE INSTANTANE DANS UN ARBRE B+
+ * ===================================================================== */
+function genQuickBPlusRouting(): Bd3QuizQuestion {
+  const k1 = pick([10, 15, 20]);
+  const k2 = k1 + pick([10, 15, 20]);
+  const k3 = k2 + pick([10, 15, 20]);
+  const targets = [
+    { val: k1 - 5, ptr: 'P0 (tout à gauche)', exp: `${k1 - 5} < ${k1} ⇒ pointeur P0.` },
+    { val: k1, ptr: `P1 (entre ${k1} et ${k2})`, exp: `Convention B+ : égalité (${k1} ≥ ${k1}) va à DROITE ⇒ pointeur P1 !` },
+    { val: k1 + 4, ptr: `P1 (entre ${k1} et ${k2})`, exp: `${k1} ≤ ${k1 + 4} < ${k2} ⇒ pointeur P1.` },
+    { val: k2, ptr: `P2 (entre ${k2} et ${k3})`, exp: `Convention B+ : ${k2} ≥ ${k2} va à DROITE ⇒ pointeur P2 !` },
+    { val: k3, ptr: 'P3 (tout à droite)', exp: `Convention B+ : ${k3} ≥ ${k3} va à DROITE ⇒ pointeur P3 !` },
+    { val: k3 + 7, ptr: 'P3 (tout à droite)', exp: `${k3 + 7} ≥ ${k3} ⇒ pointeur P3.` },
+  ];
+  const t = pick(targets);
+  const allPtrs = [
+    'P0 (tout à gauche)',
+    `P1 (entre ${k1} et ${k2})`,
+    `P2 (entre ${k2} et ${k3})`,
+    'P3 (tout à droite)',
+  ];
+  const { options, correctIndex } = makeOptions(t.ptr, allPtrs);
+  return {
+    id: `bd3-proc-bp-${Date.now()}-${randInt(100, 999)}`,
+    moduleId: 'b5',
+    difficulty: 'facile',
+    question: `Nœud interne B+ : \`[ P0 | ${k1} | P1 | ${k2} | P2 | ${k3} | P3 ]\`. Quel pointeur suit-on pour chercher la clé ${t.val} ?`,
+    options,
+    correctIndex,
+    explanation: t.exp,
+    isProcedural: true,
+  };
 }
 
-export function generateBd3ProceduralBatch(count: number, filter: Bd3ModuleId | 'all' = 'all'): Bd3QuizQuestion[] {
+/* =====================================================================
+ * 5. CONFLITS & GRAPHE DE PRECEDENCE (2–4 OPERATIONS SEULEMENT)
+ * ===================================================================== */
+function genQuickTransaction(): Bd3QuizQuestion {
+  const scenarios = [
+    {
+      sched: 'l1(X) ; l2(X)',
+      q: 'L’ordonnancement `l1(X) ; l2(X)` crée-t-il un arc dans le graphe de précédence ?',
+      ans: 'Non, deux lectures (L-L) ne sont jamais en conflit',
+      wrong: ['Oui : T1 → T2', 'Oui : T2 → T1', 'Oui : un cycle T1 ↔ T2'],
+      exp: 'Deux lectures sur le même objet X commutent toujours : aucun conflit, aucun arc.',
+    },
+    {
+      sched: 'e1(X) ; l2(X)',
+      q: 'Quel arc ajoute la séquence `e1(X) ; l2(X)` au graphe de précédence ?',
+      ans: 'T1 → T2 (conflit E-L)',
+      wrong: ['T2 → T1', 'Aucun arc', 'Cycle T1 ↔ T2'],
+      exp: 'T1 écrit X avant que T2 ne lise X : conflit écriture-lecture ⇒ T1 → T2.',
+    },
+    {
+      sched: 'l2(X) ; e1(X)',
+      q: 'Quel arc ajoute la séquence `l2(X) ; e1(X)` au graphe de précédence ?',
+      ans: 'T2 → T1 (conflit L-E)',
+      wrong: ['T1 → T2', 'Aucun arc', 'Cycle T1 ↔ T2'],
+      exp: 'T2 lit X avant que T1 n’écrive X : conflit lecture-écriture ⇒ T2 → T1.',
+    },
+    {
+      sched: 'e1(X) ; e2(Y)',
+      q: 'Quel arc ajoute la séquence `e1(X) ; e2(Y)` (deux objets distincts) ?',
+      ans: 'Aucun arc (objets différents)',
+      wrong: ['T1 → T2 (conflit E-E)', 'T2 → T1', 'Cycle T1 ↔ T2'],
+      exp: 'Un conflit n’existe que si les deux opérations portent sur le MÊME objet.',
+    },
+    {
+      sched: 'e1(X) ; l2(X) ; e2(Y) ; l1(Y)',
+      q: 'L’ordonnancement `e1(X) ; l2(X) ; e2(Y) ; l1(Y)` est-il conflit-sérialisable ?',
+      ans: 'Non : cycle T1 → T2 (sur X) et T2 → T1 (sur Y)',
+      wrong: [
+        'Oui, équivalent à T1 puis T2',
+        'Oui, équivalent à T2 puis T1',
+        'Oui, car X et Y sont différents',
+      ],
+      exp: 'Sur X : e1(X) avant l2(X) ⇒ T1 → T2. Sur Y : e2(Y) avant l1(Y) ⇒ T2 → T1. Présence d’un cycle ⇒ non sérialisable !',
+    },
+    {
+      sched: 'l1(X) ; e2(X) ; l1(Y) ; e2(Y)',
+      q: 'L’ordonnancement `l1(X) ; e2(X) ; l1(Y) ; e2(Y)` est-il conflit-sérialisable ?',
+      ans: 'Oui : équivalent à l’ordre série T1 puis T2',
+      wrong: [
+        'Non : il contient un cycle T1 ↔ T2',
+        'Oui : équivalent à T2 puis T1',
+        'Non : deux écritures de T2 créent un deadlock',
+      ],
+      exp: 'Sur X : T1 → T2. Sur Y : T1 → T2. Aucun cycle ⇒ conflit-sérialisable dans l’ordre T1 → T2.',
+    },
+  ];
+  const s = pick(scenarios);
+  const { options, correctIndex } = makeOptions(s.ans, s.wrong);
+  return {
+    id: `bd3-proc-tx-${Date.now()}-${randInt(100, 999)}`,
+    moduleId: 'b6',
+    difficulty: 'facile',
+    question: s.q,
+    options,
+    correctIndex,
+    explanation: s.exp,
+    isProcedural: true,
+  };
+}
+
+export function generateBd3ProceduralQuestion(moduleFilter: Bd3ModuleId | 'all' = 'all'): Bd3QuizQuestion {
+  if (moduleFilter === 'b2') return genQuickClosure();
+  if (moduleFilter === 'b3') return genQuickNormAndHeath();
+  if (moduleFilter === 'b4') return genQuickSelectivity();
+  if (moduleFilter === 'b5') return genQuickBPlusRouting();
+  if (moduleFilter === 'b6') return genQuickTransaction();
+
+  const gens = [
+    genQuickClosure,
+    genQuickNormAndHeath,
+    genQuickSelectivity,
+    genQuickBPlusRouting,
+    genQuickTransaction,
+  ];
+  return pick(gens)();
+}
+
+export function generateBd3ProceduralBatch(
+  count: number,
+  moduleFilter: Bd3ModuleId | 'all' = 'all'
+): Bd3QuizQuestion[] {
   const out: Bd3QuizQuestion[] = [];
-  for (let i = 0; i < count; i++) out.push(generateBd3ProceduralQuestion(filter));
+  const seen = new Set<string>();
+  let tries = 0;
+  while (out.length < count && tries < count * 8) {
+    tries++;
+    const q = generateBd3ProceduralQuestion(moduleFilter);
+    const key = `${q.question}|${q.code ?? ''}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push(q);
+    }
+  }
   return out;
 }

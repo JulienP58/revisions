@@ -16,6 +16,7 @@ import { ParCoeurItem, SubjectId } from '../types';
 import { PAR_COEUR_ITEMS, PAR_COEUR_SUBJECT_META } from '../data/parCoeurData';
 import { MathFormula } from './MathText';
 import { GlDesignPatternsArena } from './gl/GlDesignPatternsArena';
+import { useQuizKeyboard } from '../hooks/useQuizKeyboard';
 
 type DrillMode = 'qcm' | 'recall' | 'sheet';
 
@@ -223,6 +224,13 @@ const ParCoeurQcmRunner: React.FC<{
     }
   };
 
+  useQuizKeyboard({
+    optionCount: !done && current ? current.options.length : 0,
+    isAnswered: !done && selected !== null,
+    onSelect: choose,
+    onNext: next,
+  });
+
   if (done) {
     return (
       <div className="studio-card mx-auto max-w-xl rounded-2xl p-8 text-center space-y-4">
@@ -343,10 +351,13 @@ const ParCoeurQcmRunner: React.FC<{
             </pre>
           )}
           <p className="leading-relaxed">{item.explanation}</p>
-          <div className="flex justify-end pt-1">
+          <div className="flex items-center justify-between gap-2 pt-1">
+            <span className="hidden sm:inline font-mono text-[11px] opacity-65">
+              Raccourcis : 1–4 / A–D · Entrée →
+            </span>
             <button
               onClick={next}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 dark:bg-white px-4 py-2 text-xs font-bold text-white dark:text-zinc-950 hover:opacity-90 cursor-pointer"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 dark:bg-white px-4 py-2 text-xs font-bold text-white dark:text-zinc-950 hover:opacity-90 cursor-pointer"
             >
               {idx + 1 >= deck.length ? 'Voir le bilan' : 'Suivante'} <ArrowRight className="h-3.5 w-3.5" />
             </button>

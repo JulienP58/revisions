@@ -30,6 +30,7 @@ import {
   generatePfProceduralQuestion,
 } from '../../data/pf/proceduralGenerator';
 import { MathFormula } from '../MathText';
+import { useQuizKeyboard } from '../../hooks/useQuizKeyboard';
 
 interface PfQuizSuiteViewProps {
   mode: PfQuizMode;
@@ -78,7 +79,7 @@ export const PfQuizSuiteView: React.FC<PfQuizSuiteViewProps> = ({
               icon: ListChecks,
               title: 'QCM Ciblé par TD',
               badge: `${PF_QUIZ_QUESTIONS.length} questions`,
-              desc: 'Questions de TD 1 à TD 4 (portée, Syracuse, inférence, option, listes, fold & tas) avec corrections détaillées.',
+              desc: 'Questions rapides de TD 1 à TD 4 (portée, récursion, inférence, option, listes & fold) — tout se fait de tête.',
               color: 'text-orange-600 dark:text-orange-400 bg-orange-500/12',
             },
             {
@@ -86,7 +87,7 @@ export const PfQuizSuiteView: React.FC<PfQuizSuiteViewProps> = ({
               icon: Zap,
               title: 'Générateur Infini OCaml',
               badge: 'Illimité',
-              desc: 'Exos aléatoires neufs : masquage, fermetures lexicales, Syracuse, inférence de types et fold_left / fold_right.',
+              desc: 'Questions rapides à la volée : masquage, fermetures, récursion terminale, types et map/filter/fold.',
               color: 'text-sky-600 dark:text-sky-400 bg-sky-500/12',
             },
             {
@@ -323,10 +324,10 @@ const PfProceduralRunner: React.FC<{
 
   const genModules: { id: PfModuleId | 'all'; label: string }[] = [
     { id: 'all', label: 'Tous thèmes' },
-    { id: 'p1', label: 'TD 1 Masquage' },
-    { id: 'p2', label: 'TD 2 Fermetures & Syracuse' },
+    { id: 'p1', label: 'TD 1 Portée & Fermetures' },
+    { id: 'p2', label: 'TD 2 Récursion terminale' },
     { id: 'p3', label: 'TD 3 Inférence de types' },
-    { id: 'p4', label: 'TD 4 map & fold' },
+    { id: 'p4', label: 'TD 4 Listes & fold' },
   ];
 
   return (
@@ -337,7 +338,7 @@ const PfProceduralRunner: React.FC<{
             <Zap className="h-5 w-5 text-sky-500" /> Générateur Infini d’Exercices OCaml
           </h2>
           <p className="text-xs text-slate-500">
-            Nouveaux programmes et traces aléatoires à chaque clic !
+            Questions courtes générées à la volée — tout se fait de tête, sans brouillon !
           </p>
         </div>
 
@@ -383,6 +384,13 @@ const PfQuestionCard: React.FC<{
   const colors = PF_MODULE_COLORS[question.moduleId];
   const isAnswered = selected !== null;
   const isRight = selected === question.correctIndex;
+
+  useQuizKeyboard({
+    optionCount: question.options.length,
+    isAnswered,
+    onSelect,
+    onNext,
+  });
 
   return (
     <div className="mx-auto max-w-3xl rounded-3xl border border-orange-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-sm space-y-5">
@@ -473,10 +481,13 @@ const PfQuestionCard: React.FC<{
               <MathFormula block tex={question.explanationLatex} />
             </div>
           )}
-          <div className="pt-2 flex justify-end">
+          <div className="pt-2 flex items-center justify-between gap-2">
+            <span className="hidden sm:inline font-mono text-[11px] opacity-65">
+              Raccourcis : 1–4 / A–D · Entrée →
+            </span>
             <button
               onClick={onNext}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white hover:bg-orange-700 cursor-pointer"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-orange-600 px-4 py-2 text-xs font-bold text-white hover:bg-orange-700 cursor-pointer"
             >
               {nextLabel || 'Question suivante'} <ArrowRight className="h-3.5 w-3.5" />
             </button>
