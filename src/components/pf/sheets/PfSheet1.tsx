@@ -301,7 +301,7 @@ let heures_minutes s =
       id="p1-rec"
       num="03"
       title="Conditionnelle, Séquence (;) & Premières récursions (let rec)"
-      subtitle="TD 1, Exercice 3 — Boucler en style fonctionnel et abstraire un traitement par un prédicat p : int -> bool"
+      subtitle="TD 1, Exercice 3 — Répéter un traitement uniquement par récursion (jamais de boucle for/while) et abstraire par un prédicat p : int -> bool"
     />
 
     <CourseBlock title="Conditionnelle comme expression, séquencement d’effets de bord et mot-clé rec">
@@ -334,7 +334,7 @@ let heures_minutes s =
     </CourseBlock>
 
     <KeyPointsList
-      title="Méthode en 4 étapes pour remplacer une boucle for i = 1 to n par une récursion locale"
+      title="Méthode en 4 étapes pour écrire une récursion locale de 1 à n (sans aucune boucle)"
       ordered
       items={[
         {
@@ -378,10 +378,10 @@ let heures_minutes s =
     />
 
     <div className="grid gap-3 md:grid-cols-2">
-      <Callout type="method" title="Patron de boucle récursive de 1 à n">
+      <Callout type="method" title="Patron récursif de 1 à n (zéro boucle)">
         <p>
-          Pour remplacer une boucle <code>for i = 1 to n</code> en style purement fonctionnel, on écrit toujours une
-          fonction locale <code>let rec aux i = ...</code> :
+          En programmation fonctionnelle, on n’utilise <strong>jamais de boucle <code>for</code> ou <code>while</code></strong> :
+          on écrit toujours une fonction récursive <code>let rec aux i = ...</code> :
         </p>
         <ul className="list-disc pl-4 space-y-1">
           <li>
