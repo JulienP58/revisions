@@ -44,11 +44,11 @@ export const PfExercisesView: React.FC<PfExercisesViewProps> = ({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Exercices Corrigés — OCaml (TD 1 à TD 4 &amp; Examens 2018 / 2022)
+            Exercices Corrigés — OCaml (CC 2025/2026, TD 1–4 &amp; Examens)
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Les {PF_WORKED_EXERCISES.length} exercices complets des 4 feuilles de TD corrigés pas à pas avec traces,
-            justifications et complexités.
+            Correction intégrale du Contrôle Continu 2025/2026 et des {PF_WORKED_EXERCISES.length} exercices de TD /
+            examens, rédigés étape par étape.
           </p>
         </div>
 
@@ -68,10 +68,10 @@ export const PfExercisesView: React.FC<PfExercisesViewProps> = ({
             onClick={() => setGroupFilter(g.id)}
             className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
               groupFilter === g.id
-                ? g.id === 'examens'
+                ? g.id === 'examens' || g.id === 'cc2026'
                   ? 'border-rose-600 bg-rose-600 text-white shadow-xs'
                   : 'border-orange-600 bg-orange-600 text-white shadow-xs'
-                : g.id === 'examens'
+                : g.id === 'examens' || g.id === 'cc2026'
                 ? 'border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/20'
                 : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-orange-400'
             }`}

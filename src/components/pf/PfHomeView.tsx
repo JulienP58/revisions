@@ -45,7 +45,7 @@ export const PfHomeView: React.FC<PfHomeViewProps> = ({
           <div className="max-w-3xl space-y-3.5">
             <div className="inline-flex items-center gap-2 rounded-full border border-orange-500/25 bg-orange-500/10 px-3 py-1 text-[11px] font-semibold text-orange-700 dark:text-orange-300">
               <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
-              <span>L3 Informatique · XLG5IU150 · Programmation Fonctionnelle OCaml (TD 1–4 &amp; Ex. 2018/2022)</span>
+              <span>L3 Informatique · XLG5IU150 · Programmation Fonctionnelle OCaml (TD 1–4, CC 2025/2026 &amp; Ex. 2018/2022)</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white leading-[1.12]">
@@ -90,7 +90,7 @@ export const PfHomeView: React.FC<PfHomeViewProps> = ({
             {[
               { value: `${PF_MODULES.length}`, label: 'Chapitres TD 1–4' },
               { value: `${parCoeurCount}`, label: 'Signatures & Pièges' },
-              { value: `${PF_WORKED_EXERCISES.length}`, label: 'Exos & Examens 2018/22' },
+              { value: `${PF_WORKED_EXERCISES.length}`, label: 'Exos, CC 25/26 & Examens' },
               { value: `${PF_FLASHCARDS.length} / ${PF_QUIZ_QUESTIONS.length}`, label: 'Flashcards & QCM' },
             ].map((s) => (
               <div key={s.label} className="space-y-0.5">
@@ -135,7 +135,7 @@ export const PfHomeView: React.FC<PfHomeViewProps> = ({
           </div>
           <button onClick={() => onNavigate('exercices')} className="inline-flex items-center gap-1.5 text-xs font-semibold text-orange-600 dark:text-orange-400 hover:underline cursor-pointer">
             <ClipboardCheck className="h-3.5 w-3.5" />
-            Voir les {PF_WORKED_EXERCISES.length} exercices corrigés →
+            Voir les {PF_WORKED_EXERCISES.length} exercices corrigés (dont CC 2025/2026) →
           </button>
         </div>
 
