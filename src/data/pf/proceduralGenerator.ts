@@ -221,74 +221,72 @@ function genQuickTypeInference(): PfQuizQuestion {
 }
 
 /* =====================================================================
- * 4. LISTES & ORDRE SUPERIEUR (PETITS ENTIERS 1..4)
+ * 4. LISTES, FILTRAGE & COMPLEXITE (TD 4 — SANS MAP/FOLD)
  * ===================================================================== */
 function genQuickListOp(): PfQuizQuestion {
-  const mode = pick(['map', 'filter', 'fold_add', 'cons'] as const);
+  const mode = pick(['cons', 'concat', 'match', 'cplx'] as const);
   const a = pick([1, 2]);
   const b = pick([3, 4]);
   const c = pick([5, 6]);
 
-  if (mode === 'map') {
-    const mult = pick([2, 3]);
-    const ans = `[${a * mult}; ${b * mult}; ${c * mult}]`;
+  if (mode === 'concat') {
+    const ans = `[${a}; ${b}; ${c}]`;
     const { options, correctIndex } = makeOptions(ans, [
-      `[${a + mult}; ${b + mult}; ${c + mult}]`,
-      `[${c * mult}; ${b * mult}; ${a * mult}]`,
-      `${(a + b + c) * mult}`,
-      `[${a}; ${b}; ${c}]`,
+      `[${c}; ${a}; ${b}]`,
+      `[[${a}; ${b}]; [${c}]]`,
+      `[${a}; ${c}; ${b}]`,
+      `(${a}, ${b}, ${c})`,
     ]);
     return {
-      id: `pf-proc-map-${Date.now()}-${randInt(100, 999)}`,
+      id: `pf-proc-cat-${Date.now()}-${randInt(100, 999)}`,
       moduleId: 'p4',
       difficulty: 'facile',
-      question: `Que renvoie \`List.map (fun x -> x * ${mult}) [${a}; ${b}; ${c}]\` ?`,
+      question: `Quelle liste renvoie \`[${a}; ${b}] @ [${c}]\` en OCaml ?`,
       options,
       correctIndex,
-      explanation: `Chaque élément est multiplié par ${mult} dans le même ordre : ${ans}.`,
+      explanation: `\`@\` concatène les deux listes dans l’ordre (coût O(|l1|)) : ${ans}.`,
       isProcedural: true,
     };
   }
 
-  if (mode === 'filter') {
-    const list = [1, 2, 3, 4];
-    const even = Math.random() < 0.5;
-    const ans = even ? '[2; 4]' : '[1; 3]';
-    const pred = even ? 'x mod 2 = 0' : 'x mod 2 <> 0';
+  if (mode === 'match') {
+    const askTail = Math.random() < 0.5;
+    const ans = askTail ? `[${b}; ${c}]` : String(a);
     const { options, correctIndex } = makeOptions(ans, [
-      even ? '[1; 3]' : '[2; 4]',
-      '[1; 2; 3; 4]',
-      '[4; 2]',
+      askTail ? String(a) : `[${b}; ${c}]`,
+      `[${a}; ${b}]`,
+      String(c),
+      '[]',
     ]);
     return {
-      id: `pf-proc-flt-${Date.now()}-${randInt(100, 999)}`,
+      id: `pf-proc-mat-${Date.now()}-${randInt(100, 999)}`,
       moduleId: 'p4',
       difficulty: 'facile',
-      question: `Que renvoie \`List.filter (fun x -> ${pred}) [${list.join('; ')}]\` ?`,
+      question: `Dans \`match [${a}; ${b}; ${c}] with | [] -> ... | t :: q -> ...\`, que vaut \`${askTail ? 'q' : 't'}\` ?`,
       options,
       correctIndex,
-      explanation: `On conserve dans l’ordre les éléments qui vérifient \`${pred}\` : ${ans}.`,
+      explanation: `Le motif \`t :: q\` sépare la tête \`t = ${a}\` et la queue \`q = [${b}; ${c}]\`.`,
       isProcedural: true,
     };
   }
 
-  if (mode === 'fold_add') {
-    const init = pick([0, 5, 10]);
-    const ans = init + a + b + c;
-    const { options, correctIndex } = makeOptions(String(ans), [
-      String(ans + 2),
-      String(ans - 1),
-      String(a + b + c + 1),
-      `[${ans}]`,
-    ]);
+  if (mode === 'cplx') {
+    const items = [
+      { op: 'Ajout en tête `x :: l`', ans: 'O(1)', wrong: ['O(n)', 'O(log n)', 'O(n²)'] },
+      { op: 'Concaténation `l1 @ l2`', ans: 'O(|l1|)', wrong: ['O(1)', 'O(|l2|)', 'O(|l1| × |l2|)'] },
+      { op: '`renverse` naïf utilisant `renverse q @ [t]`', ans: 'O(n²)', wrong: ['O(n)', 'O(1)', 'O(log n)'] },
+      { op: '`renverse` avec accumulateur (`aux (t :: acc) q`)', ans: 'O(n) temps, O(1) pile', wrong: ['O(n²) temps', 'O(1) temps', 'O(n log n) temps'] },
+    ];
+    const it = pick(items);
+    const { options, correctIndex } = makeOptions(it.ans, it.wrong);
     return {
-      id: `pf-proc-fld-${Date.now()}-${randInt(100, 999)}`,
+      id: `pf-proc-cplx-${Date.now()}-${randInt(100, 999)}`,
       moduleId: 'p4',
       difficulty: 'facile',
-      question: `Que vaut \`List.fold_left (+) ${init} [${a}; ${b}; ${c}]\` ?`,
+      question: `Quelle est la complexité en OCaml de : ${it.op} ?`,
       options,
       correctIndex,
-      explanation: `${init} + ${a} + ${b} + ${c} = ${ans}.`,
+      explanation: `${it.op} → ${it.ans}.`,
       isProcedural: true,
     };
   }
@@ -298,6 +296,7 @@ function genQuickListOp(): PfQuizQuestion {
     `[${c}; ${b}; ${a}]`,
     `[[${a}]; ${b}; ${c}]`,
     `(${a}, ${b}, ${c})`,
+    `[${a}; ${c}; ${b}]`,
   ]);
   return {
     id: `pf-proc-cons-${Date.now()}-${randInt(100, 999)}`,

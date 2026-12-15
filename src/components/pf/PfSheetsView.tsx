@@ -41,8 +41,7 @@ const PF_TOC: Record<PfModuleId, { id: string; label: string }[]> = {
   p4: [
     { id: 'p4-listes', label: '01 · Listes & Occurs-check' },
     { id: 'p4-complexite', label: '02 · Complexités & renverse' },
-    { id: 'p4-iterateurs', label: '03 · map, fold_left & fold_right' },
-    { id: 'p4-tas', label: '04 · Gestion du Tas (2022)' },
+    { id: 'p4-tas', label: '03 · Gestion du Tas (2022)' },
   ],
 };
 

@@ -60,17 +60,19 @@ let bind x f = match x with None -> None | Some a -> f a`,
   },
   {
     tab: 'listes',
-    title: 'Listes, complexités & Itérateurs (map, fold_left, fold_right)',
+    title: 'Listes, complexités & Gestion du Tas (TD 4)',
     tag: 'TD 4',
-    code: `List.map        : ('a -> 'b) -> 'a list -> 'b list
-List.fold_left  : ('a -> 'b -> 'a) -> 'a -> 'b list -> 'a   (* terminale *)
-List.fold_right : ('a -> 'b -> 'b) -> 'a list -> 'b -> 'b   (* liste avant init *)`,
+    code: `x :: l     (* ajout en tête : O(1), partage mémoire *)
+l1 @ l2    (* concaténation : O(|l1|), recopie l1 *)
+let renverse l =
+  let rec aux acc = function [] -> acc | t :: q -> aux (t :: acc) q in
+  aux [] l (* O(n) temps, O(1) pile *)`,
     points: [
       'L’ajout en tête x :: l est en temps constant O(1), alors que la concaténation l1 @ l2 recopie intégralement l1 en O(|l1|). Pour inverser une liste en O(n) et pile O(1), on utilise un accumulateur plutôt que q @ [t] (qui est en O(n²)).',
       'Attention au piège syntaxique : [1; 2; 3] est une liste de trois entiers (int list), alors que [1, 2, 3] est une liste d’un seul triplet ((int * int * int) list).',
-      'List.fold_left est récursive terminale et parcourt toute la liste sans arrêt anticipé (Θ(n)) ; List.fold_right place la liste avant la valeur initiale et permet d’écrire concatene l1 l2 en une ligne.',
+      'Gestion du tas (Examen 2022) : alloue (First-Fit) supprime un bloc exactement égal à la demande (jamais de taille 0) ; libere fusionne à gauche, à droite, ou réalise une double fusion des 3 blocs contigus.',
     ],
-    keywords: 'liste cons :: @ concatene renverse complexite accumulateur map fold_left fold_right iterateur tas memoire alloue libere',
+    keywords: 'liste cons :: @ concatene renverse complexite accumulateur filtrage tas memoire alloue libere',
   },
 ];
 
@@ -137,7 +139,7 @@ export const PfMemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher (ex : closure, fold_right, bind, occurs-check, renverse…)"
+              placeholder="Rechercher (ex : closure, bind, occurs-check, renverse, alloue…)"
               className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 pl-9 pr-8 py-2 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:border-orange-500 focus:outline-none"
             />
             {query && (
@@ -156,7 +158,7 @@ export const PfMemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({
                 { id: 'bases' as PfMemoTab, label: 'TD 1 · Bases' },
                 { id: 'eval' as PfMemoTab, label: 'TD 2 · Eval & Closures' },
                 { id: 'types' as PfMemoTab, label: 'TD 3 · Types & option' },
-                { id: 'listes' as PfMemoTab, label: 'TD 4 · Listes & Fold' },
+                { id: 'listes' as PfMemoTab, label: 'TD 4 · Listes & Tas' },
               ].map((t) => (
                 <button
                   key={t.id}

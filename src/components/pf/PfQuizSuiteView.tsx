@@ -79,7 +79,7 @@ export const PfQuizSuiteView: React.FC<PfQuizSuiteViewProps> = ({
               icon: ListChecks,
               title: 'QCM Ciblé par TD',
               badge: `${PF_QUIZ_QUESTIONS.length} questions`,
-              desc: 'Questions rapides de TD 1 à TD 4 (portée, récursion, inférence, option, listes & fold) — tout se fait de tête.',
+              desc: 'Questions rapides de TD 1 à TD 4 (portée, récursion, inférence, option, listes & tas) — tout se fait de tête.',
               color: 'text-orange-600 dark:text-orange-400 bg-orange-500/12',
             },
             {
@@ -87,7 +87,7 @@ export const PfQuizSuiteView: React.FC<PfQuizSuiteViewProps> = ({
               icon: Zap,
               title: 'Générateur Infini OCaml',
               badge: 'Illimité',
-              desc: 'Questions rapides à la volée : masquage, fermetures, récursion terminale, types et map/filter/fold.',
+              desc: 'Questions rapides à la volée : masquage, fermetures, récursion terminale, types et listes.',
               color: 'text-sky-600 dark:text-sky-400 bg-sky-500/12',
             },
             {
@@ -103,7 +103,7 @@ export const PfQuizSuiteView: React.FC<PfQuizSuiteViewProps> = ({
               icon: Link2,
               title: 'Association Éclair',
               badge: '5 decks chrono',
-              desc: 'Opérateurs, Évaluation/Fermetures, Inférence TD 3, Monade option et Complexités/Itérateurs.',
+              desc: 'Opérateurs, Évaluation/Fermetures, Inférence TD 3, Monade option et Listes/Complexités.',
               color: 'text-amber-600 dark:text-amber-400 bg-amber-500/12',
             },
             {
@@ -327,7 +327,7 @@ const PfProceduralRunner: React.FC<{
     { id: 'p1', label: 'TD 1 Portée & Fermetures' },
     { id: 'p2', label: 'TD 2 Récursion terminale' },
     { id: 'p3', label: 'TD 3 Inférence de types' },
-    { id: 'p4', label: 'TD 4 Listes & fold' },
+    { id: 'p4', label: 'TD 4 Listes & Filtrage' },
   ];
 
   return (
@@ -568,7 +568,7 @@ const PfSpeedTfRunner: React.FC = () => {
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           60 secondes, 3 vies, {PF_TRUE_FALSE_ITEMS.length} affirmations ciblant tous les grands pièges d’OCaml
-          (shadowing, fermetures, Random.int, typage strict, occurs-check, fold_left vs fold_right et Tas 2022) !
+          (shadowing, fermetures, Random.int, typage strict, occurs-check, renverse O(n²) et Tas 2022) !
         </p>
         <button
           onClick={start}

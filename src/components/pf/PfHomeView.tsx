@@ -53,9 +53,12 @@ export const PfHomeView: React.FC<PfHomeViewProps> = ({
             </h1>
 
             <p className="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Les 4 feuilles de TD complètes : masquage &amp; fermetures, Syracuse, inférence Hindley-Milner, variants
-              2D/3D, <code>option</code> (<code>bind</code>/<code>compose</code>), complexités de listes,{' '}
-              <code>List.map</code>/<code>fold_left</code>/<code>fold_right</code> et gestion du tas (Examen 2022).
+              Les 4 feuilles de TD adaptées au programme d’examen : masquage &amp; fermetures, récursion terminale,
+              inférence Hindley-Milner, variants 2D/3D, <code>option</code> (<code>bind</code>/<code>compose</code>),
+              listes/complexités et gestion du tas (Examen 2022).{' '}
+              <span className="text-orange-700 dark:text-orange-300 font-medium">
+                (Hors programme cette année : combinateurs map/fold sur listes, arbres, modules &amp; types abstraits.)
+              </span>
             </p>
 
             <div className="flex flex-wrap gap-2.5 pt-1">
@@ -115,7 +118,7 @@ export const PfHomeView: React.FC<PfHomeViewProps> = ({
               Maîtriser les {parCoeurCount} Signatures, Complexités &amp; Pièges OCaml par cœur
             </h2>
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Opérateurs stricts, closures, inférence polymorphe, occurs-check, bind/option, `fold_left` vs `fold_right` et `[1;2]` vs `[1,2]`.
+              Opérateurs stricts, closures, inférence polymorphe, occurs-check, bind/option, complexités de listes et `[1;2]` vs `[1,2]`.
             </p>
           </div>
         </div>
@@ -166,9 +169,9 @@ export const PfHomeView: React.FC<PfHomeViewProps> = ({
         <h2 className="text-lg font-bold text-zinc-950 dark:text-white">S’entraîner &amp; Mémoriser (OCaml)</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { icon: Layers, title: `Flashcards (${PF_FLASHCARDS.length})`, desc: 'Syntaxe, masquage, fermetures, types, option & itérateurs.', accent: 'text-orange-600 dark:text-orange-400 bg-orange-500/10', onClick: () => onNavigate('flashcards') },
-            { icon: ListChecks, title: `QCM Ciblé (${PF_QUIZ_QUESTIONS.length})`, desc: 'Inférence TD 3, pièges TD 2 et itérateurs/tas TD 4.', accent: 'text-amber-600 dark:text-amber-400 bg-amber-500/10', onClick: () => onStartQuizMode('qcm', 'all') },
-            { icon: Zap, title: 'Générateur Infini OCaml', desc: 'Shadowing, closures, Syracuse, inférence et fold_left/right.', accent: 'text-sky-600 dark:text-sky-400 bg-sky-500/10', onClick: () => onStartQuizMode('procedural', 'all') },
+            { icon: Layers, title: `Flashcards (${PF_FLASHCARDS.length})`, desc: 'Syntaxe, masquage, fermetures, types, option & listes.', accent: 'text-orange-600 dark:text-orange-400 bg-orange-500/10', onClick: () => onNavigate('flashcards') },
+            { icon: ListChecks, title: `QCM Ciblé (${PF_QUIZ_QUESTIONS.length})`, desc: 'Questions rapides de tête sur TD 1 à TD 4 (sans map/fold).', accent: 'text-amber-600 dark:text-amber-400 bg-amber-500/10', onClick: () => onStartQuizMode('qcm', 'all') },
+            { icon: Zap, title: 'Générateur Infini OCaml', desc: 'Shadowing, closures, récursion terminale, inférence et listes.', accent: 'text-sky-600 dark:text-sky-400 bg-sky-500/10', onClick: () => onStartQuizMode('procedural', 'all') },
             { icon: Flame, title: `Sprint Vrai / Faux (${PF_TRUE_FALSE_ITEMS.length})`, desc: 'not 0, \'a\' ^ "bcd", if sans else, occurs-check, renverse O(n²)…', accent: 'text-rose-600 dark:text-rose-400 bg-rose-500/10', onClick: () => onStartQuizMode('speed-tf') },
             { icon: Link2, title: 'Association Éclair (5 decks)', desc: 'Opérateurs, évaluation, inférence, option et complexités.', accent: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10', onClick: () => onStartQuizMode('match') },
             { icon: Code2, title: `Atelier Pratique (${PF_WORKSHOP_CHALLENGES.length} défis)`, desc: 'Fermeture TD 2, Syracuse, inférence, bind/compose et Tas 2022.', accent: 'text-violet-600 dark:text-violet-400 bg-violet-500/10', onClick: () => onStartQuizMode('workshop') },

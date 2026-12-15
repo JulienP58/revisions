@@ -3,7 +3,6 @@ import {
   Callout,
   CodeBlock,
   CourseBlock,
-  FormulaCard,
   KeyPointsList,
   MiniExercise,
   SectionHeading,
@@ -174,118 +173,11 @@ export const PfSheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       </WorkedExample>
     </section>
 
-    {/* 03 - Itérateurs List.map, fold_left, fold_right */}
-    <section className="space-y-5">
-      <SectionHeading
-        id="p4-iterateurs"
-        num="03"
-        title="Itérateurs d’ordre supérieur : List.map, fold_left et fold_right"
-        subtitle="TD 4, exercice 3 — Factoriser les schémas de parcours de listes tout en maîtrisant les différences de parenthésage et de complexité."
-      />
-
-      <CourseBlock title="Pourquoi utiliser des fonctions d’ordre supérieur sur les listes ?">
-        <p>
-          La grande majorité des traitements sur les listes suivent deux grands patrons récurrents :{' '}
-          <strong>transformer</strong> chaque élément individuellement en conservant la structure (c’est le rôle de{' '}
-          <code>List.map</code>), ou <strong>réduire / agréger</strong> toute la liste en une valeur unique à partir
-          d’une valeur initiale (c’est le rôle des <em>folds</em>, <code>List.fold_left</code> et{' '}
-          <code>List.fold_right</code>).
-        </p>
-        <p>
-          Il est crucial de ne jamais confondre <code>fold_left</code> et <code>fold_right</code> : au-delà de l’ordre
-          de leurs arguments, <strong><code>List.fold_left</code> est récursive terminale</strong> (elle parcourt la
-          liste de gauche à droite en accumulant au fur et à mesure, en pile <code>O(1)</code>), tandis que{' '}
-          <strong><code>List.fold_right</code> n’est pas récursive terminale</strong> (elle empile tous les appels
-          jusqu’à la fin de la liste avant de combiner les résultats de droite à gauche, en pile <code>O(n)</code>, ce
-          qui la rend utile pour reconstruire une liste dans le bon ordre avec <code>::</code>).
-        </p>
-      </CourseBlock>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <FormulaCard
-          title="List.fold_left (récursive terminale, pile O(1))"
-          tex="\text{fold\_left}\; f\; v\; [a_1; a_2; a_3] = f\,(f\,(f\; v\; a_1)\; a_2)\; a_3"
-          cloze={cloze}
-          accent="text-emerald-700 dark:text-emerald-400"
-          note={
-            <>
-              Signature : <code>('a -&gt; 'b -&gt; 'a) -&gt; 'a -&gt; 'b list -&gt; 'a</code>. Ordre des paramètres : la
-              fonction <code>f</code>, puis l’<strong>accumulateur initial <code>v</code></strong>, puis la liste{' '}
-              <code>l</code>.
-            </>
-          }
-        />
-        <FormulaCard
-          title="List.fold_right (non terminale, pile O(n))"
-          tex="\text{fold\_right}\; f\; [a_1; a_2; a_3]\; v = f\; a_1\,(f\; a_2\,(f\; a_3\; v))"
-          cloze={cloze}
-          accent="text-rose-700 dark:text-rose-400"
-          note={
-            <>
-              Signature : <code>('a -&gt; 'b -&gt; 'b) -&gt; 'a list -&gt; 'b -&gt; 'b</code>. Attention à l’ordre
-              inversé des arguments : la <strong>liste <code>l</code> vient avant la valeur initiale <code>v</code></strong>.
-            </>
-          }
-        />
-      </div>
-
-      <WorkedExample
-        tag="TD 4 · Exercice 3 (Questions 2 et 4)"
-        title="Exprimer 5 fonctions classiques par itérateurs et réimplémenter map / fold"
-        prompt={
-          <p>
-            Écrivez <code>somme</code>, <code>decale</code> (qui ajoute 1 à chaque élément), <code>longueur</code>,{' '}
-            <code>concatene</code> et <code>recherche</code> à l’aide de <code>List.map</code>,{' '}
-            <code>List.fold_left</code> et <code>List.fold_right</code>, puis réimplémentez vous-même ces trois
-            itérateurs.
-          </p>
-        }
-      >
-        <CodeBlock
-          label="OCaml — Applications et réimplémentations des itérateurs (TD 4, Ex 3)"
-          langColor="text-amber-200"
-          code={`(* 1. Applications des itérateurs (Question 2) *)
-let somme l         = List.fold_left ( + ) 0 l
-let decale l        = List.map (fun x -> x + 1) l
-let longueur l      = List.fold_left (fun acc _ -> acc + 1) 0 l
-let concatene l1 l2 = List.fold_right (fun x acc -> x :: acc) l1 l2
-let recherche x l   = List.fold_left (fun acc y -> acc || y = x) false l
-
-(* 2. Réimplémentations manuelles (Question 4) *)
-let rec mon_map f = function
-  | [] -> []
-  | t :: q -> f t :: mon_map f q
-
-let rec mon_fold_left f v = function
-  | [] -> v
-  | t :: q -> mon_fold_left f (f v t) q   (* appel récursif terminal *)
-
-let rec mon_fold_right f l v =
-  match l with
-  | [] -> v
-  | t :: q -> f t (mon_fold_right f q v)  (* appel non terminal : f attend le retour *)`}
-        />
-        <Callout type="trap" title="Limite d’efficacité de recherche écrite avec fold_left (TD 4, exercice 3 Q3)">
-          <p>
-            Bien que concise, la fonction <code>recherche</code> écrite avec <code>List.fold_left</code> (ou{' '}
-            <code>List.fold_right</code>) n’est <strong>pas optimale en temps dans le meilleur cas</strong>. Même si
-            l’élément recherché se trouve tout au début de la liste,{' '}
-            <Cloze active={cloze}>
-              <code>fold_left</code> parcourt obligatoirement l’intégralité de la liste en temps toujours{' '}
-              <code>&Theta;(n)</code>
-            </Cloze>
-            , alors qu’une fonction récursive directe retourne <code>true</code> immédiatement en <code>O(1)</code> dès
-            que <code>t = x</code>.
-          </p>
-        </Callout>
-      </WorkedExample>
-    </section>
-
-    {/* 04 - Gestion du Tas (Examen 2022) */}
+    {/* 03 - Gestion du Tas (Examen 2022) */}
     <section className="space-y-5">
       <SectionHeading
         id="p4-tas"
-        num="04"
+        num="03"
         title="Étude de cas : gestion de la mémoire du tas (Examen 2022)"
         subtitle="TD 4, exercice 4 — Manipuler une liste triée de zones libres (int * int) list avec rigueur sur les cas limites."
       />
@@ -345,22 +237,21 @@ let rec mon_fold_right f l v =
       />
 
       <MiniExercise
-        title="Comparer le parenthésage de fold_left et fold_right sur la soustraction (-)"
+        title="Double fusion dans libere (Examen 2022)"
         prompt={
           <p>
-            Évaluez à la main, en faisant apparaître toutes les parenthèses intermédiaires, les deux expressions{' '}
-            <code>List.fold_left (-) 10 [1; 2; 3]</code> et <code>List.fold_right (-) [1; 2; 3] 10</code>.
+            Soit le tas libre <code>[(10, 40); (70, 30)]</code>. Que renvoie <code>libere 50 20</code> ?
           </p>
         }
         solution={
           <ul className="list-disc pl-5 space-y-1.5">
             <li>
-              <strong>Avec <code>fold_left</code> (associatif à gauche) :</strong>{' '}
-              <code>((10 - 1) - 2) - 3</code> = <code>(9 - 2) - 3</code> = <code>7 - 3</code> = <strong>4</strong>.
+              Le bloc libéré <code>[50, 70[</code> touche à gauche <code>(10, 40)</code> car <code>10 + 40 = 50</code>,
+              et touche à droite <code>(70, 30)</code> car <code>50 + 20 = 70</code>.
             </li>
             <li>
-              <strong>Avec <code>fold_right</code> (associatif à droite) :</strong>{' '}
-              <code>1 - (2 - (3 - 10))</code> = <code>1 - (2 - (-7))</code> = <code>1 - 9</code> = <strong>-8</strong>.
+              <strong>Double fusion :</strong> les 3 blocs sont regroupés en un seul bloc libre{' '}
+              <code>[(10, 90)]</code> (taille <code>40 + 20 + 30 = 90</code>).
             </li>
           </ul>
         }

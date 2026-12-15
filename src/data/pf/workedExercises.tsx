@@ -11,7 +11,7 @@ export const PF_EXERCISE_GROUP_LABELS: { id: PfExerciseGroup | 'all'; label: str
   { id: 'td1', label: 'TD 1 · Bases & Fonctions' },
   { id: 'td2', label: 'TD 2 · Récursion & Eval' },
   { id: 'td3', label: 'TD 3 · Types & option' },
-  { id: 'td4', label: 'TD 4 · Listes & Fold' },
+  { id: 'td4', label: 'TD 4 · Listes & Tas' },
   { id: 'examens', label: 'Extraits d’Examens (2018 & 2022)' },
 ];
 

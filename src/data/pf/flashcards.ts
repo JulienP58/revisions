@@ -288,7 +288,7 @@ export const PF_FLASHCARDS: PfFlashcard[] = [
       '`failwith s` lève l’exception `Failure s` (erreur générique d’exécution) ; `invalid_arg s` lève `Invalid_argument s` (précondition sur les paramètres non respectée, ex. distance entre un 2D et un 3D ou taille <= 0). Toutes deux ont pour type polymorphe `string -> \'a`.',
   },
 
-  // ==================== TD 4 : Listes, Complexité & Itérateurs ====================
+  // ==================== TD 4 : Listes, Complexité & Tas ====================
   {
     id: 'pffc36',
     moduleId: 'p4',
@@ -329,46 +329,6 @@ export const PF_FLASHCARDS: PfFlashcard[] = [
     answer:
       'À chaque appel, `@` parcourt la liste renversée de taille `0, 1, ..., n-1`, soit `n(n-1)/2 = O(n²)`. Avec un accumulateur (`let rec aux acc = function [] -> acc | t :: q -> aux (t :: acc) q`), on ne fait que des `::` en `O(1)` ⇒ `O(n)` en temps et `O(1)` en pile !',
     answerLatex: '\\sum_{k=0}^{n-1} k = \\frac{n(n-1)}{2} = O(n^2) \\;\\longrightarrow\\; O(n)\\text{ avec accumulateur}',
-  },
-  {
-    id: 'pffc41',
-    moduleId: 'p4',
-    tag: 'Type List.map',
-    question: 'Quel est le type exact de `List.map` et que renvoie `List.map f [a1; a2; ...; an]` ?',
-    answer:
-      '`List.map : (\'a -> \'b) -> \'a list -> \'b list`. Elle applique `f` à chaque élément et renvoie `[f a1; f a2; ...; f an]` en temps `O(n)` (non récursive terminale dans la stdlib historique, mais `O(n)` en temps).',
-  },
-  {
-    id: 'pffc42',
-    moduleId: 'p4',
-    tag: 'Type List.fold_left',
-    question: 'Quel est le type exact de `List.fold_left`, son résultat sur `[a1; a2; a3]` et est-elle récursive terminale ?',
-    answer:
-      '`List.fold_left : (\'a -> \'b -> \'a) -> \'a -> \'b list -> \'a`. Elle renvoie `f (f (f v a1) a2) a3`. OUI, elle est récursive terminale (pile `O(1)`), l’accumulateur est le 1er argument de `f` !',
-  },
-  {
-    id: 'pffc43',
-    moduleId: 'p4',
-    tag: 'Type List.fold_right',
-    question: 'Quel est le type exact de `List.fold_right`, l’ordre de ses arguments et est-elle récursive terminale ?',
-    answer:
-      '`List.fold_right : (\'a -> \'b -> \'b) -> \'a list -> \'b -> \'b` (ATTENTION : la liste AVANT la valeur initiale `v` !). Elle renvoie `f a1 (f a2 (f a3 v))`. NON, elle n’est PAS récursive terminale (pile `O(n)`).',
-  },
-  {
-    id: 'pffc44',
-    moduleId: 'p4',
-    tag: 'Concatenation par fold',
-    question: 'Comment écrire `concatene l1 l2` avec un itérateur `List.fold_*` ? Pourquoi pas `fold_left` ?',
-    answer:
-      '`let concatene l1 l2 = List.fold_right (fun x acc -> x :: acc) l1 l2`. Avec `fold_left`, les éléments de `l1` seraient empilés dans l’ordre inverse devant `l2` (`rev_append`) !',
-  },
-  {
-    id: 'pffc45',
-    moduleId: 'p4',
-    tag: 'Efficacité recherche via fold',
-    question: 'Pourquoi `recherche x l = List.fold_left (fun acc y -> acc || y = x) false l` n’est-elle PAS toujours optimale ?',
-    answer:
-      'Parce que `fold_left` parcourt TOUJOURS l’intégralité de la liste (`Θ(n)`), même si `x` est trouvé dès le premier élément ! Une récursion manuelle s’arrête immédiatement dès `t = x` (`O(1)` au meilleur cas).',
   },
   {
     id: 'pffc46',

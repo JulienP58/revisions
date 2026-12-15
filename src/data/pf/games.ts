@@ -276,40 +276,6 @@ export const PF_TRUE_FALSE_ITEMS: PfTrueFalseItem[] = [
       'FAUX ! Les concaténations répétées coûtent `0 + 1 + ... + (n-1) = O(n²)`. Il faut un accumulateur avec `::` pour descendre en `O(n)` !',
   },
   {
-    id: 'pftf32',
-    moduleId: 'p4',
-    statement: 'En OCaml, `List.fold_left` est récursive terminale, mais `List.fold_right` ne l’est PAS.',
-    isTrue: true,
-    explanation:
-      'VRAI ! `fold_left` accumule en descendant (pile `O(1)`), alors que `fold_right` doit descendre jusqu’au bout de la liste avant d’appliquer `f` en remontant (pile `O(n)`).',
-  },
-  {
-    id: 'pftf33',
-    moduleId: 'p4',
-    statement: '`List.fold_right` prend ses arguments dans le même ordre que `List.fold_left` : `(f, v, l)`.',
-    isTrue: false,
-    trapLabel: 'Ordre arguments fold_right',
-    explanation:
-      'FAUX ! `List.fold_left` prend `f v l`, mais `List.fold_right` prend `f l v` (la liste AVANT la valeur initiale `v`) !',
-  },
-  {
-    id: 'pftf34',
-    moduleId: 'p4',
-    statement: 'Écrire `recherche x l` avec `List.fold_left` est optimal même quand `x` se trouve en première position.',
-    isTrue: false,
-    trapLabel: 'Pas de court-circuit sur fold',
-    explanation:
-      'FAUX ! `fold_left` parcourt obligatoirement toute la liste jusqu’à `[]` (`Θ(n)`), alors qu’une récursion directe s’arrête dès le 1er élément (`O(1)`).',
-  },
-  {
-    id: 'pftf35',
-    moduleId: 'p4',
-    statement: 'On peut écrire `concatene l1 l2` avec `List.fold_right (fun x acc -> x :: acc) l1 l2`.',
-    isTrue: true,
-    explanation:
-      'VRAI ! `fold_right` reconstruit `x1 :: (x2 :: ... :: l2)` dans le bon ordre en `O(|l1|)`.',
-  },
-  {
     id: 'pftf36',
     moduleId: 'p4',
     statement: 'Dans `alloue taille l` (Examen 2022), si un bloc `(a, t)` a exactement `t = taille`, on doit laisser `(a + taille, 0)` dans la liste.',
@@ -396,16 +362,16 @@ export const PF_MATCH_DECKS: PfMatchDeck[] = [
   },
   {
     id: 'pfm-lists',
-    title: 'Deck 5 · Listes, Itérateurs & Complexités (TD 4)',
-    subtitle: 'Associe chaque opération / itérateur sur listes à son type ou sa complexité',
+    title: 'Deck 5 · Listes, Complexités & Tas (TD 4)',
+    subtitle: 'Associe chaque opération sur listes ou sur le tas à son type ou sa complexité',
     moduleId: 'p4',
     pairs: [
       { id: 'ls1', left: 'Ajout en tête (x :: l)', right: 'O(1) en temps et espace' },
       { id: 'ls2', left: 'Concaténation (l1 @ l2)', right: 'O(|l1|) — linéaire en la 1re liste' },
       { id: 'ls3', left: 'renverse naïve (q @ [t])', right: 'O(n²) en temps (à éviter !)' },
       { id: 'ls4', left: 'renverse avec accumulateur', right: 'O(n) en temps, O(1) en pile' },
-      { id: 'ls5', left: 'List.fold_left', right: '(\'a -> \'b -> \'a) -> \'a -> \'b list -> \'a (terminale)', isCode: true },
-      { id: 'ls6', left: 'List.fold_right', right: '(\'a -> \'b -> \'b) -> \'a list -> \'b -> \'b (non terminale)', isCode: true },
+      { id: 'ls5', left: '[1, 2, 3]', right: '(int * int * int) list (1 triplet !)', isCode: true },
+      { id: 'ls6', left: 'alloue (cas t = taille)', right: 'Supprime le bloc (jamais taille 0)' },
     ],
   },
 ];
@@ -709,81 +675,9 @@ let rec renverse_naive = function
         explanation:
           'On ne fait que des `(t :: acc)` en `O(1)` ! Sur `[1; 2; 3]` : `aux [] [1;2;3]` → `aux [1] [2;3]` → `aux [2;1] [3]` → `aux [3;2;1] []` → `[3;2;1]`.',
       },
-      {
-        currentState: 'Bonus TD 4 Ex 3 : Réécrire `renverse` en une seule ligne avec un itérateur `List.fold_*`.',
-        prompt: 'Quel appel d’itérateur renverse exactement une liste `l` en O(n) et en espace pile O(1) ?',
-        correctChoice: 'List.fold_left (fun acc x -> x :: acc) [] l',
-        choices: [
-          'List.fold_left (fun acc x -> x :: acc) [] l',
-          'List.fold_right (fun x acc -> x :: acc) l []',
-          'List.map (fun x -> x) l',
-          'List.fold_left (fun x acc -> x :: acc) [] l',
-        ],
-        badge: 'Idiome fold_left',
-        explanation:
-          '`fold_left` avec `(fun acc x -> x :: acc)` est exactement la fonction `aux` ci-dessus ! (`fold_right` avec `x :: acc` rendrait une copie identique sans renverser).',
-      },
     ],
     finalSummary:
       'Toujours remplacer `... @ [t]` dans une boucle récursive par un accumulateur utilisant `t :: acc` : on passe de O(n²) / pile O(n) à O(n) / pile O(1) !',
-  },
-  {
-    id: 'pfw-fold',
-    moduleId: 'p4',
-    kindLabel: 'TD 4 · Itérateurs',
-    title: 'Maîtriser List.map, fold_left & fold_right',
-    difficulty: 'moyen',
-    problemCode: `List.map        : ('a -> 'b) -> 'a list -> 'b list
-List.fold_left  : ('a -> 'b -> 'a) -> 'a -> 'b list -> 'a
-List.fold_right : ('a -> 'b -> 'b) -> 'a list -> 'b -> 'b`,
-    contextNote:
-      'Choisis le bon itérateur et écris les fonctions classiques du TD 4 Ex 3 sans tomber dans les pièges d’ordre d’arguments.',
-    steps: [
-      {
-        currentState: 'Objectif 1 : Calculer la longueur d’une liste polymorphe `longueur : \'a list -> int`.',
-        prompt: 'Quelle écriture est juste et récursive terminale ?',
-        correctChoice: 'let longueur l = List.fold_left (fun acc _ -> acc + 1) 0 l',
-        choices: [
-          'let longueur l = List.fold_left (fun acc _ -> acc + 1) 0 l',
-          'let longueur l = List.fold_left (fun _ acc -> acc + 1) 0 l',
-          'let longueur l = List.fold_right (fun acc _ -> acc + 1) 0 l',
-          'let longueur l = List.map (fun _ -> 1) l',
-        ],
-        badge: 'Accumulateur à gauche',
-        explanation:
-          'Dans `fold_left`, le 1er argument de la fonction anonyme est l’accumulateur `acc : int` et le 2e est l’élément ignoré `_ : \'a`.',
-      },
-      {
-        currentState: 'Objectif 2 : Concaténer `l1` et `l2` (`concatene l1 l2`).',
-        prompt: 'Quel itérateur préserve l’ordre de `l1` sans avoir à la renverser ?',
-        correctChoice: 'let concatene l1 l2 = List.fold_right (fun x acc -> x :: acc) l1 l2',
-        choices: [
-          'let concatene l1 l2 = List.fold_right (fun x acc -> x :: acc) l1 l2',
-          'let concatene l1 l2 = List.fold_left (fun acc x -> x :: acc) l2 l1',
-          'let concatene l1 l2 = List.fold_right (fun acc x -> x :: acc) l2 l1',
-          'let concatene l1 l2 = List.map (fun x -> x :: l2) l1',
-        ],
-        badge: 'fold_right pour préserver l’ordre',
-        explanation:
-          '`fold_right` applique `x1 :: (x2 :: ... :: l2)` de droite à gauche, donc l’ordre des éléments de `l1` est intact !',
-      },
-      {
-        currentState: 'Objectif 3 : Réimplémenter `mon_fold_left` et `mon_fold_right` (TD 4 Ex 3 Q4).',
-        prompt: 'Quelle ligne correspond à la récursion de `mon_fold_left f acc` sur `t :: q` ?',
-        correctChoice: 'mon_fold_left f (f acc t) q',
-        choices: [
-          'mon_fold_left f (f acc t) q',
-          'f t (mon_fold_left f acc q)',
-          'mon_fold_left f (f t acc) q',
-          'f (mon_fold_left f acc q) t',
-        ],
-        badge: 'Implémentation fold_left',
-        explanation:
-          'On met à jour l’accumulateur IMMÉDIATEMENT par `f acc t` puis on appelle récursivement en position terminale sur la queue `q` !',
-      },
-    ],
-    finalSummary:
-      'Mémo infaillible : `fold_left f acc l` accumule à gauche (terminale, `f acc t`) ; `fold_right f l v` reconstruit à droite (non terminale, `f t (fold_right f q v)`).',
   },
   {
     id: 'pfw-heap-2022',

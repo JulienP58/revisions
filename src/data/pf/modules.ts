@@ -42,10 +42,10 @@ export const PF_MODULES: PfModuleMeta[] = [
     number: 4,
     code: 'TD 4',
     td: 'TD 4 · XLG5IU150 & Ex. 2022',
-    title: 'Listes, Complexité & Itérateurs (map / fold)',
-    shortTitle: 'Listes & Fold',
+    title: 'Listes, Complexité & Gestion du Tas',
+    shortTitle: 'Listes & Tas',
     subtitle:
-      'Listes polymorphes (::, []), occurs-check, récursion terminale O(n) vs O(n²), List.map / fold_left / fold_right et gestion mémoire du tas (Examen 2022)',
+      'Listes polymorphes (::, []), occurs-check, récursion terminale O(n) vs O(n²), filtrage de listes et gestion mémoire du tas (Examen 2022)',
     accent: 'emerald',
     hex: '#059669',
   },
