@@ -263,8 +263,11 @@ let affiche_1_a_n n =
   aux 1`}
             />
             <p>
-              Rappel : toujours parenthéser <code>( ... )</code> ou <code>begin ... end</code> après <code>then</code>{' '}
-              dès qu’il y a une séquence <code>;</code> !
+              <strong>100 % récursif (zéro boucle <code>for</code>/<code>while</code>) :</strong> on peut aussi écrire{' '}
+              <code>affiche_1_a_n</code> en récursion directe sur <code>n</code> (
+              <code>if n &gt;= 1 then (affiche_1_a_n (n - 1); print_int n; print_newline ())</code>). Et toujours
+              parenthéser <code>( ... )</code> ou <code>begin ... end</code> après <code>then</code> dès qu’il y a une
+              séquence <code>;</code> !
             </p>
           </div>
         ),
