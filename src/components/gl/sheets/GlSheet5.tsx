@@ -73,11 +73,11 @@ export const GlSheet5: React.FC<{ cloze: boolean }> = ({ cloze }) => (
     <CourseBlock title="Pourquoi les patrons structuraux se ressemblent-ils en UML ?">
       <p>
         Les <strong>patrons structuraux</strong> organisent l’assemblage des classes et des objets afin de former des
-        architectures plus souples. Comme le montre le schéma ci-dessous, <strong>Composite</strong>,{' '}
-        <strong>Décorateur</strong> et <strong>Proxy</strong> partagent une structure visuelle très proche où une
-        classe implémente une interface tout en détenant une référence vers cette même interface. C’est leur{' '}
-        <strong>intention</strong> et la multiplicité de l’association (<code>*</code>, <code>1</code> ou{' '}
-        <code>0..1</code>) qui les distinguent radicalement.
+        architectures souples. Comme le montre le schéma ci-dessous, <strong>Composite</strong>,{' '}
+        <strong>Décorateur</strong> et <strong>Proxy</strong> partagent une silhouette UML presque identique où une
+        classe implémente une interface tout en référençant cette même interface. En examen, ce sont{' '}
+        <strong>l’intention métier</strong> et la <strong>multiplicité</strong> (<code>*</code>, <code>1</code> ou{' '}
+        <code>0..1</code>) qui permettent de les distinguer sans jamais hésiter.
       </p>
     </CourseBlock>
 
@@ -93,19 +93,32 @@ export const GlSheet5: React.FC<{ cloze: boolean }> = ({ cloze }) => (
 
     <CourseBlock title="Intention et exemples classiques du patron Composite">
       <p>
-        Dans de nombreux domaines, les données s’organisent naturellement en arbre : un dessin (<code>Picture</code>)
-        contient des formes simples (<code>Line</code>, <code>Rectangle</code>, <code>Text</code>) mais aussi d’autres
-        sous-dessins ; un dossier (<code>Folder</code>) contient des fichiers simples (<code>SingleFile</code>) et des
-        sous-dossiers ; dans <code>java.awt</code>, un <code>Container</code> hérite de <code>Component</code> tout en
-        contenant une liste de <code>Component</code>.
-      </p>
-      <p>
-        Sans le patron Composite, le code client devrait multiplier les tests <code>instanceof</code> pour distinguer un
-        fichier d’un dossier avant d’appeler <code>move()</code> ou <code>size()</code>. Le patron Composite place
-        feuilles (<code>Leaf</code>) et conteneurs (<code>Composite</code>) sous une même abstraction{' '}
-        <code>Component</code>, afin que le client les manipule de manière totalement uniforme.
+        Dès qu’un domaine forme un arbre récursif — un dessin (<code>Picture</code>) contenant des formes (
+        <code>Line</code>, <code>Rectangle</code>, <code>Text</code>) et d’autres sous-dessins, un dossier (
+        <code>Folder</code>) contenant des fichiers et sous-dossiers, ou <code>java.awt.Container</code> contenant des{' '}
+        <code>Component</code> — le patron <strong>Composite</strong> place feuilles (<code>Leaf</code>) et conteneurs
+        (<code>Composite</code>) sous une même abstraction <code>Component</code>. Le client appelle{' '}
+        <code>draw()</code> ou <code>size()</code> sans aucun <code>instanceof</code>.
       </p>
     </CourseBlock>
+
+    <CodeBlock
+      label="Implémentation Java typique — Composite (Graphics / Picture)"
+      langColor="text-emerald-200"
+      code={`public interface Graphic { void draw(); }                 // Component
+
+public class Line implements Graphic {                    // Leaf
+    @Override public void draw() { /* trace une ligne */ }
+}
+
+public class Picture implements Graphic {                 // Composite (*)
+    private final List<Graphic> children = new ArrayList<>();
+    public void add(Graphic g) { children.add(g); }
+    @Override public void draw() {
+        for (Graphic g : children) g.draw();              // délégation récursive uniforme !
+    }
+}`}
+    />
 
     <KeyPointsList
       title="Décisions d’architecture importantes dans un Composite (Cours 4.5, slide 7)"
@@ -114,26 +127,21 @@ export const GlSheet5: React.FC<{ cloze: boolean }> = ({ cloze }) => (
           lead: 'Où déclarer add(Component) et remove(Component) ?',
           text: (
             <>
-              Si on les déclare dans l’abstraction <code>Component</code>, on obtient une{' '}
+              Dans <code>Component</code> ={' '}
               <Cloze active={cloze}>
-                <strong>transparence totale</strong> pour le client, au prix d’un risque d’appel invalide sur une
-                feuille
+                <strong>transparence totale</strong> pour le client, mais risque d’appel invalide sur une feuille
               </Cloze>
-              . Si on les déclare uniquement dans <code>Composite</code>, on gagne la{' '}
+              . Dans <code>Composite</code> uniquement ={' '}
               <Cloze active={cloze}>
-                <strong>sûreté de typage</strong>, mais le client perd l’uniformité et doit effectuer un transtypage
+                <strong>sûreté de typage</strong>, mais le client perd l’uniformité et doit tester/transtyper
               </Cloze>
               .
             </>
           ),
         },
         {
-          lead: 'Référence vers le parent et partage',
-          text: 'Ajouter une référence vers le parent facilite les remontées dans l’arbre et la suppression, mais complique le partage d’un même composant entre plusieurs composites.',
-        },
-        {
-          lead: 'Mise en cache des propriétés calculées',
-          text: 'Pour éviter de recalculer récursivement la taille d’un grand dossier (Folder.size = 140), un composite peut mettre en cache ce résultat et l’invalider uniquement lorsqu’un enfant est ajouté, modifié ou retiré.',
+          lead: 'Référence vers le parent et mise en cache',
+          text: 'Conserver une référence vers le parent facilite les remontées mais complique le partage d’une feuille. Pour éviter de recalculer une grande arborescence (ex. Folder.size()), un composite peut mettre en cache le résultat et l’invalider lors d’un ajout/retrait.',
         },
       ]}
     />
@@ -148,63 +156,54 @@ export const GlSheet5: React.FC<{ cloze: boolean }> = ({ cloze }) => (
 
     <CourseBlock title="Pourquoi préférer la composition dynamique à l’héritage ?">
       <p>
-        Dans l’exemple <strong>Starbuzz Coffee</strong>, un café propose plusieurs boissons de base et de nombreux
-        suppléments combinables librement (lait de soja, moka simple ou double, chantilly). Modéliser chaque
-        combinaison par une sous-classe provoquerait une explosion combinatoire ingérable et interdirait d’ajouter une
-        option pendant l’exécution.
-      </p>
-      <p>
-        Le patron <strong>Décorateur</strong> résout ce problème en enveloppant un composant concret dans une ou
-        plusieurs couches successives partageant exactement la même interface <code>Component</code>. Chaque décorateur
-        délègue l’opération à l’objet qu’il encapsule, tout en ajoutant son propre traitement avant ou après cet appel.
+        Dans l’exemple <strong>Starbuzz Coffee</strong>, combiner librement boissons et suppléments (soja, double moka,
+        chantilly) par héritage entraînerait une explosion combinatoire de sous-classes figées à la compilation. Le
+        patron <strong>Décorateur</strong> enveloppe un objet concret dans une ou plusieurs couches partageant la même
+        interface <code>Component</code> : chaque couche délègue à l’objet enveloppé et ajoute un comportement avant ou
+        après l’appel.
       </p>
     </CourseBlock>
 
     <WorkedExample
       title="Les décorateurs dans java.io et dans le Java Collections Framework (Cours 5.2)"
-      prompt="Expliquer comment les flux d’entrée de `java.io` et les méthodes utilitaires de `java.util.Collections` appliquent le patron Décorateur."
+      prompt="Expliquer comment `java.io` et `java.util.Collections` appliquent le patron Décorateur."
     >
       <p>
-        Dans <code>java.io</code>, la classe abstraite <code>InputStream</code> joue le rôle de <code>Component</code>,{' '}
-        <code>FileInputStream</code> est un composant concret, et <code>FilterInputStream</code> est le décorateur de
-        base dont héritent <code>DataInputStream</code> et <code>BufferedInputStream</code>. De manière similaire, dans
-        le Java Collections Framework, <code>Collections.synchronizedCollection</code> retourne un décorateur{' '}
-        <code>SynchronizedCollection</code> qui encadre chaque appel par un bloc <code>synchronized</code>.
+        Dans <code>java.io</code>, <code>InputStream</code> est le <code>Component</code>, <code>FileInputStream</code>{' '}
+        est le <code>ConcreteComponent</code>, et <code>FilterInputStream</code> est le <code>Decorator</code> abstrait
+        spécialisé par <code>DataInputStream</code> et <code>BufferedInputStream</code>. Dans le JCF,{' '}
+        <code>Collections.synchronizedCollection(c)</code> enveloppe toute <code>Collection</code> pour synchroniser
+        chaque méthode.
       </p>
       <CodeBlock
-        label="Empilement de décorateurs dans Java I/O et le JCF"
-        langColor="text-emerald-200"
-        code={`// 1) Java I/O : empilement dynamique autour de InputStream
+        label="Empilement dynamique de décorateurs en Java"
+        langColor="text-rose-200"
+        code={`// 1) Java I/O : empilement de couches autour de InputStream
 InputStream is          = new FileInputStream(file);   // ConcreteComponent
-DataInputStream dis     = new DataInputStream(is);     // ConcreteDecorator (extends FilterInputStream)
+DataInputStream dis     = new DataInputStream(is);     // ConcreteDecorator
 BufferedInputStream bis = new BufferedInputStream(dis);
 
-// 2) JCF : méthodes fabrique renvoyant un décorateur autour de Collection
-Collection<String> tags     = new ArrayList<>();
+// 2) JCF : méthodes fabrique renvoyant un décorateur
 Collection<String> syncTags = Collections.synchronizedCollection(tags);
 Collection<String> roTags   = Collections.unmodifiableCollection(tags);`}
       />
     </WorkedExample>
 
-    <Callout type="trap" title="Conséquences et pièges du patron Décorateur (Cours 5.2, slides 5–6)">
-      <ul className="list-disc pl-5 space-y-1.5">
+    <Callout type="trap" title="3 pièges d’examen sur le patron Décorateur (Cours 5.2, slides 5–6)">
+      <ul className="list-disc pl-5 space-y-1">
         <li>
-          <strong>Identité objet non préservée :</strong>{' '}
+          <strong>Identité objet cassée :</strong>{' '}
           <Cloze active={cloze}>
-            un décorateur et l’objet qu’il décore sont deux instances distinctes (<code>decorator != component</code>)
+            <code>decorator != component</code> (les comparaisons par identité <code>==</code> échouent)
           </Cloze>
-          , ce qui peut fausser les comparaisons par identité.
+          .
         </li>
         <li>
-          <strong>Prolifération de petits objets :</strong> une application utilisant beaucoup de décorateurs crée un
-          grand nombre d’objets très similaires, plus délicats à déboguer.
+          <strong>Prolifération de petits objets</strong> similaires, plus délicats à inspecter au débogueur.
         </li>
         <li>
-          <strong>Garder <code>Component</code> léger :</strong> puisque chaque décorateur spécialise{' '}
-          <code>Component</code>, cette classe (ou interface) doit contenir le moins d’attributs possible pour ne pas
-          alourdir chaque couche. La classe abstraite intermédiaire <code>Decorator</code> peut d’ailleurs être omise
-          lorsqu’un seul comportement existe (comme dans <code>SynchronizedCollection</code> ou{' '}
-          <code>SizeLimitedList</code>).
+          <strong>Garder <code>Component</code> léger :</strong> peu ou pas d’attributs (idéalement une interface pure),
+          sinon chaque couche hérite d’attributs dupliqués inutilement.
         </li>
       </ul>
     </Callout>
@@ -214,92 +213,136 @@ Collection<String> roTags   = Collections.unmodifiableCollection(tags);`}
       id="g5-facade-proxy"
       num="03"
       title="Façade et Proxy (Virtuel, Distant / Java RMI, Protection et Smart Pointer)"
-      subtitle="Simplifier l’accès à un sous-système complexe ou contrôler l’accès à un objet unique."
+      subtitle="Simplifier un sous-système entier (nouvelle interface) ou contrôler l’accès à 1 objet (même interface)."
     />
 
     <CourseBlock title="Ne jamais confondre Façade et Proxy">
       <p>
-        Bien que ces deux patrons s’intercalent entre le client et le reste du système, leurs rôles sont très
-        différents. La <strong>Façade</strong> définit une <strong>nouvelle interface simplifiée</strong> placée devant
-        tout un sous-système composé de nombreuses classes internes (comme <code>Compiler.compile()</code> qui orchestre{' '}
-        <code>Scanner</code>, <code>Parser</code>, <code>ProgramNodeBuilder</code> et <code>CodeGenerator</code>). Elle
-        réduit le couplage pour les cas d’usage courants, mais n’empêche pas techniquement un client expert d’accéder
-        directement aux classes internes du sous-système.
+        La <strong>Façade</strong> crée une <strong>nouvelle interface simplifiée</strong> devant tout un sous-système
+        complexe (<code>Compiler.compile()</code> masquant <code>Scanner</code>, <code>Parser</code>,{' '}
+        <code>ProgramNodeBuilder</code> et <code>CodeGenerator</code>). Elle réduit le couplage pour les usages courants{' '}
+        <strong>sans pouvoir empêcher seule</strong> les clients avancés d’accéder directement aux classes internes.
       </p>
       <p>
-        À l’inverse, le <strong>Proxy (mandataire)</strong> expose exactement la <strong>même interface</strong> que
-        l’objet réel qu’il représente, de manière à pouvoir s’y substituer de façon transparente tout en contrôlant son
-        accès (chargement paresseux, communication réseau, contrôle des droits ou comptage de références).
+        Le <strong>Proxy</strong> expose exactement la <strong>même interface</strong> que l’objet réel afin de s’y
+        substituer de façon transparente tout en contrôlant l’accès (chargement paresseux, réseau RMI, droits ou
+        comptage).
       </p>
     </CourseBlock>
 
+    <div className="grid gap-3 md:grid-cols-2">
+      <CodeBlock
+        label="Proxy virtuel : chargement paresseux (ImageProxy)"
+        langColor="text-indigo-200"
+        code={`public class ImageProxy implements Graphic {
+    private final String fileName;
+    private Dimension extent;
+    private Image realImage; // [0..1] nul tant que non affiché
+
+    public Dimension getExtent() { return extent; } // sans charger !
+    @Override public void draw() {
+        if (realImage == null)
+            realImage = new Image(fileName);        // lazy init
+        realImage.draw();
+    }
+}`}
+      />
+      <CodeBlock
+        label="Façade : point d’entrée unifié (Compiler)"
+        langColor="text-amber-200"
+        code={`public class Compiler { // Façade devant le sous-système
+    public void compile(InputStream src, BytecodeStream out) {
+        Scanner scanner = new Scanner(src);
+        ProgramNodeBuilder builder = new ProgramNodeBuilder();
+        Parser parser = new Parser();
+        parser.parse(scanner, builder);
+        CodeGenerator gen = new RISCCodeGenerator(out);
+        builder.getRootNode().traverse(gen);
+    }
+}`}
+      />
+    </div>
+
     <SheetTable
-      headers={['Patron ou variante', 'Rôle et mécanisme', 'Exemple vu en cours']}
+      headers={['Variante de Proxy', 'Rôle exact', 'Exemple vu en cours']}
       rows={[
         [
-          <strong>Façade</strong>,
-          <span>
-            Fournit un point d’entrée unique et simplifié devant un sous-système.{' '}
-            <Cloze active={cloze}>
-              <strong>Limite importante :</strong> la Façade seule ne peut pas empêcher les clients d’accéder
-              directement aux classes internes.
-            </Cloze>
-          </span>,
-          'Compiler.compile() masquant Scanner, Parser, Token, Symbol, ProgramNodeBuilder et CodeGenerator.',
-        ],
-        [
           <strong>Proxy virtuel</strong>,
-          <Cloze active={cloze}>
-            Diffère la création d’un objet coûteux jusqu’au moment où il est réellement nécessaire (chargement
-            paresseux).
-          </Cloze>,
-          'ImageProxy ne charge l’objet Image qu’au premier appel à draw(), mais répond immédiatement à getExtent() grâce aux dimensions stockées.',
+          <Cloze key="pv" active={cloze}>Diffère la création d’un objet coûteux jusqu’à son premier usage réel (lazy loading).</Cloze>,
+          'ImageProxy ne charge Image du disque qu’au premier draw(), mais répond déjà à getExtent().',
         ],
         [
           <strong>Proxy distant</strong>,
-          <Cloze active={cloze}>
-            Fournit un représentant local pour un objet résidant dans un autre espace d’adressage ou sur une machine
-            distante.
-          </Cloze>,
-          'Java RMI : le client appelle RemoteObject_Stub, qui communique par le réseau avec RemoteObject_Skeleton avant de déléguer à RemoteObject (UnicastRemoteObject).',
+          <Cloze key="pd" active={cloze}>Représentant local d’un objet résidant dans une autre JVM / machine distante.</Cloze>,
+          'Java RMI : Client → RemoteObject_Stub → réseau → RemoteObject_Skeleton → RemoteObject.',
         ],
         [
-          <strong>Proxy de protection et Smart Pointer</strong>,
-          'Vérifie les droits d’accès avant de relayer l’appel, ou ajoute une gestion technique transparente (comptage de références, verrouillage, journalisation).',
-          'Contrôle d’accès sécurisé ou pointeurs intelligents en C++.',
+          <strong>Protection / Smart Pointer</strong>,
+          'Vérifie les droits d’accès avant de relayer l’appel, ou ajoute comptage de références / verrouillage.',
+          'Contrôle d’accès sécurisé, pointeurs intelligents C++.',
+        ],
+      ]}
+    />
+
+    {/* 04 : Tableau Faux-Amis Structuraux */}
+    <SectionHeading
+      id="g5-comparatif"
+      num="04"
+      title="Synthèse examen : distinguer les 4 faux-amis structuraux en 5 secondes"
+      subtitle="Le tableau réflexe pour ne jamais confondre Composite, Décorateur, Proxy et Façade."
+    />
+
+    <SheetTable
+      headers={['Patron', 'Interface exposée', 'Relation UML', 'Question-clé qui le trahit']}
+      rows={[
+        [
+          <strong>Composite</strong>,
+          'Même interface (Component)',
+          'Contient * enfants (0..*)',
+          '« Traiter uniformément un élément et un groupe récursif (arbre) ? »',
+        ],
+        [
+          <strong>Décorateur</strong>,
+          'Même interface (Component)',
+          'Enveloppe 1 composant',
+          '« Empiler dynamiquement des options/comportements combinables ? »',
+        ],
+        [
+          <strong>Proxy</strong>,
+          'Même interface (Subject)',
+          'Référence 0..1 sujet réel',
+          '« Contrôler / différer / déporter l’accès à un objet coûteux ou distant ? »',
+        ],
+        [
+          <strong>Façade</strong>,
+          'NOUVELLE interface simplifiée',
+          'Orchestre N classes internes',
+          '« Offrir un guichet unique simple devant un sous-système complexe ? »',
         ],
       ]}
     />
 
     <MiniExercise
-      title="Choisir entre Décorateur, Proxy virtuel et Façade"
+      title="Choisir entre Composite, Décorateur, Proxy virtuel et Façade"
       prompt={
         <p>
-          Pour chacun des trois besoins ci-dessous, nommez le patron structural le plus adapté et justifiez votre choix
-          en une phrase claire :
+          Associez chaque besoin au bon patron structural et justifiez en une phrase :
           <br />
-          1) Ne charger une vidéo haute définition en mémoire qu’au moment où l’utilisateur clique sur Lecture.
+          1) Ne charger une vidéo 4K qu’au clic sur Lecture, tout en affichant déjà sa durée.
           <br />
-          2) Pouvoir combiner librement chiffrement, compression et mise en tampon autour d’un flux réseau.
+          2) Combiner chiffrement, compression et mise en tampon autour d’un flux réseau.
           <br />
-          3) Exposer une méthode unique <code>checkout()</code> qui coordonne les sous-systèmes Stock, Paiement et
-          Facturation.
+          3) Calculer le prix total d’un colis pouvant contenir des articles et d’autres sous-colis.
+          <br />
+          4) Offrir une méthode unique <code>checkout()</code> qui pilote Stock, Paiement et Facturation.
         </p>
       }
       solution={
-        <ul className="list-disc pl-5 space-y-1.5">
-          <li>
-            <strong>1) Proxy virtuel :</strong> il conserve la même interface que la vidéo tout en différant son
-            chargement coûteux jusqu’au premier usage.
-          </li>
-          <li>
-            <strong>2) Décorateur :</strong> il conserve la même interface de flux et permet d’empiler dynamiquement
-            plusieurs couches de traitement.
-          </li>
-          <li>
-            <strong>3) Façade :</strong> elle offre une nouvelle interface simplifiée devant un sous-système regroupant
-            plusieurs classes collaboratrices.
-          </li>
+        <ul className="list-disc pl-5 space-y-1">
+          <li><strong>1) Proxy virtuel :</strong> même interface que la vidéo, chargement paresseux.</li>
+          <li><strong>2) Décorateur :</strong> même interface de flux, couches empilables dynamiquement.</li>
+          <li><strong>3) Composite :</strong> hiérarchie récursive partie-tout (colis de sous-colis et articles).</li>
+          <li><strong>4) Façade :</strong> nouvelle interface unifiée devant un sous-système multi-classes.</li>
         </ul>
       }
     />

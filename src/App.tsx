@@ -7,8 +7,6 @@ import {
   Calculator,
   ChevronRight,
   ClipboardCheck,
-  Code2,
-  Database,
   Gamepad2,
   Home,
   Layers,
@@ -22,37 +20,15 @@ import {
 import {
   Asd3ModuleId,
   Asd3QuizMode,
-  Bd3ModuleId,
-  Bd3QuizMode,
   GlModuleId,
   GlQuizMode,
   NavSection,
-  PfModuleId,
-  PfQuizMode,
   SubjectId,
 } from './types';
 import { useTheme } from './hooks/useTheme';
 import { MiniCalculator } from './components/MiniCalculator';
 import { ParCoeurView } from './components/ParCoeurView';
 import { PAR_COEUR_ITEMS } from './data/parCoeurData';
-
-import { Bd3HomeView } from './components/bd3/Bd3HomeView';
-import { Bd3SheetsView } from './components/bd3/Bd3SheetsView';
-import { Bd3ExercisesView } from './components/bd3/Bd3ExercisesView';
-import { Bd3FlashcardsView } from './components/bd3/Bd3FlashcardsView';
-import { Bd3QuizSuiteView } from './components/bd3/Bd3QuizSuiteView';
-import { Bd3MemoDrawer } from './components/bd3/Bd3MemoDrawer';
-import { BD3_WORKED_EXERCISES } from './data/bd3/workedExercises';
-import { BD3_FLASHCARDS } from './data/bd3/flashcards';
-
-import { PfHomeView } from './components/pf/PfHomeView';
-import { PfSheetsView } from './components/pf/PfSheetsView';
-import { PfExercisesView } from './components/pf/PfExercisesView';
-import { PfFlashcardsView } from './components/pf/PfFlashcardsView';
-import { PfQuizSuiteView } from './components/pf/PfQuizSuiteView';
-import { PfMemoDrawer } from './components/pf/PfMemoDrawer';
-import { PF_WORKED_EXERCISES } from './data/pf/workedExercises';
-import { PF_FLASHCARDS } from './data/pf/flashcards';
 
 import { Asd3HomeView } from './components/asd3/Asd3HomeView';
 import { Asd3SheetsView } from './components/asd3/Asd3SheetsView';
@@ -83,25 +59,9 @@ type NavEntry = {
 const countParCoeur = (s: SubjectId) => PAR_COEUR_ITEMS.filter((i) => i.subject === s).length;
 
 const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
-  bd3: [
-    { id: 'home', label: 'Accueil', sub: 'Cours 1–4 & TD 1–6', icon: Home },
-    { id: 'fiches', label: 'Fiches de cours', sub: '6 chapitres + B+ / 2PL', icon: BookOpen },
-    { id: 'exercices', label: 'Exercices corrigés', sub: `${BD3_WORKED_EXERCISES.length} exos + Annale 2020`, icon: ClipboardCheck },
-    { id: 'par-coeur', label: 'Par Cœur · Formules', sub: `${countParCoeur('bd3')} règles SGBD & B+`, badge: 'Drill', icon: Brain },
-    { id: 'flashcards', label: 'Flashcards', sub: `${BD3_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
-    { id: 'quiz', label: 'Quiz & Jeux', sub: 'QCM rapides + Atelier BD 3', icon: Gamepad2 },
-  ],
-  pf: [
-    { id: 'home', label: 'Accueil', sub: 'Programme TD 1–4 OCaml', icon: Home },
-    { id: 'fiches', label: 'Fiches de cours', sub: '4 chapitres + Traces', icon: BookOpen },
-    { id: 'exercices', label: 'Exercices corrigés', sub: `${PF_WORKED_EXERCISES.length} exos + Ex. 2018/22`, icon: ClipboardCheck },
-    { id: 'par-coeur', label: 'Par Cœur · Types', sub: `${countParCoeur('pf')} signatures & pièges`, badge: 'Drill', icon: Brain },
-    { id: 'flashcards', label: 'Flashcards', sub: `${PF_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
-    { id: 'quiz', label: 'Quiz & Jeux', sub: 'QCM rapides + Atelier OCaml', icon: Gamepad2 },
-  ],
   asd3: [
     { id: 'home', label: 'Accueil', sub: 'Feuilles 1–10 · Algo & SD', icon: Home },
-    { id: 'fiches', label: 'Fiches de cours', sub: '6 chapitres + AVL/Huffman', icon: BookOpen },
+    { id: 'fiches', label: 'Fiches de cours', sub: '6 chapitres complets', icon: BookOpen },
     { id: 'exercices', label: 'Exercices corrigés', sub: `${ASD3_WORKED_EXERCISES.length} exos officiels F1–F10`, icon: ClipboardCheck },
     { id: 'par-coeur', label: 'Par Cœur · Formules', sub: `${countParCoeur('asd3')} formules & Θ/O/Ω`, badge: '★', icon: Brain },
     { id: 'flashcards', label: 'Flashcards', sub: `${ASD3_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
@@ -133,32 +93,6 @@ const SUBJECT_META: Record<
     icon: React.ComponentType<{ className?: string }>;
   }
 > = {
-  bd3: {
-    short: 'BD 3',
-    title: 'Bases de Données 3',
-    code: 'XLG5IU280 · L3',
-    glyph: '⋈',
-    dot: 'bg-violet-500',
-    bgClass: 'bg-db-grid',
-    badgeBg: 'bg-violet-600',
-    activeIndicator: 'bg-violet-500',
-    accentPill: 'bg-violet-500/12 text-violet-700 dark:text-violet-300 border-violet-500/25',
-    pageTitle: 'BD 3 L3 · XLG5IU280 — Révisions Nantes Université',
-    icon: Database,
-  },
-  pf: {
-    short: 'OCaml',
-    title: 'Prog. Fonctionnelle',
-    code: 'XLG5IU150 · L3',
-    glyph: '↦',
-    dot: 'bg-orange-500',
-    bgClass: 'bg-ocaml-grid',
-    badgeBg: 'bg-orange-600',
-    activeIndicator: 'bg-orange-500',
-    accentPill: 'bg-orange-500/12 text-orange-700 dark:text-orange-300 border-orange-500/25',
-    pageTitle: 'Prog. Fonctionnelle OCaml L3 · XLG5IU150 — Révisions Nantes Université',
-    icon: Code2,
-  },
   asd3: {
     short: 'ASD 3',
     title: 'Algo & Struct. Données',
@@ -187,33 +121,21 @@ const SUBJECT_META: Record<
   },
 };
 
-const SUBJECT_ORDER: SubjectId[] = ['bd3', 'pf', 'asd3', 'gl'];
+const SUBJECT_ORDER: SubjectId[] = ['asd3', 'gl'];
 
 function getInitialSubject(): SubjectId {
   if (typeof window !== 'undefined') {
     const h = window.location.hash.toLowerCase();
     if (h.includes('gl') || h.includes('cel') || h.includes('patron')) return 'gl';
     if (h.includes('asd3') || h.includes('algo')) return 'asd3';
-    if (h.includes('pf') || h.includes('ocaml')) return 'pf';
-    if (h.includes('bd3') || h.includes('bdd')) return 'bd3';
   }
-  return 'bd3';
+  return 'asd3';
 }
 
 export function App() {
   const { darkMode, toggleDarkMode } = useTheme();
   const [subject, setSubject] = useState<SubjectId>(getInitialSubject);
   const [section, setSection] = useState<NavSection>('home');
-
-  // BD3 state
-  const [selectedBd3Module, setSelectedBd3Module] = useState<Bd3ModuleId>('b1');
-  const [bd3QuizMode, setBd3QuizMode] = useState<Bd3QuizMode>('hub');
-  const [bd3QuizFilter, setBd3QuizFilter] = useState<Bd3ModuleId | 'all'>('all');
-
-  // PF (OCaml) state
-  const [selectedPfModule, setSelectedPfModule] = useState<PfModuleId>('p1');
-  const [pfQuizMode, setPfQuizMode] = useState<PfQuizMode>('hub');
-  const [pfQuizFilter, setPfQuizFilter] = useState<PfModuleId | 'all'>('all');
 
   // ASD3 state
   const [selectedAsd3Module, setSelectedAsd3Module] = useState<Asd3ModuleId>('a1');
@@ -227,8 +149,6 @@ export function App() {
 
   // Drawers & overlays
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [bd3MemoOpen, setBd3MemoOpen] = useState(false);
-  const [pfMemoOpen, setPfMemoOpen] = useState(false);
   const [asd3MemoOpen, setAsd3MemoOpen] = useState(false);
   const [glMemoOpen, setGlMemoOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
@@ -236,17 +156,15 @@ export function App() {
   const meta = SUBJECT_META[subject];
   const navItems = NAV_BY_SUBJECT[subject];
   const activeNavEntry = navItems.find((n) => n.id === section) || navItems[0];
-  const showCalc = subject === 'bd3' || subject === 'asd3';
+  const showCalc = subject === 'asd3';
 
   useEffect(() => {
     document.title = meta.pageTitle;
   }, [meta.pageTitle]);
 
   const openActiveMemo = () => {
-    if (subject === 'bd3') setBd3MemoOpen(true);
-    else if (subject === 'pf') setPfMemoOpen(true);
-    else if (subject === 'asd3') setAsd3MemoOpen(true);
-    else if (subject === 'gl') setGlMemoOpen(true);
+    if (subject === 'asd3') setAsd3MemoOpen(true);
+    else setGlMemoOpen(true);
   };
 
   const activeMemoLabel = `Mémo ${meta.short}`;
@@ -258,12 +176,8 @@ export function App() {
     }
     setSubject(next);
     setSection('home');
-    setBd3QuizMode('hub');
-    setPfQuizMode('hub');
     setAsd3QuizMode('hub');
     setGlQuizMode('hub');
-    setBd3MemoOpen(false);
-    setPfMemoOpen(false);
     setAsd3MemoOpen(false);
     setGlMemoOpen(false);
     setMobileMenuOpen(false);
@@ -276,8 +190,6 @@ export function App() {
   const navigate = (next: NavSection) => {
     setSection(next);
     if (next === 'quiz') {
-      setBd3QuizMode('hub');
-      setPfQuizMode('hub');
       setAsd3QuizMode('hub');
       setGlQuizMode('hub');
     }
@@ -398,14 +310,14 @@ export function App() {
       {/* Desktop Studio Sidebar */}
       <aside className="hidden lg:flex lg:w-[272px] lg:shrink-0 lg:flex-col lg:justify-between border-r border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-[#0d0d10]/90 backdrop-blur-xl sticky top-0 h-screen p-4 overflow-y-auto">
         <div className="space-y-5">
-          {/* App Brand + 4 UE Switcher */}
+          {/* App Brand + 2 UE Switcher */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between px-1">
               <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-400">
                 L3 Info · Nantes
               </span>
               <span className="rounded-md bg-zinc-100 dark:bg-zinc-800/90 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-zinc-500 dark:text-zinc-400">
-                4 UE
+                2 UE
               </span>
             </div>
 
@@ -417,7 +329,7 @@ export function App() {
                   <button
                     key={id}
                     onClick={() => switchSubject(id)}
-                    className={`group flex items-center gap-2 rounded-xl border px-2.5 py-2 text-xs font-semibold transition cursor-pointer ${
+                    className={`group flex items-center justify-center gap-2 rounded-xl border px-2.5 py-2.5 text-xs font-semibold transition cursor-pointer ${
                       active
                         ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-950 shadow-xs'
                         : 'border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-900/60 text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700 hover:text-zinc-950 dark:hover:text-white'
@@ -574,7 +486,7 @@ export function App() {
                   <button
                     key={id}
                     onClick={() => switchSubject(id)}
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer ${
+                    className={`inline-flex flex-1 shrink-0 items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition cursor-pointer ${
                       active
                         ? 'border-zinc-900 bg-zinc-900 text-white dark:border-white dark:bg-white dark:text-zinc-950'
                         : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300'
@@ -587,126 +499,9 @@ export function App() {
               })}
             </div>
 
-            {/* UNIVERSAL PAR COEUR SECTION (all 4 subjects) */}
+            {/* UNIVERSAL PAR COEUR SECTION */}
             {section === 'par-coeur' && (
               <ParCoeurView subject={subject} onOpenMemo={openActiveMemo} />
-            )}
-
-            {/* BD3 VIEWS */}
-            {subject === 'bd3' && section !== 'par-coeur' && (
-              <>
-                {section === 'home' && (
-                  <Bd3HomeView
-                    onNavigate={navigate}
-                    onOpenModuleFiche={(id) => {
-                      setSelectedBd3Module(id);
-                      setSection('fiches');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onStartQuizMode={(mode, filter = 'all') => {
-                      setBd3QuizFilter(filter);
-                      setBd3QuizMode(mode);
-                      setSection('quiz');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onOpenMemo={() => setBd3MemoOpen(true)}
-                  />
-                )}
-                {section === 'fiches' && (
-                  <Bd3SheetsView
-                    selectedModule={selectedBd3Module}
-                    onSelectModule={setSelectedBd3Module}
-                    onStartModuleQuiz={(id) => {
-                      setBd3QuizFilter(id);
-                      setBd3QuizMode('qcm');
-                      setSection('quiz');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onOpenMemo={() => setBd3MemoOpen(true)}
-                    onToggleCalc={() => setCalcOpen((v) => !v)}
-                  />
-                )}
-                {section === 'exercices' && (
-                  <Bd3ExercisesView
-                    onOpenModuleFiche={(id) => {
-                      setSelectedBd3Module(id);
-                      setSection('fiches');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onOpenMemo={() => setBd3MemoOpen(true)}
-                    onToggleCalc={() => setCalcOpen((v) => !v)}
-                  />
-                )}
-                {section === 'flashcards' && (
-                  <Bd3FlashcardsView onOpenMemo={() => setBd3MemoOpen(true)} />
-                )}
-                {section === 'quiz' && (
-                  <Bd3QuizSuiteView
-                    mode={bd3QuizMode}
-                    initialModuleFilter={bd3QuizFilter}
-                    onChangeMode={setBd3QuizMode}
-                    onOpenMemo={() => setBd3MemoOpen(true)}
-                    onToggleCalc={() => setCalcOpen((v) => !v)}
-                  />
-                )}
-              </>
-            )}
-
-            {/* PF (OCaml) VIEWS */}
-            {subject === 'pf' && section !== 'par-coeur' && (
-              <>
-                {section === 'home' && (
-                  <PfHomeView
-                    onNavigate={navigate}
-                    onOpenModuleFiche={(id) => {
-                      setSelectedPfModule(id);
-                      setSection('fiches');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onStartQuizMode={(mode, filter = 'all') => {
-                      setPfQuizFilter(filter);
-                      setPfQuizMode(mode);
-                      setSection('quiz');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onOpenMemo={() => setPfMemoOpen(true)}
-                  />
-                )}
-                {section === 'fiches' && (
-                  <PfSheetsView
-                    selectedModule={selectedPfModule}
-                    onSelectModule={setSelectedPfModule}
-                    onStartModuleQuiz={(id) => {
-                      setPfQuizFilter(id);
-                      setPfQuizMode('qcm');
-                      setSection('quiz');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onOpenMemo={() => setPfMemoOpen(true)}
-                  />
-                )}
-                {section === 'exercices' && (
-                  <PfExercisesView
-                    onOpenModuleFiche={(id) => {
-                      setSelectedPfModule(id);
-                      setSection('fiches');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onOpenMemo={() => setPfMemoOpen(true)}
-                  />
-                )}
-                {section === 'flashcards' && (
-                  <PfFlashcardsView onOpenMemo={() => setPfMemoOpen(true)} />
-                )}
-                {section === 'quiz' && (
-                  <PfQuizSuiteView
-                    mode={pfQuizMode}
-                    initialModuleFilter={pfQuizFilter}
-                    onChangeMode={setPfQuizMode}
-                    onOpenMemo={() => setPfMemoOpen(true)}
-                  />
-                )}
-              </>
             )}
 
             {/* ASD3 VIEWS */}
@@ -829,8 +624,6 @@ export function App() {
         </main>
       </div>
 
-      <Bd3MemoDrawer open={bd3MemoOpen} onClose={() => setBd3MemoOpen(false)} />
-      <PfMemoDrawer open={pfMemoOpen} onClose={() => setPfMemoOpen(false)} />
       <Asd3MemoDrawer open={asd3MemoOpen} onClose={() => setAsd3MemoOpen(false)} />
       <GlMemoDrawer open={glMemoOpen} onClose={() => setGlMemoOpen(false)} />
       <MiniCalculator open={calcOpen && showCalc} onClose={() => setCalcOpen(false)} />

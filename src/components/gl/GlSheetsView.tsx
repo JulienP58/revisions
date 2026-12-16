@@ -51,12 +51,14 @@ const GL_TOC: Record<GlModuleId, { id: string; label: string }[]> = {
     { id: 'g5-composite', label: '01 · Composite' },
     { id: 'g5-decorateur', label: '02 · Décorateur' },
     { id: 'g5-facade-proxy', label: '03 · Façade & Proxy (RMI)' },
+    { id: 'g5-comparatif', label: '04 · Faux-Amis Structuraux' },
   ],
   g6: [
     { id: 'g6-state-template', label: '01 · État & Template Method' },
     { id: 'g6-strategy-null', label: '02 · Stratégie & Objet nul' },
     { id: 'g6-command-iterator', label: '03 · Commande & Itérateur' },
     { id: 'g6-dispatch', label: '04 · Double Dispatch' },
+    { id: 'g6-comparatif', label: '05 · Faux-Amis Comportementaux' },
   ],
   g7: [
     { id: 'g7-fondamentaux', label: '01 · Vieillissement, Dette & Legacy' },

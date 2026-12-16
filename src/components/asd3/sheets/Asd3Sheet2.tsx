@@ -362,5 +362,23 @@ Fonction AjoutRacine(A, X) -> ABR
         </div>
       }
     />
+
+    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 2 (ABR, Coupure & Propriétés)">
+      <ul className="list-disc pl-5 space-y-1">
+        <li>
+          <strong>Piège du test ABR :</strong> tester seulement <code>G.val ≤ x &lt; D.val</code> sur les fils directs
+          est FAUX ! Passer les bornes <code>(min, max)</code> globales ou vérifier le parcours symétrique (en prenant
+          garde aux doublons : <code>≤</code> à gauche, <code>&lt;</code> strict à droite).
+        </li>
+        <li>
+          <strong>Suppression d’un nœud à 2 fils :</strong> remplacer sa clé par le <strong>max du sous-arbre gauche</strong>{' '}
+          (ou min du droit), puis supprimer ce remplaçant (qui a au plus 1 fils).
+        </li>
+        <li>
+          <strong>Reconstruction unique :</strong> il faut obligatoirement <code>Symétrique</code> + (<code>Préfixe</code>{' '}
+          ou <code>Suffixe</code>) sur clés distinctes ; <code>Préfixe + Suffixe</code> seuls ne suffisent pas.
+        </li>
+      </ul>
+    </Callout>
   </div>
 );

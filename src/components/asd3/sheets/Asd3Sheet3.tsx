@@ -359,5 +359,24 @@ Fonction DROTG(A) -> Noeud
         </div>
       }
     />
+
+    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 3 (Arbres AVL)">
+      <ul className="list-disc pl-5 space-y-1">
+        <li>
+          <strong>Règle infaillible des 4 rotations (deseq = h(D) − h(G)) :</strong> mêmes signes = rotation simple (
+          <code>+2/+1 → ROTG</code>, <code>−2/−1 → ROTD</code>) ; signes opposés = double rotation (
+          <code>+2/−1 → DROTG</code>, <code>−2/+1 → DROTD</code>).
+        </li>
+        <li>
+          <strong>Insertion vs Suppression :</strong> au plus <strong>1</strong> rotation (simple ou double) après une
+          insertion (la hauteur initiale est rétablie) ; jusqu’à <strong>O(log n)</strong> rotations en remontant jusqu’à
+          la racine après une suppression (ne pas oublier les cas <code>+2/0 → ROTG</code> et <code>−2/0 → ROTD</code> !).
+        </li>
+        <li>
+          <strong>Preuve de hauteur h &lt; 2 log₂ n :</strong> poser <code>S(h) = S(h−1) + S(h−2) + 1</code>, minorer par{' '}
+          <code>S(h) ≥ 2 · S(h−2)</code>, puis dérouler jusqu’à la base pour obtenir <code>S(h) ≥ 2^(h/2)</code>.
+        </li>
+      </ul>
+    </Callout>
   </div>
 );

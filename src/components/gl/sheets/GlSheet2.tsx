@@ -404,5 +404,21 @@ assertThat(aComparable).isIn(Range.closed(1, 10));`}
         </div>
       }
     />
+
+    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 2 (Tests, JUnit 5 & Maven)">
+      <ul className="list-disc pl-5 space-y-1">
+        <li>
+          <strong>Anatomie :</strong> <code>TestCase</code> = Script + Data + Oracle ; structure{' '}
+          <strong>Given / When / Then</strong> ; <strong>flux unique</strong> (jamais de <code>if</code>/<code>for</code>/<code>while</code> dans un test).
+        </li>
+        <li>
+          <strong>3 propriétés :</strong> Isolation (indépendant de l’ordre), Reproductibilité, Atomicité. Tester les{' '}
+          <strong>comportements</strong> (pas 1 test = 1 méthode).
+        </li>
+        <li>
+          <strong>Maven :</strong> Surefire (`test`, `*Test.java`, ignore `*Abstract*`) vs Failsafe (`integration-test`, `*IT.java`, `*ITCase.java`).
+        </li>
+      </ul>
+    </Callout>
   </div>
 );

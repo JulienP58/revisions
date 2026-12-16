@@ -431,5 +431,19 @@ public static void foo(String name, int start, int end) {
         </div>
       }
     />
+
+    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 1 (Coding Techniques, Null & Logs)">
+      <ul className="list-disc pl-5 space-y-1">
+        <li>
+          <strong>Assertions vs Guards :</strong> <code>assert</code> = méthodes privées / invariants (désactivé par défaut sans <code>-ea</code>, lève <code>AssertionError</code>) · Guard = API publiques (<code>Objects.requireNonNull</code>, <code>Validate.inclusiveBetween</code>, lève <code>IllegalArgumentException</code> / <code>NullPointerException</code>).
+        </li>
+        <li>
+          <strong>Pièges <code>null</code> :</strong> écrire <code>"constante".equals(str)</code> ou <code>Objects.equals</code> ; utiliser <code>Optional.ofNullable(t)</code> (jamais <code>Optional.of(null)</code>) ; JSpecify (<code>@Nullable</code> / <code>@NotNull</code>) pour l’analyse statique.
+        </li>
+        <li>
+          <strong>Hiérarchies de logs :</strong> JDK = <code>SEVERE &gt; WARNING &gt; INFO &gt; CONFIG &gt; FINE &gt; FINER &gt; FINEST</code> · Log4j = <code>FATAL &gt; ERROR &gt; WARN &gt; INFO &gt; DEBUG &gt; TRACE</code>.
+        </li>
+      </ul>
+    </Callout>
   </div>
 );

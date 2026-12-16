@@ -465,5 +465,21 @@ export const GlSheet7: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         </p>
       }
     />
+
+    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 7 (Évolution, Lehman & ISO 14764)">
+      <ul className="list-disc pl-5 space-y-1">
+        <li>
+          <strong>Chiffres clés à savoir par cœur :</strong> Perfective <strong>50–55 %</strong> · Adaptative{' '}
+          <strong>20–25 %</strong> · Corrective <strong>~20 %</strong> · Préventive <strong>~5 %</strong> · Lecture/compréhension du code : <strong>40–60 %</strong> du temps.
+        </li>
+        <li>
+          <strong>8 Lois de Lehman :</strong> s’appliquent aux systèmes de <strong>type E</strong> ; l’étude Open Source 2009 confirme les <strong>4 premières lois</strong> uniquement (pas 5–8).
+        </li>
+        <li>
+          <strong>Réingénierie :</strong> Rétro-ingénierie (ex. Eclipse MoDisco) + Ingénierie directe.{' '}
+          <strong>ISO/IEC 14764 :</strong> 1. Mise en place → 2. Analyse (TDD) → 3. Mise en œuvre (+ non-régression) → 4. Revue/Acceptation → 5. Migration → 6. Retrait.
+        </li>
+      </ul>
+    </Callout>
   </div>
 );

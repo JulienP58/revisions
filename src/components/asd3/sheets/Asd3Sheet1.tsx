@@ -467,5 +467,22 @@ export const Asd3Sheet1: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
         </div>
       }
     />
+
+    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 1 (Complexité, Dénombrement & Arbres)">
+      <ul className="list-disc pl-5 space-y-1">
+        <li>
+          <strong>Tri par dénombrement (Θ(n + max)) :</strong> il ne contredit pas <code>Ω(n log n)</code> car il ne
+          procède pas par comparaisons d’éléments — mais attention si <code>max</code> est gigantesque (ex. <code>max = n²</code>) !
+        </li>
+        <li>
+          <strong>Hauteurs en 1 passe (Θ(n)) :</strong> toujours remonter <code>h = 1 + max(hG, hD)</code> en parcours
+          <strong>suffixe</strong> (avec <code>h(VIDE) = −1</code> et <code>h(feuille) = 0</code>), jamais d’appels imbriqués à une fonction <code>Hauteur()</code> !
+        </li>
+        <li>
+          <strong>Préfixe itératif par pile :</strong> empiler les fils de <strong>droite à gauche</strong> pour les
+          dépiler de gauche à droite.
+        </li>
+      </ul>
+    </Callout>
   </div>
 );

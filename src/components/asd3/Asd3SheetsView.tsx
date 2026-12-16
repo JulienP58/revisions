@@ -47,11 +47,13 @@ const ASD3_TOC: Record<Asd3ModuleId, { id: string; label: string }[]> = {
     { id: 'a4-hh', label: '03 · Havel-Hakimi' },
   ],
   a5: [
-    { id: 'a5-gloutons', label: '01 · Intervalles, ACM & Stations' },
-    { id: 'a5-huffman', label: '02 · Huffman & Canonique' },
+    { id: 'a5-gloutons', label: '01 · Intervalles & Stations' },
+    { id: 'a5-acm', label: '02 · ACM : Kruskal vs Prim' },
+    { id: 'a5-huffman', label: '03 · Huffman & Canonique' },
   ],
   a6: [
     { id: 'a6-rec', label: '01 · PLSSC : 2^n vs O(n²)' },
+    { id: 'a6-bottomup', label: '02 · Bottom-Up & Reconstruction' },
   ],
 };
 

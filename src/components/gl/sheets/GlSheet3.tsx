@@ -398,5 +398,20 @@ export const GlSheet3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         </p>
       }
     />
+
+    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 3 (Refactorings & 6 Familles de Smells)">
+      <ul className="list-disc pl-5 space-y-1">
+        <li>
+          <strong>Refactoring :</strong> préserve le comportement visible (y compris les bugs existants), composable, exige des tests verts avant et après.
+        </li>
+        <li>
+          <strong>4 grands couples Smell → Principe violé :</strong> Chaîne de messages → <strong>Loi de Déméter</strong> · Généralité spéculative → <strong>YAGNI</strong> · Refused Bequest → <strong>LSP</strong> · Méthodes utilitaires (`static` sans `this`) → <strong>SRP</strong>.
+        </li>
+        <li>
+          <strong>Middle Man :</strong> classe qui ne fait que déléguer = smell, sauf 2 exceptions légitimes :{' '}
+          <strong>Façade</strong> et <strong>Médiateur</strong>.
+        </li>
+      </ul>
+    </Callout>
   </div>
 );

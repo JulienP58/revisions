@@ -681,5 +681,19 @@ public final class ImmutableInt implements Immutable<Integer> {
         </div>
       }
     />
+
+    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 4 (Création, Immuabilité & UML)">
+      <ul className="list-disc pl-5 space-y-1">
+        <li>
+          <strong>Création :</strong> Factory Method = 1 produit via sous-classe · Abstract Factory = famille cohérente (facile de changer de famille, dur d’ajouter un nouveau produit) · Singleton Holder = lazy + thread-safe (Scala <code>object</code>, Ruby <code>include Singleton</code>, Groovy <code>@Singleton</code>) · Flyweight = état intrinsèque immuable partagé, extrinsèque en paramètre.
+        </li>
+        <li>
+          <strong>4 règles d’une classe immuable Java :</strong> classe <code>final</code> + champs <code>private final</code> + zéro setter + <strong>copie défensive</strong> à l’entrée/sortie sur tout champ mutable (<code>List.copyOf</code>). Attention : ne jamais mettre un objet mutable comme clé de <code>HashMap</code> !
+        </li>
+        <li>
+          <strong>UML → Java :</strong> <code>-</code> privé, <code>+</code> public, <code>#</code> protected, <code>~</code> package · <code>{'{unique, unordered}'}</code> = <code>Set</code> · <code>{'{nonunique, ordered}'}</code> = <code>List</code>.
+        </li>
+      </ul>
+    </Callout>
   </div>
 );
