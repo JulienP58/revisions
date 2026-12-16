@@ -100,6 +100,80 @@ export const Asd3HomeView: React.FC<Asd3HomeViewProps> = ({
         </div>
       </section>
 
+      {/* L'Essentiel 80/20 pour l'examen ASD 3 */}
+      <section className="studio-card rounded-2xl p-5 sm:p-6 border-sky-500/25 space-y-4">
+        <div>
+          <span className="inline-flex items-center gap-1.5 rounded-md bg-sky-500/12 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-sky-700 dark:text-sky-300">
+            L’Essentiel 80 / 20 · Priorité Examen
+          </span>
+          <h2 className="mt-1 text-base sm:text-lg font-bold text-zinc-950 dark:text-white">
+            Les 5 réflexes qui font la différence en ASD 3
+          </h2>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            Les 5 patrons d’algorithmes qui retombent quasiment à chaque sujet d’examen.
+          </p>
+        </div>
+
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          {[
+            {
+              num: '1',
+              title: '1 passe suffixe Θ(n)',
+              desc: 'Ne jamais rappeler Hauteur() dans une récursion (O(n²)) : remonter h = 1 + max(hG, hD) avec h(VIDE) = −1.',
+              action: () => onOpenModuleFiche('a1'),
+              cta: 'Chap. 1',
+            },
+            {
+              num: '2',
+              title: 'ABR & Bornes globales',
+              desc: 'Invariant max(SAG) ≤ r < min(SAD) : tester par intervalle ]min, max], supprimer 2 fils par max(SAG).',
+              action: () => onOpenModuleFiche('a2'),
+              cta: 'Chap. 2',
+            },
+            {
+              num: '3',
+              title: '4 Rotations AVL O(1)',
+              desc: 'bal = h(D)−h(G). Mêmes signes = simple (ROTG/ROTD) ; opposés = double (DROTG/DROTD). Maj fils AVANT racine !',
+              action: () => onOpenModuleFiche('a3'),
+              cta: 'Chap. 3',
+            },
+            {
+              num: '4',
+              title: 'Graphes, BFS & DAG',
+              desc: 'd⁻(v) : Θ(n) matrice vs Θ(n+m) listes. BFS = marquer à l’enfilement. DAG : s.noir (inclus) ≠ s.VoitRouge (exclu).',
+              action: () => onOpenModuleFiche('a4'),
+              cta: 'Chap. 4',
+            },
+            {
+              num: '5',
+              title: 'Huffman & PLSSC',
+              desc: 'Huffman : coût = somme des nœuds internes, O(n log n). PLSSC : L[i] de droite à gauche (O(n²)), répondre max(L).',
+              action: () => onOpenModuleFiche('a6'),
+              cta: 'Chap. 5–6',
+            },
+          ].map((item) => (
+            <button
+              key={item.num}
+              onClick={item.action}
+              className="flex flex-col justify-between rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/75 dark:bg-zinc-950/50 p-3.5 text-left hover:border-sky-400 transition cursor-pointer"
+            >
+              <div className="space-y-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-md bg-sky-600 font-mono text-[10px] font-bold text-white">
+                    {item.num}
+                  </span>
+                  <h3 className="text-xs font-bold text-zinc-950 dark:text-white">{item.title}</h3>
+                </div>
+                <p className="text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">{item.desc}</p>
+              </div>
+              <span className="mt-2 font-mono text-[10px] font-bold text-sky-600 dark:text-sky-400">
+                Voir {item.cta} →
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
       {/* Par Coeur Formules Spotlight */}
       <button
         onClick={() => onNavigate('par-coeur')}

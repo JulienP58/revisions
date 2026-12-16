@@ -111,6 +111,88 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
         </div>
       </section>
 
+      {/* L'Essentiel 80/20 pour l'examen CEL */}
+      <section className="studio-card rounded-2xl p-5 sm:p-6 border-rose-500/25 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-rose-500/12 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-rose-700 dark:text-rose-300">
+              L’Essentiel 80 / 20 · Priorité Examen
+            </span>
+            <h2 className="mt-1 text-base sm:text-lg font-bold text-zinc-950 dark:text-white">
+              Les 5 points qui rapportent l’essentiel des points en CEL
+            </h2>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              Inutile de tout apprendre par cœur : maîtrise ces 5 bases et garde la Fiche A4 simplifiée pour le reste.
+            </p>
+          </div>
+          <button
+            onClick={onOpenCheatSheet}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-rose-700 transition cursor-pointer shrink-0"
+          >
+            <FileText className="h-3.5 w-3.5" /> Ouvrir la Fiche A4 simplifiée
+          </button>
+        </div>
+
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+          {[
+            {
+              num: '1',
+              title: 'Garde vs Assert',
+              desc: 'Public = garde qui throw (toujours actif). Privé = assert (désactivé sans -ea). @Nonnull = 0 effet runtime.',
+              action: () => onOpenModuleFiche('g1'),
+              cta: 'Chap. 1',
+            },
+            {
+              num: '2',
+              title: 'Classe immuable',
+              desc: 'final class + champs private final + garde constructeur + retourner new (jamais void) + copie défensive.',
+              action: () => onOpenModuleFiche('g4'),
+              cta: 'Chap. 4',
+            },
+            {
+              num: '3',
+              title: 'UML & Bidirectionnel',
+              desc: 'Getter/Setter > Naïve & Wrappers. Lien 0..1↔0..1 : unset des 2 côtés puis basicSet des 2 côtés.',
+              action: () => onOpenModuleFiche('g1'),
+              cta: 'Chap. 1',
+            },
+            {
+              num: '4',
+              title: 'Tests & Refactorings',
+              desc: 'TU = Isolation, Reproductibilité, Atomicité + le moins de code possible. Refactoring = même comportement (bugs inclus).',
+              action: () => onOpenModuleFiche('g3'),
+              cta: 'Chap. 2–3',
+            },
+            {
+              num: '5',
+              title: '4 Patrons à coder',
+              desc: 'Singleton Holder, Décorateur (Character), État (Thread) et Flyweight (valueOf). Le reste = reconnaître en QCM.',
+              action: () => onNavigate('exercices'),
+              cta: 'Annales',
+            },
+          ].map((item) => (
+            <button
+              key={item.num}
+              onClick={item.action}
+              className="flex flex-col justify-between rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/75 dark:bg-zinc-950/50 p-3.5 text-left hover:border-rose-400 transition cursor-pointer"
+            >
+              <div className="space-y-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-md bg-rose-600 font-mono text-[10px] font-bold text-white">
+                    {item.num}
+                  </span>
+                  <h3 className="text-xs font-bold text-zinc-950 dark:text-white">{item.title}</h3>
+                </div>
+                <p className="text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">{item.desc}</p>
+              </div>
+              <span className="mt-2 font-mono text-[10px] font-bold text-rose-600 dark:text-rose-400">
+                Voir {item.cta} →
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
       {/* Spotlight Bento: Special Design Patterns + Par Coeur */}
       <section className="grid gap-3.5 md:grid-cols-5">
         <button
@@ -128,8 +210,8 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
               Arène Spécial Design Patterns (23 GoF + QCM Officiel)
             </h2>
             <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-              44 questions ciblées (Scénario → Patron, Code &amp; JDK → Patron, UML &amp; Conséquences, Faux-Amis),{' '}
-              <strong>18 Duels 1v1</strong> (Décorateur vs Proxy, Stratégie vs État, Factory vs Abstract Factory…), un
+              {DESIGN_PATTERN_QUESTIONS.length} questions ciblées (dont le QCM officiel 23 GoF),{' '}
+              <strong>{DESIGN_PATTERN_DUELS.length} Duels 1v1</strong> (Décorateur vs Proxy, Stratégie vs État, Factory vs Abstract Factory…), un
               drill infini et le catalogue auto-testable.
             </p>
           </div>

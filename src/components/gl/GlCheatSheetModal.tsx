@@ -11,23 +11,23 @@ const Box: React.FC<{ title: string; badge?: string; children: React.ReactNode }
   badge,
   children,
 }) => (
-  <section className="rounded-lg border border-zinc-300 bg-white p-2.5 space-y-1.5 break-inside-avoid">
+  <section className="rounded-lg border border-zinc-300 bg-white p-3 space-y-2 break-inside-avoid">
     <div className="flex items-center justify-between gap-2 border-b border-zinc-200 pb-1">
-      <h3 className="text-[11px] font-extrabold uppercase tracking-wide text-zinc-900">{title}</h3>
+      <h3 className="text-[12px] font-extrabold tracking-tight text-zinc-950">{title}</h3>
       {badge && (
-        <span className="rounded bg-rose-100 px-1.5 py-0.5 font-mono text-[9px] font-bold text-rose-800">
+        <span className="rounded bg-rose-100 px-1.5 py-0.5 font-mono text-[9.5px] font-bold text-rose-800 shrink-0">
           {badge}
         </span>
       )}
     </div>
-    <div className="text-[10.5px] leading-[1.38] text-zinc-800 space-y-1">{children}</div>
+    <div className="text-[11px] leading-[1.45] text-zinc-800 space-y-1.5">{children}</div>
   </section>
 );
 
 const MiniCode: React.FC<{ title: string; code: string }> = ({ title, code }) => (
-  <div className="rounded border border-zinc-200 bg-zinc-50 p-1.5">
-    <div className="text-[9.5px] font-bold text-rose-700 mb-0.5">{title}</div>
-    <pre className="font-mono text-[9.3px] leading-[1.32] text-zinc-900 whitespace-pre-wrap">{code}</pre>
+  <div className="rounded-md border border-zinc-200 bg-zinc-50 p-2">
+    <div className="text-[10px] font-bold text-rose-700 mb-1">{title}</div>
+    <pre className="font-mono text-[10px] leading-[1.38] text-zinc-900 whitespace-pre-wrap">{code}</pre>
   </div>
 );
 
@@ -45,7 +45,7 @@ export const GlCheatSheetModal: React.FC<GlCheatSheetModalProps> = ({ open, onCl
 
   return (
     <div className="print-a4-overlay fixed inset-0 z-50 overflow-y-auto bg-zinc-950/75 backdrop-blur-xs">
-      {/* Sticky Toolbar (hidden on print) */}
+      {/* Toolbar (hidden on print) */}
       <div className="print-a4-toolbar sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 bg-zinc-900/95 px-4 sm:px-6 py-3 text-white shadow-lg">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-600">
@@ -53,10 +53,10 @@ export const GlCheatSheetModal: React.FC<GlCheatSheetModalProps> = ({ open, onCl
           </div>
           <div>
             <h2 className="text-sm font-bold leading-tight">
-              Fiche A4 Recto-Verso — Antisèche Examen CEL (100 % du programme + 5 annales)
+              Fiche A4 Essentielle (Recto-Verso) — Claire, Aérée &amp; 100 % Compréhensible
             </h2>
             <p className="text-[11px] text-zinc-400">
-              Prête à recopier à la main ou à imprimer / enregistrer en PDF (format A4 · 2 pages exactes)
+              Uniquement l’essentiel qui tombe aux examens (sans jargon inutile) · Prête à recopier ou imprimer en 2 pages A4
             </p>
           </div>
         </div>
@@ -66,7 +66,7 @@ export const GlCheatSheetModal: React.FC<GlCheatSheetModalProps> = ({ open, onCl
             className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 transition cursor-pointer"
           >
             <Printer className="h-3.5 w-3.5" />
-            Imprimer / PDF (A4 Recto-Verso)
+            Imprimer / PDF (A4)
           </button>
           <button
             onClick={onClose}
@@ -78,175 +78,164 @@ export const GlCheatSheetModal: React.FC<GlCheatSheetModalProps> = ({ open, onCl
         </div>
       </div>
 
-      {/* 2 A4 Pages Container */}
-      <div className="print-a4-pages mx-auto max-w-[920px] p-4 sm:p-6 space-y-6">
+      {/* 2 Clean, Breathable A4 Pages */}
+      <div className="print-a4-pages mx-auto max-w-[900px] p-4 sm:p-6 space-y-6">
         {/* ==================== PAGE 1 : RECTO ==================== */}
         <article className="a4-sheet rounded-xl bg-white p-5 sm:p-6 text-zinc-900 shadow-2xl space-y-3">
           <header className="flex items-center justify-between border-b-2 border-zinc-900 pb-1.5">
             <div>
               <h1 className="text-base font-black tracking-tight text-zinc-950">
-                CEL L3 · FICHE EXAMEN A4 — RECTO (1/2)
+                CEL L3 · L’ESSENTIEL À RETENIR — RECTO (1/2)
               </h1>
-              <p className="text-[10px] text-zinc-600">
-                SWEBOK · Coding Techniques · Immuabilité · Mapping UML→Java · Tests &amp; TDD · Refactorings · Smells · Évolution
+              <p className="text-[10.5px] text-zinc-600">
+                Gardes vs Assertions · Classe Immuable · UML → Java · Tests Unitaires · Refactorings &amp; Maintenance
               </p>
             </div>
             <span className="rounded bg-zinc-900 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
-              PAGE 1 · RECTO
+              RECTO
             </span>
           </header>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {/* LEFT COLUMN */}
-            <div className="space-y-2.5">
-              <Box title="1. SWEBOK & Coding Techniques" badge="Exam 25 · CC 23">
-                <p>
-                  <strong>Mise en œuvre (Implémentation)</strong> = phase ancienne limitée au codage ·{' '}
-                  <strong>Construction</strong> = activité moderne (conception + code + TU/TI + debug) ·{' '}
-                  <strong>Évolution</strong> = produire une nouvelle version depuis une version en prod (partage conception, tests, code, refactoring).
-                </p>
-                <ul className="list-disc pl-3.5 space-y-0.5">
+            <div className="space-y-3">
+              <Box title="1. Garde vs Assertion vs @Nonnull" badge="Très fréquent">
+                <p>Pour éviter les bugs et les valeurs <code>null</code>, on choisit selon la visibilité :</p>
+                <ul className="list-disc pl-4 space-y-1">
                   <li>
-                    <strong>Garde (Défensif)</strong> : méthode <code>public</code>, toujours actif en prod, lève{' '}
-                    <code>IllegalArgumentException</code> / <code>NullPointerException</code> (client peut rattraper).
+                    <strong>Garde (programmation défensive)</strong> → dans une méthode <code>public</code>. On ne contrôle pas
+                    qui nous appelle, donc on vérifie toujours et on lève une exception (<code>IllegalArgumentException</code>{' '}
+                    ou <code>NullPointerException</code>). <strong>Toujours active en prod.</strong>
                   </li>
                   <li>
-                    <strong>Assertion (Assertif)</strong> : méthode <code>private</code> (« fail fast », empêche l’impossible),{' '}
-                    <strong>désactivé sans <code>-ea</code></strong>, lève <code>AssertionError</code>.
+                    <strong>Assertion (<code>assert ...</code>)</strong> → dans une méthode <code>private</code>. Sert à vérifier
+                    une condition qui ne devrait <em>jamais</em> être fausse (bug interne, « fail fast »).{' '}
+                    <strong>Désactivée par défaut sans <code>-ea</code></strong>, lève <code>AssertionError</code>.
                   </li>
                   <li>
-                    <strong><code>@Nonnull</code> / <code>@Nullable</code></strong> : analyse statique &amp; IDE uniquement (
-                    <strong>0 impact runtime</strong>).
-                  </li>
-                  <li>
-                    <strong>Anti-NPE</strong> : <code>"const".equals(s)</code> · <code>Objects.equals</code> ·{' '}
-                    <code>Optional.ofNullable(x)</code> (jamais <code>of(null)</code>).
-                  </li>
-                  <li>
-                    <strong>Logs JDK</strong> : <code>SEVERE &gt; WARNING &gt; INFO &gt; CONFIG &gt; FINE &gt; FINER &gt; FINEST</code>.{' '}
-                    <strong>Log4j</strong> : <code>FATAL &gt; ERROR &gt; WARN &gt; INFO &gt; DEBUG &gt; TRACE</code>.
+                    <strong><code>@Nonnull</code></strong> → aide l’IDE à prévenir les erreurs avant lancement, mais{' '}
+                    <strong>n’a AUCUN effet à l’exécution</strong> !
                   </li>
                 </ul>
               </Box>
 
-              <Box title="2. Classes Immuables vs Muables" badge="CC 24 · CC 25">
-                <ul className="list-disc pl-3.5 space-y-0.5">
-                  <li>
-                    <strong>4 règles classe immuable</strong> : (1) <code>public final class</code> (pas d’héritage mutable),
-                    (2) champs intrinsèques <code>private final</code>, (3) aucun mutateur (méthodes retournent{' '}
-                    <code>new ...</code>, jamais <code>void</code>), (4) <strong>copie défensive</strong> (<code>List.copyOf</code>)
-                    à l’entrée &amp; sortie de tout champ mutable + garde anti-<code>null</code>.
-                  </li>
-                  <li>
-                    <strong>Immuable</strong> (<code>String</code>, <code>Integer</code>, <code>URL</code>, <code>File</code>) :{' '}
-                    <strong>thread-safe</strong>, sûrs comme <strong>clés de <code>Map</code></strong>, + d’allocations (compensable par Flyweight).
-                  </li>
-                  <li>
-                    <strong>Muable</strong> (<code>StringBuilder</code>, <code>ArrayList</code>) : modifié sur place, - de RAM,{' '}
-                    <strong>interdit comme clé de <code>Map</code></strong>.
-                  </li>
-                  <li>
-                    <strong>Overflow entiers</strong> : <code>Math.addExact</code> / <code>subtractExact</code> / <code>multiplyExact</code>.
-                  </li>
-                </ul>
+              <Box title="2. Comment écrire une classe immuable" badge="Tombé 2 fois">
+                <p>Un objet <strong>immuable</strong> (comme <code>String</code>) ne peut plus changer après sa création (sûr en multithread et comme clé de <code>Map</code>) :</p>
+                <ol className="list-decimal pl-4 space-y-0.5">
+                  <li>Déclarer la classe <strong><code>final</code></strong> (interdit une sous-classe modifiable).</li>
+                  <li>Mettre tous les champs en <strong><code>private final</code></strong>.</li>
+                  <li>Vérifier les paramètres dans le constructeur avec une <strong>garde</strong> (pas de <code>null</code>) et copier toute <code>List</code> reçue (<code>List.copyOf</code>).</li>
+                  <li>Aucune méthode <code>void</code> qui modifie l’objet : on retourne une <strong>nouvelle instance</strong> !</li>
+                </ol>
+                <MiniCode
+                  title="Exemple type : ImmutableRGB"
+                  code={`public final class ImmutableRGB {
+  private final short r, g, b;
+  private final String name;
+  public ImmutableRGB(short r, short g, short b, String name) {
+    if (name == null || r < 0 || r > 255) throw new IllegalArgumentException();
+    this.r = r; this.g = g; this.b = b; this.name = name;
+  }
+  public ImmutableRGB invert() { // retourne un NOUVEL objet !
+    return new ImmutableRGB((short)(255-r), (short)(255-g), (short)(255-b), "Inv");
+  }
+}`}
+                />
               </Box>
 
-              <Box title="3. Mapping UML → Java & Bidirectionnel" badge="CC 24 · Exam 25">
+              <Box title="3. Traduire UML → Java (Attributs & Liens)" badge="CC 24 · Exam 25">
                 <p>
-                  <strong>Limites UML</strong> : syntaxe unique multi-contextes (confusion) + <strong>pas de sémantique unique</strong>{' '}
-                  ⇒ besoin d’une <strong>stratégie d’implémentation</strong> (règles de traduction + table de types).
+                  <strong>Pourquoi une « stratégie d’implémentation » ?</strong> Car UML a une syntaxe unique mais{' '}
+                  <strong>pas de sémantique unique</strong> : il faut fixer des règles pour traduire en Java.
                 </p>
                 <p>
-                  <strong>3 stratégies d’attributs :</strong> (1) <em>Naïve</em> (champ public, casse encapsulation) · (2){' '}
-                  <strong><em>Getter/Setter</em></strong> (respecte encapsulation + lecture seule/dérivé vs naïve ; moins de RAM/objets vs wrappers) · (3){' '}
-                  <em>Classes-Enveloppes (Wrappers)</em> (logique isolée ex. <code>NameWrapper</code>, mais prolifération d’objets).
-                </p>
-                <p>
-                  <strong>UML → JCF :</strong> <code>{'{nonunique, unordered}'}</code>→<code>Collection</code> ·{' '}
-                  <code>{'{nonunique, ordered}'}</code>→<code>List</code> · <code>{'{unique, unordered}'}</code>→<code>Set</code> ·{' '}
-                  <code>{'{unique, ordered}'}</code>→<code>LinkedHashSet</code>/<code>SortedSet</code>.
+                  <strong>3 façons de coder un attribut :</strong> (1) <em>Naïve</em> = champ public (casse l’encapsulation) ·{' '}
+                  (2) <strong><em>Getter/Setter</em></strong> = protège l’encapsulation + permet lecture seule (mieux que naïve)
+                  et utilise moins de mémoire/objets (mieux que Wrappers) · (3) <em>Wrapper</em> = 1 classe dédiée par attribut
+                  (ex. <code>NameWrapper</code>).
                 </p>
                 <MiniCode
-                  title="Association bidirectionnelle [0..1]—[0..1] (Task ↔ Event)"
+                  title="Association bidirectionnelle 0..1 ↔ 0..1 (4 lignes)"
                   code={`public void setTask(Task t) {
-  this.unsetTask();          // 1. détache ancien côté Event
-  t.unsetEvent();            // 2. détache ancien côté Task
-  t.basicSetEvent(this);     // 3. lie Task sans récursion
-  this.basicSetTask(t);      // 4. lie Event
+  this.unsetTask();      // 1. coupe mon ancien lien
+  t.unsetEvent();        // 2. coupe l'ancien lien en face
+  t.basicSetEvent(this); // 3. relie en face (sans boucle infinie)
+  this.basicSetTask(t);  // 4. me relie à t
 }`}
                 />
               </Box>
             </div>
 
             {/* RIGHT COLUMN */}
-            <div className="space-y-2.5">
-              <Box title="4. Tests Unitaires, TDD, JUnit 5 & Maven" badge="Exam 25">
-                <ul className="list-disc pl-3.5 space-y-0.5">
+            <div className="space-y-3">
+              <Box title="4. Tests Unitaires (JUnit 5), TDD & Maven" badge="Exam 25">
+                <ul className="list-disc pl-4 space-y-1">
                   <li>
-                    <strong>Unité</strong> = plus petite partie testable · <code>TestCase</code> = <code>Data + Script + Oracle</code>.
+                    <strong>Unité</strong> = la <strong>plus petite partie testable</strong> d’un logiciel (1 méthode ou 1 classe).
                   </li>
                   <li>
-                    <strong>3 propriétés (IRA)</strong> : <strong>Isolation</strong> (indépendant de l’ordre),{' '}
-                    <strong>Reproductibilité</strong> (même résultat à code constant), <strong>Atomicité</strong> (passe ou échoue totalement).
+                    <strong>3 qualités d’un bon test (IRA) :</strong>
+                    <br />• <strong>Isolation</strong> : ne dépend pas des autres tests ni de l’ordre.
+                    <br />• <strong>Reproductibilité</strong> : donne toujours le même résultat.
+                    <br />• <strong>Atomicité</strong> : réussit ou échoue complètement (pas à moitié).
                   </li>
                   <li>
-                    <strong>Portée minimale</strong> : exécuter <strong>le MOINS de code possible</strong> (localisation immédiate du bug).
-                    Flux unique (<strong>jamais <code>if/for/while</code></strong>), structure <strong>Given / When / Then</strong>, tester des{' '}
-                    <strong>comportements</strong>.
+                    <strong>Exécuter le MOINS de code possible :</strong> si le test échoue, on trouve immédiatement d’où vient le bug !
                   </li>
                   <li>
-                    <strong>TDD</strong> : <code>Red → Green (YAGNI) → Refactor</code> · Legacy code : tests de caractérisation d’abord.
+                    <strong>Règles d’écriture :</strong> structure <strong>Given / When / Then</strong>, jamais de{' '}
+                    <code>if</code> ou de boucle <code>for</code> dans un test ; utiliser <code>@ParameterizedTest</code> +{' '}
+                    <code>@ValueSource</code> pour tester plusieurs entrées.
                   </li>
                   <li>
-                    <strong>JUnit 5</strong> : <code>@BeforeEach</code>/<code>@AfterEach</code> (par test) vs <code>@BeforeAll</code>/<code>@AfterAll</code>{' '}
-                    (<code>static</code>, 1 fois) ; <code>@ParameterizedTest</code> + <code>@ValueSource</code> / <code>@MethodSource</code>.
+                    <strong>TDD :</strong> <code>Red</code> (écrire un test qui échoue) → <code>Green</code> (coder juste ce qu’il faut) →{' '}
+                    <code>Refactor</code> (nettoyer).
                   </li>
                   <li>
-                    <strong>Maven</strong> : <strong>Surefire</strong> (phase <code>test</code>, <code>*Test.java</code>, ignore{' '}
-                    <code>*Abstract*</code>) vs <strong>Failsafe</strong> (<code>integration-test</code>, <code>*IT.java</code>).
+                    <strong>Maven :</strong> <strong>Surefire</strong> lance les tests unitaires (<code>*Test.java</code>) ·{' '}
+                    <strong>Failsafe</strong> lance les tests d’intégration (<code>*IT.java</code>).
                   </li>
                 </ul>
               </Box>
 
-              <Box title="5. Refactorings & Code Smells" badge="CC 24 · Exam 24/25">
-                <ul className="list-disc pl-3.5 space-y-0.5">
+              <Box title="5. Refactorings & Code Smells" badge="CC 24 · Exam 25">
+                <p>
+                  <strong>C’est quoi ?</strong> Réorganiser le code interne pour le rendre plus propre{' '}
+                  <strong>sans changer ce que fait le programme</strong> (même les bugs existants restent !). On garde des
+                  tests verts avant et après.
+                </p>
+                <ul className="list-disc pl-4 space-y-1">
                   <li>
-                    <strong>Opération</strong> (transformation élémentaire préservant le comportement, <em>bugs inclus</em>) vs{' '}
-                    <strong>Activité</strong> (processus). <strong>3 origines</strong> : maintenance/évolution, applis, frameworks.
+                    <strong>Opération</strong> (1 transformation précise) vs <strong>Activité</strong> (la démarche globale).
                   </li>
                   <li>
-                    <strong>Catalogue de base</strong> : Classes (<code>Add, Remove, Rename</code>) · Attributs (
+                    <strong>Opérations de base :</strong> Classes (<code>Add, Remove, Rename</code>) · Attributs (
                     <code>+ Move, PullUp, PushDown</code>) · Méthodes (<code>+ Changement de signature</code>).
                   </li>
                   <li>
-                    <strong>3 préconditions <code>Push Down Field</code> (CC 24)</strong> : (1) champ non <code>private</code> · (2) non
-                    référencé dans méthodes de <code>C</code> · (3) non référencé sur instances de <code>C</code>.
+                    <strong><code>Push Down Field</code> (descendre un champ d’une mère <code>C</code> vers ses filles) — 3 conditions :</strong>{' '}
+                    (1) pas <code>private</code>, (2) pas utilisé dans les méthodes de <code>C</code>, (3) pas utilisé sur des instances de <code>C</code>.
                   </li>
                   <li>
-                    <strong>Couples Smell → Principe</strong> : Chaîne de messages (<code>a.b().c()</code>) → <strong>Loi de Déméter</strong> ·
-                    Généralité spéculative → <strong>YAGNI</strong> · Héritage refusé (<em>Refused Bequest</em>) → <strong>LSP</strong> ·
-                    Méthodes utilitaires (<code>static</code> sans <code>this</code>) → <strong>SRP</strong> · <em>Middle Man</em> légitime ={' '}
-                    <strong>Façade &amp; Médiateur</strong>.
+                    <strong>4 Smells (mauvaises odeurs) à connaître :</strong>
+                    <br />• <em>Chaîne de messages</em> (<code>a.b().c()</code>) → viole la <strong>loi de Déméter</strong>.
+                    <br />• <em>Généralité spéculative</em> (code « au cas où ») → viole <strong>YAGNI</strong>.
+                    <br />• <em>Héritage refusé</em> (fille qui n’est pas une vraie mère) → viole <strong>LSP</strong>.
+                    <br />• <em>Middle Man</em> (classe qui ne fait que déléguer) → sauf <strong>Façade</strong> et <strong>Médiateur</strong>.
                   </li>
                 </ul>
               </Box>
 
-              <Box title="6. Évolution Logicielle, Lehman & ISO 14764" badge="Chap. 7">
-                <ul className="list-disc pl-3.5 space-y-0.5">
+              <Box title="6. Vocabulaire SWEBOK & Maintenance" badge="Repères">
+                <ul className="list-disc pl-4 space-y-0.5">
                   <li>
-                    <strong>4 Maintenances (%)</strong> : <strong>Perfective 50–55 %</strong> (nouvelles fonctions/perfs) ·{' '}
-                    <strong>Adaptative 20–25 %</strong> (OS/env) · <strong>Corrective 20 %</strong> (bugs) ·{' '}
-                    <strong>Préventive 5 %</strong> (dette/refactoring).
+                    <strong>Mise en œuvre</strong> (ancien : juste coder) ≠ <strong>Construction</strong> (moderne : conception + code + tests + debug) ≠{' '}
+                    <strong>Évolution</strong> (produire une nouvelle version depuis une version déjà en service).
                   </li>
                   <li>
-                    <strong>8 Lois de Lehman (systèmes E)</strong> : 1. Changement continu · 2. Complexité croissante ·
-                    3. Autorégulation · 4. Stabilité organisationnelle · 5. Conservation familiarité · 6. Croissance continue ·
-                    7. Qualité déclinante · 8. Système à rétroaction.
-                  </li>
-                  <li>
-                    <strong>Réingénierie</strong> = Rétro-ingénierie (code → modèle) + Restructuration + Ingénierie directe (modèle → code).
-                    Outil : <strong>MoDisco</strong>. <strong>ISO/IEC 14764</strong> : 6 phases (Initialisation, Analyse, Modification,
-                    Revue/Acceptation, Migration, Retrait).
+                    <strong>4 types de maintenance :</strong> <strong>Perfective ~50 %</strong> (nouvelles fonctions),{' '}
+                    <strong>Adaptative ~25 %</strong> (nouvel OS/env), <strong>Corrective ~20 %</strong> (bugs),{' '}
+                    <strong>Préventive ~5 %</strong> (refactoring).
                   </li>
                 </ul>
               </Box>
@@ -259,136 +248,106 @@ export const GlCheatSheetModal: React.FC<GlCheatSheetModalProps> = ({ open, onCl
           <header className="flex items-center justify-between border-b-2 border-zinc-900 pb-1.5">
             <div>
               <h1 className="text-base font-black tracking-tight text-zinc-950">
-                CEL L3 · FICHE EXAMEN A4 — VERSO (2/2)
+                CEL L3 · DESIGN PATTERNS (L’ESSENTIEL) — VERSO (2/2)
               </h1>
-              <p className="text-[10px] text-zinc-600">
-                Design Patterns : 4 Squelettes Java Tier 1 · 4 Duels Faux-Amis · Catalogue complet des 23 Patrons GoF + Objet nul &amp; Double Dispatch
+              <p className="text-[10.5px] text-zinc-600">
+                Les 4 patrons à savoir coder + Comment reconnaître tous les autres sans les confondre
               </p>
             </div>
             <span className="rounded bg-rose-600 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
-              PAGE 2 · VERSO
+              VERSO
             </span>
           </header>
 
-          {/* Top: 4 Tier-1 Code Skeletons */}
-          <Box title="1. Les 4 Squelettes Java Tier 1 (tombés en code aux annales 2023–2026)" badge="À savoir coder">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {/* 1. The 4 patterns you actually code */}
+          <Box title="1. Les 4 Patrons à savoir CODER (tombés aux annales 2023–2026)" badge="Gros points !">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <MiniCode
-                title="Singleton (Holder paresseux & thread-safe — CC 24)"
+                title="A. Singleton — 1 seule instance partagée (Holder)"
                 code={`public class System {
-  private System() {}
-  public static System getInstance() { return Holder.I; }
+  private System() {} // interdit "new System()" dehors
+  public static System getInstance() {
+    return Holder.INSTANCE; // créé au 1er appel, thread-safe
+  }
   private static class Holder {
-    static final System I = new System();
+    static final System INSTANCE = new System();
   }
 }`}
               />
               <MiniCode
-                title="Décorateur (Character + Shield ×3 — CC 23 & CC 25)"
+                title="B. Décorateur — Ajouter un bonus sans toucher la classe"
                 code={`public interface Character { int defend(); int attack(); }
+
 public class ShieldDecorator implements Character {
-  private final Character c;
+  private final Character c; // l'objet qu'on enveloppe
   public ShieldDecorator(Character c) { this.c = c; }
-  public int defend() { return c.defend() * 3; }
-  public int attack() { return c.attack(); }
+  public int defend() { return c.defend() * 3; } // modifié !
+  public int attack() { return c.attack(); }     // délégué
 }`}
               />
               <MiniCode
-                title="État (ThreadState default throws — Exam 25)"
+                title="C. État (State) — 1 classe par état (fini les gros if !)"
                 code={`public interface ThreadState {
+  // Par défaut, toute action interdite lève une exception :
   default void run() { throw new IllegalStateException(); }
+  default void sleep() { throw new IllegalStateException(); }
 }
 public class Ready implements ThreadState {
   private final Thread t;
-  public void run() { t.setStateRunning(); }
+  public void run() { t.setStateRunning(); } // transition !
 }`}
               />
               <MiniCode
-                title="Poids mouche / Flyweight + valueOf (TD ImmutableInt)"
+                title="D. Poids mouche (Flyweight) — Cache d’objets en RAM"
                 code={`public final class ImmutableInt {
   private static final ImmutableInt[] CACHE = new ImmutableInt[256];
-  private final int val;
-  private ImmutableInt(int v) { this.val = v; }
+  private final int value;
+  private ImmutableInt(int v) { this.value = v; }
   public static ImmutableInt valueOf(int v) {
     return (v >= 0 && v < 256) ? CACHE[v] : new ImmutableInt(v);
   }
 }`}
               />
             </div>
-            <p className="pt-0.5 text-[10px]">
-              <strong>Double Dispatch (<code>Money</code>) :</strong> Java = simple dispatch ⇒ 2 appels polymorphes inversant receveur/argument :{' '}
-              <code>m1.add(m2)</code> appelle <code>m2.addSingleMoney(this)</code>.{' '}
-              <strong>Réutilisable dans un patron (Exam 25) :</strong> la <strong>connaissance / stratégie de conception</strong> (pas du code copier-coller).
+            <p className="text-[10.5px] pt-0.5">
+              <strong>Question d’examen classique :</strong> Qu’est-ce qu’on réutilise dans un Design Pattern ?{' '}
+              <strong>L’expérience et la stratégie de conception</strong> (pas un fichier de code copier-coller !).
             </p>
           </Box>
 
-          {/* Middle: 4 Faux-Amis Duels */}
-          <Box title="2. Tableau anti-pièges — Distinguer les Faux-Amis en examen" badge="Ultra-fréquent">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[10px]">
-              <div className="rounded border border-zinc-200 p-1.5">
-                <strong>Décorateur vs Proxy vs Adaptateur vs Façade</strong>
-                <ul className="list-disc pl-3.5 mt-0.5 space-y-0.5">
-                  <li><strong>Décorateur</strong> : <em>même interface</em>, ajoute/empile du comportement métier dynamiquement.</li>
-                  <li><strong>Proxy</strong> : <em>même interface</em>, contrôle/diffère/déporte l’accès (virtuel, protection, RMI).</li>
-                  <li><strong>Adaptateur</strong> : <em>CHANGE l’interface</em> d’une classe existante incompatible.</li>
-                  <li><strong>Façade</strong> : simplifie un <em>sous-système entier</em> derrière une interface unifiée.</li>
-                </ul>
+          {/* 2. Don't confuse the look-alikes */}
+          <Box title="2. Comment ne JAMAIS confondre les « faux-amis »" badge="4 duels clés">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-[10.8px]">
+              <div className="rounded-md border border-zinc-200 p-2 space-y-1">
+                <p className="font-bold text-emerald-800">Ceux qui enveloppent un objet (Structuraux)</p>
+                <p>• <strong>Décorateur</strong> : garde la <em>même interface</em> et <strong>ajoute un comportement</strong> (ex. Bouclier sur Personnage).</p>
+                <p>• <strong>Proxy</strong> : garde la <em>même interface</em> mais <strong>contrôle ou retarde l’accès</strong> (ex. charger une image seulement quand on l’affiche).</p>
+                <p>• <strong>Adaptateur</strong> : <strong>change l’interface</strong> pour rendre 2 classes incompatibles (comme un adaptateur de prise).</p>
+                <p>• <strong>Façade</strong> : cache un <strong>gros sous-système complexe</strong> derrière 1 classe simple.</p>
               </div>
-              <div className="rounded border border-zinc-200 p-1.5">
-                <strong>Stratégie vs État vs Template Method · Factory</strong>
-                <ul className="list-disc pl-3.5 mt-0.5 space-y-0.5">
-                  <li><strong>Stratégie</strong> : composition, le <em>client choisit</em> l’algorithme (<code>Comparator</code>).</li>
-                  <li><strong>État</strong> : composition, <em>transitions internes</em> pilotent le cycle de vie (vs Enum : + extensible/maintenable, un peu - rapide).</li>
-                  <li><strong>Template Method</strong> : <em>héritage</em>, fixe le squelette + crochets <code>Do-</code>.</li>
-                  <li><strong>Factory Method</strong> (1 produit, sous-classes) vs <strong>Abstract Factory</strong> (famille cohérente).</li>
-                </ul>
+              <div className="rounded-md border border-zinc-200 p-2 space-y-1">
+                <p className="font-bold text-indigo-800">Comportements &amp; Fabriques</p>
+                <p>• <strong>Stratégie</strong> : c’est le <strong>client qui choisit</strong> l’algorithme (ex. choisir tri rapide ou tri fusion).</p>
+                <p>• <strong>État</strong> : l’objet <strong>change de comportement tout seul</strong> selon son cycle de vie (Prêt → En cours → Bloqué).</p>
+                <p>• <strong>Template Method</strong> : utilise l’<strong>héritage</strong> : la mère fixe le plan général, les filles remplissent juste quelques étapes (crochets).</p>
+                <p>• <strong>Factory Method</strong> crée <strong>1 objet</strong> (via sous-classes) · <strong>Abstract Factory</strong> crée <strong>toute une famille</strong> cohérente.</p>
               </div>
             </div>
           </Box>
 
-          {/* Bottom: Complete 23 GoF + Null Object 1-liner Table */}
-          <Box title="3. Memento Express des 23 Patrons GoF + Objet nul (QCM Officiel)" badge="23/23 au QCM">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[9.8px] leading-[1.35]">
-              <div>
-                <p className="font-bold text-amber-800 border-b border-amber-200 pb-0.5 mb-1">CRÉATION (5)</p>
-                <ul className="space-y-0.5">
-                  <li><strong>Singleton</strong> : 1 instance unique + accès global paresseux.</li>
-                  <li><strong>Factory Method</strong> : sous-classes choisissent le produit créé.</li>
-                  <li><strong>Abstract Factory</strong> : crée des <em>familles</em> de produits compatibles.</li>
-                  <li><strong>Monteur (Builder)</strong> : sépare construction pas à pas &amp; représentation.</li>
-                  <li><strong>Prototype</strong> : instancie par <em>clonage</em> (chargement dynamique).</li>
-                </ul>
-                <p className="font-bold text-emerald-800 border-b border-emerald-200 pb-0.5 mt-2 mb-1">STRUCTURAUX (7)</p>
-                <ul className="space-y-0.5">
-                  <li><strong>Adaptateur</strong> : convertit une interface existante.</li>
-                  <li><strong>Pont (Bridge)</strong> : découple abstraction &amp; implémentation.</li>
-                  <li><strong>Composite</strong> : hiérarchie arbre (partie/tout uniforme).</li>
-                  <li><strong>Décorateur</strong> : ajoute des responsabilités dynamiquement.</li>
-                  <li><strong>Façade</strong> : interface simple sur sous-système complexe.</li>
-                  <li><strong>Poids mouche</strong> : partage l’état intrinsèque (RAM).</li>
-                  <li><strong>Proxy</strong> : mandataire contrôlant l’accès à un objet.</li>
-                </ul>
-              </div>
-
-              <div className="sm:col-span-2">
-                <p className="font-bold text-indigo-800 border-b border-indigo-200 pb-0.5 mb-1">
-                  COMPORTEMENTAUX (11 GoF + Objet nul)
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-0.5">
-                  <p><strong>Chaîne de resp.</strong> : passe une requête le long d’une chaîne jusqu’au bon gestionnaire.</p>
-                  <p><strong>Commande</strong> : encapsule une action en objet (paramétrer, file, Undo, <code>Runnable</code>).</p>
-                  <p><strong>Interpréteur</strong> : grammaire + évaluation d’un langage sous forme d’AST.</p>
-                  <p><strong>Itérateur</strong> : parcourt un agrégat sans exposer sa structure interne (externe vs interne).</p>
-                  <p><strong>Médiateur</strong> : centralise des communications complexes entre collègues.</p>
-                  <p><strong>Memento</strong> : sauvegarde/restaure un instantané d’état sans casser l’encapsulation.</p>
-                  <p><strong>Observateur</strong> : notifie 1-à-N abonnés sans couplage fort sur leur identité.</p>
-                  <p><strong>État (State)</strong> : change le comportement d’un objet selon son état courant.</p>
-                  <p><strong>Stratégie</strong> : encapsule des variantes interchangeables d’un algorithme.</p>
-                  <p><strong>Template Method</strong> : squelette d’algo fixe + crochets d’extension en sous-classes.</p>
-                  <p><strong>Visiteur</strong> : ajoute de nouvelles opérations sur une structure d’objets hétérogène.</p>
-                  <p><strong>Objet nul (Null Object)</strong> : objet neutre sans effet remplaçant <code>null</code> (supprime les <code>if != null</code>).</p>
-                </div>
-              </div>
+          {/* 3. The other patterns in 1 plain French sentence */}
+          <Box title="3. Les autres patrons du cours en 1 phrase simple (pour le QCM)" badge="Compris en 10s">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-[10.8px]">
+              <p><strong>• Composite :</strong> manipuler un élément seul ou un groupe d’éléments de la même façon (ex. Fichier et Dossier).</p>
+              <p><strong>• Objet nul (Null Object) :</strong> remplacer <code>null</code> par un objet « neutre » qui ne fait rien (fini les <code>if != null</code>).</p>
+              <p><strong>• Commande :</strong> mettre une action dans un objet pour la stocker, la mettre en file ou faire Annuler (Undo).</p>
+              <p><strong>• Itérateur :</strong> parcourir les éléments d’une collection un par un sans savoir comment elle est stockée.</p>
+              <p><strong>• Observateur :</strong> prévenir automatiquement tous les abonnés quand un objet change (ex. bouton / MVC).</p>
+              <p><strong>• Médiateur :</strong> une « tour de contrôle » qui gère les échanges entre objets pour éviter qu’ils se connaissent tous.</p>
+              <p><strong>• Monteur (Builder) :</strong> construire un objet complexe étape par étape (ex. <code>StringBuilder</code>).</p>
+              <p><strong>• Prototype :</strong> créer un nouvel objet en <strong>clonant</strong> un modèle existant.</p>
+              <p><strong>• Pont (Bridge) :</strong> séparer une abstraction et son implémentation pour faire évoluer les deux indépendamment.</p>
+              <p><strong>• Double Dispatch :</strong> en Java, faire 2 appels polymorphes (<code>a.add(b) → b.addA(this)</code>) pour dépendre des 2 types réels.</p>
             </div>
           </Box>
         </article>
