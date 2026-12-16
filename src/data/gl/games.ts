@@ -461,54 +461,6 @@ export const GL_TRUE_FALSE_ITEMS: GlTrueFalseItem[] = [
     explanation: 'FAUX ! Cours 6 (Middle Man) : certains patrons de conception sont des intermédiaires parfaitement légitimes, notamment le Médiateur et la Façade.',
   },
   {
-    id: 'gl-tf57',
-    moduleId: 'g7',
-    trapLabel: 'Maintenance · Parts',
-    statement: 'La maintenance corrective (correction de bugs) représente à elle seule plus de 50 % du coût total de la maintenance logicielle.',
-    isTrue: false,
-    explanation: 'FAUX ! Cours 3 (slide 21) : la maintenance corrective représente environ 20 %. C’est la maintenance PERFECTIVE (~50–55 %, améliorations et nouvelles petites fonctions) qui dépasse la moitié !',
-  },
-  {
-    id: 'gl-tf58',
-    moduleId: 'g7',
-    trapLabel: 'Lois de Lehman · Open Source',
-    statement: 'L’étude de 2009 sur les projets Open Source a confirmé les 4 premières lois de Lehman, mais pas les 4 suivantes.',
-    isTrue: true,
-    explanation: 'VRAI ! Cours 3 (slide 19) : les lois 1 à 4 (changement continu, complexité croissante, autorégulation, stabilité organisationnelle) ont été confirmées en Open Source, contrairement aux lois 5 à 8.',
-  },
-  {
-    id: 'gl-tf59',
-    moduleId: 'g7',
-    trapLabel: 'Lecture de code',
-    statement: 'Un mainteneur passe en moyenne entre 40 % et 60 % de son temps de maintenance à lire et comprendre le code source existant.',
-    isTrue: true,
-    explanation: 'VRAI ! Cours 3 (slide 23) : 40 % à 60 % du temps de maintenance sert à la compréhension du programme existant.',
-  },
-  {
-    id: 'gl-tf60',
-    moduleId: 'g7',
-    trapLabel: 'Métriques · Tyranny of Metrics',
-    statement: 'Selon Jerry Z. Muller (The Tyranny of Metrics), il faut fixer le nombre de lignes de code (LOC) comme objectif chiffré de performance aux développeurs.',
-    isTrue: false,
-    explanation: 'FAUX ! Cours 3 (slide 31) : une métrique doit rester un MOYEN / outil de mesure, jamais un objectif ni une fin en soi (sinon elle induit des comportements pervers).',
-  },
-  {
-    id: 'gl-tf61',
-    moduleId: 'g7',
-    trapLabel: 'Réingénierie',
-    statement: 'La réingénierie consiste à combiner une phase de rétro-ingénierie (ex. Eclipse MoDisco) suivie d’une phase d’ingénierie directe.',
-    isTrue: true,
-    explanation: 'VRAI ! Cours 3 (slides 27–28) : rétro-ingénierie (code existant → modèle abstrait) + ingénierie directe (modèle cible → nouveau système).',
-  },
-  {
-    id: 'gl-tf62',
-    moduleId: 'g7',
-    trapLabel: 'Idées reçues · Maintenance',
-    statement: 'Si un logiciel est parfaitement conçu et développé dès le départ sans aucun bug, il n’aura quasiment plus besoin de maintenance.',
-    isTrue: false,
-    explanation: 'FAUX ! Cours 3 (slides 40–42, Nicolas Anquetil) : même sans bug, l’environnement, la législation, le matériel et les attentes clients évoluent (maintenance adaptative et perfective = ~75 % !).',
-  },
-  {
     id: 'gl-tf63',
     moduleId: 'g4',
     trapLabel: 'Copie défensive',
@@ -631,20 +583,6 @@ export const GL_MATCH_DECKS: GlMatchDeck[] = [
       { id: 'cs4', left: 'Feature Envy (OO Timidness)', right: 'Méthode utilisant surtout les getters/données d’une autre classe' },
       { id: 'cs5', left: 'Héritage refusé / Refused Bequest', right: 'Company extends Government — viole le principe de Liskov (LSP)' },
       { id: 'cs6', left: 'Code mort (Comprehensive)', right: 'Variables/méthodes jamais exécutées — fausse la couverture de tests' },
-    ],
-  },
-  {
-    id: 'gl-m8',
-    title: 'Évolution Logicielle, Lois de Lehman & Maintenance (G7)',
-    subtitle: 'Relie chaque concept d’évolution logicielle à sa définition exacte.',
-    moduleId: 'g7',
-    pairs: [
-      { id: 'ev1', left: 'Maintenance Perfective (~50–55 %)', right: 'Part majoritaire : améliorer perfs, ergonomie, fonctions mineures' },
-      { id: 'ev2', left: 'Maintenance Adaptative (~20–25 %)', right: 'Adapter à un environnement modifié (TVA, lois, rachat de banque)' },
-      { id: 'ev3', left: 'Maintenance Préventive (~5 %)', right: 'Prévenir futurs problèmes (modularité, testabilité, refactoring)' },
-      { id: 'ev4', left: '4e loi de Lehman (Stabilité org.)', right: 'Rythme constant malgré l’ajout de développeurs (réunions/formation)' },
-      { id: 'ev5', left: 'Réingénierie (ex. Eclipse MoDisco)', right: 'Rétro-ingénierie (→ modèle abstrait) + Ingénierie directe' },
-      { id: 'ev6', left: 'Évolution Dynamique vs Statique', right: 'Automatique pendant l’exécution vs manuelle avec interruption' },
     ],
   },
 ];
@@ -1156,74 +1094,5 @@ void testAllIntervals() {
     ],
     finalSummary:
       'Réflexe Cours 6 : `a.b().c().d()` = Chaîne de messages (Déméter) · 1 règle éparpillée = Shotgun Surgery · fouiller une autre classe = Feature Envy · mauvais héritage partiel = Refused Bequest (LSP) !',
-  },
-  {
-    id: 'gl-w9',
-    moduleId: 'g7',
-    kindLabel: 'Cours 3 · Évolution & ISO 14764',
-    title: 'Piloter l’évolution d’un système Legacy (Lehman, Maintenances & ISO 14764)',
-    difficulty: 'examen',
-    contextNote:
-      'Tu reprends un progiciel bancaire legacy de type E. Prends les bonnes décisions d’analyse à chaque étape selon le Cours 3.',
-    steps: [
-      {
-        currentState: 'Situation 1 : Deux demandes arrivent — (A) adapter le calcul de TVA à une nouvelle loi fiscale ; (B) améliorer le temps de réponse et l’ergonomie du tableau de bord à la demande des clients.',
-        prompt: 'Comment classes-tu (A) et (B) parmi les 4 types de maintenance (et lequel pèse ~50–55 % du budget global) ?',
-        badge: '4 Types de Maintenance',
-        correctChoice: '(A) = Maintenance Adaptative (~20–25 %) et (B) = Maintenance Perfective (~50–55 %, part majoritaire)',
-        choices: [
-          '(A) = Maintenance Adaptative (~20–25 %) et (B) = Maintenance Perfective (~50–55 %, part majoritaire)',
-          '(A) = Maintenance Corrective (~20 %) et (B) = Maintenance Préventive (~5 %)',
-          '(A) = Maintenance Préventive (~5 %) et (B) = Maintenance Adaptative (~20–25 %)',
-          '(A) = Retrait du service et (B) = Maintenance Corrective (~50–55 %)',
-        ],
-        explanation:
-          'Nouvelle loi/taxe = changement d’environnement → Adaptative (~20–25 %). Performances/ergonomie/fonctions mineures = Perfective (~50–55 %, la plus grosse part !).',
-      },
-      {
-        currentState: 'Situation 2 : La direction veut doubler les effectifs pour livrer 2× plus vite et supprimer tout travail de refactoring sur ce système de type E.',
-        prompt: 'Quelles deux lois de Lehman avertissent que cette stratégie va échouer ?',
-        badge: 'Lois de Lehman',
-        correctChoice: '2e loi (Complexité croissante sans ressources de simplification) et 4e loi (Stabilité organisationnelle : le rythme reste constant malgré l’ajout de devs)',
-        choices: [
-          '2e loi (Complexité croissante sans ressources de simplification) et 4e loi (Stabilité organisationnelle : le rythme reste constant malgré l’ajout de devs)',
-          '3e loi (Autorégulation) et Loi de Déméter',
-          'Principe YAGNI et Principe de Liskov',
-          'Aucune : les lois de Lehman ne concernent jamais les systèmes de type E',
-        ],
-        explanation:
-          'Sur un système de type E, couper le refactoring fait exploser la complexité (loi 2), et ajouter massivement des devs n’accélère pas proportionnellement la vélocité à cause de la communication/formation (loi 4).',
-      },
-      {
-        currentState: 'Situation 3 : On décide de moderniser un vieux module legacy sans documentation à jour en extrayant d’abord son modèle métier avec Eclipse MoDisco puis en reconstruisant la nouvelle version.',
-        prompt: 'Quel nom porte cette démarche globale et quelles deux phases combine-t-elle ?',
-        badge: 'Réingénierie',
-        correctChoice: 'Réingénierie = Rétro-ingénierie (système existant → modèle abstrait) + Ingénierie directe (modèle cible → nouveau système)',
-        choices: [
-          'Réingénierie = Rétro-ingénierie (système existant → modèle abstrait) + Ingénierie directe (modèle cible → nouveau système)',
-          'Évolution dynamique = recompilation à chaud sans modèle',
-          'Code City = visualisation 3D suivie de suppression de tests',
-          'Double Dispatch = 2 appels polymorphes sur le legacy',
-        ],
-        explanation:
-          'Cours 3 (slides 27–28) : la réingénierie remonte d’abord au modèle abstrait (rétro-ingénierie, ex. MoDisco) avant de redescendre vers l’implémentation modernisée (ingénierie directe).',
-      },
-      {
-        currentState: 'Situation 4 : Un bug critique est signalé en production. On applique le processus normé ISO/IEC 14764:2006.',
-        prompt: 'Que doit-on faire à l’activité 2 (Analyse) puis à l’activité 3 (Mise en œuvre) avant la Revue QA (activité 4) ?',
-        badge: 'ISO/IEC 14764:2006',
-        correctChoice: 'Activité 2 : reproduire le bug (ex. test automatisé TDD), classer, estimer et obtenir l’autorisation ; Activité 3 : corriger ET exécuter les tests de non-régression',
-        choices: [
-          'Activité 2 : reproduire le bug (ex. test automatisé TDD), classer, estimer et obtenir l’autorisation ; Activité 3 : corriger ET exécuter les tests de non-régression',
-          'Activité 2 : migrer directement en production ; Activité 3 : archiver et retirer le logiciel',
-          'Activité 2 : fixer un objectif de LOC aux développeurs ; Activité 3 : désactiver les tests existants',
-          'Activité 2 : réécrire tout le logiciel ; Activité 3 : supprimer l’ancien système sans sauvegarde',
-        ],
-        explanation:
-          'ISO/IEC 14764:2006 : reproduire (TDD), estimer et autoriser (étape 2), puis implémenter avec tests de non-régression (étape 3), puis revue/acceptation QA (étape 4), avant la migration (étape 5) et le retrait (étape 6).',
-      },
-    ],
-    finalSummary:
-      'Maîtrise Cours 3 complète : Perfective (~50–55 %) > Adaptative (~20–25 %) > Corrective (~20 %) > Préventive (~5 %) · 8 Lois de Lehman · Réingénierie (MoDisco) · 6 activités ISO/IEC 14764 !',
   },
 ];

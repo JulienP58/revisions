@@ -88,7 +88,7 @@ export const GlCheatSheetModal: React.FC<GlCheatSheetModalProps> = ({ open, onCl
                 CEL L3 · L’ESSENTIEL À RETENIR — RECTO (1/2)
               </h1>
               <p className="text-[10.5px] text-zinc-600">
-                Gardes vs Assertions · Classe Immuable · UML → Java · Tests Unitaires · Refactorings &amp; Maintenance
+                Coding Techniques · Classe Immuable · UML → Java · Tests &amp; TDD · Refactoring · Code Smells
               </p>
             </div>
             <span className="rounded bg-zinc-900 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
@@ -198,15 +198,16 @@ export const GlCheatSheetModal: React.FC<GlCheatSheetModalProps> = ({ open, onCl
                 </ul>
               </Box>
 
-              <Box title="5. Refactorings & Code Smells" badge="CC 24 · Exam 25">
+              <Box title="5. Refactorings (nettoyer sans casser)" badge="CC 24 · Exam 25">
                 <p>
                   <strong>C’est quoi ?</strong> Réorganiser le code interne pour le rendre plus propre{' '}
                   <strong>sans changer ce que fait le programme</strong> (même les bugs existants restent !). On garde des
-                  tests verts avant et après.
+                  <strong> tests verts avant et après</strong>.
                 </p>
-                <ul className="list-disc pl-4 space-y-1">
+                <ul className="list-disc pl-4 space-y-0.5">
                   <li>
-                    <strong>Opération</strong> (1 transformation précise) vs <strong>Activité</strong> (la démarche globale).
+                    <strong>Opération</strong> (1 geste précis : <code>Rename</code>, <code>ExtractMethod</code>…) vs{' '}
+                    <strong>Activité</strong> (la démarche globale).
                   </li>
                   <li>
                     <strong>Opérations de base :</strong> Classes (<code>Add, Remove, Rename</code>) · Attributs (
@@ -216,27 +217,19 @@ export const GlCheatSheetModal: React.FC<GlCheatSheetModalProps> = ({ open, onCl
                     <strong><code>Push Down Field</code> (descendre un champ d’une mère <code>C</code> vers ses filles) — 3 conditions :</strong>{' '}
                     (1) pas <code>private</code>, (2) pas utilisé dans les méthodes de <code>C</code>, (3) pas utilisé sur des instances de <code>C</code>.
                   </li>
-                  <li>
-                    <strong>4 Smells (mauvaises odeurs) à connaître :</strong>
-                    <br />• <em>Chaîne de messages</em> (<code>a.b().c()</code>) → viole la <strong>loi de Déméter</strong>.
-                    <br />• <em>Généralité spéculative</em> (code « au cas où ») → viole <strong>YAGNI</strong>.
-                    <br />• <em>Héritage refusé</em> (fille qui n’est pas une vraie mère) → viole <strong>LSP</strong>.
-                    <br />• <em>Middle Man</em> (classe qui ne fait que déléguer) → sauf <strong>Façade</strong> et <strong>Médiateur</strong>.
-                  </li>
                 </ul>
               </Box>
 
-              <Box title="6. Vocabulaire SWEBOK & Maintenance" badge="Repères">
+              <Box title="6. Les Code Smells (mauvaises odeurs) à reconnaître" badge="Au programme !">
                 <ul className="list-disc pl-4 space-y-0.5">
-                  <li>
-                    <strong>Mise en œuvre</strong> (ancien : juste coder) ≠ <strong>Construction</strong> (moderne : conception + code + tests + debug) ≠{' '}
-                    <strong>Évolution</strong> (produire une nouvelle version depuis une version déjà en service).
-                  </li>
-                  <li>
-                    <strong>4 types de maintenance :</strong> <strong>Perfective ~50 %</strong> (nouvelles fonctions),{' '}
-                    <strong>Adaptative ~25 %</strong> (nouvel OS/env), <strong>Corrective ~20 %</strong> (bugs),{' '}
-                    <strong>Préventive ~5 %</strong> (refactoring).
-                  </li>
+                  <li><strong>Chaîne de messages</strong> (<code>a.b().c()</code>) → viole la <strong>loi de Déméter</strong>.</li>
+                  <li><strong>Généralité spéculative</strong> (code « au cas où ») → viole <strong>YAGNI</strong>.</li>
+                  <li><strong>Héritage refusé</strong> (fille non substituable à la mère) → viole <strong>LSP (Liskov)</strong>.</li>
+                  <li><strong>Méthodes utilitaires</strong> (<code>static</code> sans <code>this</code>) → viole <strong>SRP</strong>.</li>
+                  <li><strong>Shotgun Surgery</strong> : 1 règle changée oblige à modifier plusieurs classes.</li>
+                  <li><strong>Feature Envy</strong> : une méthode utilise surtout les getters d’une <em>autre</em> classe.</li>
+                  <li><strong>Middle Man</strong> (délègue tout) : smell <em>SAUF</em> pour <strong>Façade</strong> et <strong>Médiateur</strong>.</li>
+                  <li><strong>Classiques :</strong> <em>Longue méthode</em>, <em>Classe obèse</em>, <em>Obsession des primitifs</em>, <em>Code mort</em>.</li>
                 </ul>
               </Box>
             </div>

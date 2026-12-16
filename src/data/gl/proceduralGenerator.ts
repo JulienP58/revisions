@@ -299,56 +299,6 @@ function genQuickPattern(moduleTarget: 'g5' | 'g6'): GlQuizQuestion {
   };
 }
 
-/* =====================================================================
- * 6. EVOLUTION LOGICIELLE EXPRESS (G7)
- * ===================================================================== */
-function genQuickEvolution(): GlQuizQuestion {
-  const items = [
-    {
-      q: 'Corriger un bug signalé en production après livraison :',
-      ans: 'Maintenance corrective (~20 %)',
-      wrong: ['Maintenance perfective (~50–55 %)', 'Maintenance adaptative (~20–25 %)', 'Maintenance préventive (~5 %)'],
-      exp: 'Corriger un défaut post-livraison = maintenance corrective.',
-    },
-    {
-      q: 'Intégrer un nouveau taux de TVA ou migrer vers une nouvelle version de PostgreSQL :',
-      ans: 'Maintenance adaptative (~20–25 %)',
-      wrong: ['Maintenance corrective (~20 %)', 'Maintenance perfective (~50–55 %)', 'Maintenance préventive (~5 %)'],
-      exp: 'Évolution de l’environnement légal ou technique = maintenance adaptative.',
-    },
-    {
-      q: 'Améliorer l’ergonomie et les performances à la demande des clients :',
-      ans: 'Maintenance perfective (~50–55 %)',
-      wrong: ['Maintenance corrective (~20 %)', 'Maintenance adaptative (~20–25 %)', 'Maintenance préventive (~5 %)'],
-      exp: 'La maintenance perfective représente plus de la moitié de l’effort total.',
-    },
-    {
-      q: 'Refactoriser un module sain pour faciliter les évolutions futures :',
-      ans: 'Maintenance préventive (~5 %)',
-      wrong: ['Maintenance corrective (~20 %)', 'Maintenance adaptative (~20–25 %)', 'Maintenance perfective (~50–55 %)'],
-      exp: 'Prévenir la dégradation de la qualité interne = maintenance préventive.',
-    },
-    {
-      q: 'Quelle part du temps de maintenance passe-t-on à lire et comprendre le code ?',
-      ans: '40 % à 60 %',
-      wrong: ['Moins de 5 %', '10 % à 15 %', '95 % à 100 %'],
-      exp: 'Environ la moitié (40–60 %) du temps de maintenance consiste à comprendre le code existant.',
-    },
-  ];
-  const s = pick(items);
-  const { options, correctIndex } = makeOptions(s.ans, s.wrong);
-  return {
-    id: `gl-proc-evo-${Date.now()}-${randInt(100, 999)}`,
-    moduleId: 'g7',
-    difficulty: 'facile',
-    question: s.q,
-    options,
-    correctIndex,
-    explanation: s.exp,
-    isProcedural: true,
-  };
-}
-
 export function generateGlProceduralQuestion(moduleFilter: GlModuleId | 'all' = 'all'): GlQuizQuestion {
   if (moduleFilter === 'g1') return genQuickLogging();
   if (moduleFilter === 'g2') return genQuickTests();
@@ -356,7 +306,6 @@ export function generateGlProceduralQuestion(moduleFilter: GlModuleId | 'all' = 
   if (moduleFilter === 'g4') return genQuickCreationUml();
   if (moduleFilter === 'g5') return genQuickPattern('g5');
   if (moduleFilter === 'g6') return genQuickPattern('g6');
-  if (moduleFilter === 'g7') return genQuickEvolution();
 
   return pick([
     genQuickLogging,
@@ -365,7 +314,6 @@ export function generateGlProceduralQuestion(moduleFilter: GlModuleId | 'all' = 
     genQuickCreationUml,
     () => genQuickPattern('g5'),
     () => genQuickPattern('g6'),
-    genQuickEvolution,
   ])();
 }
 

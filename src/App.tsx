@@ -69,8 +69,8 @@ const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
     { id: 'quiz', label: 'Quiz & Jeux', sub: 'QCM rapides + Atelier ASD 3', icon: Gamepad2 },
   ],
   gl: [
-    { id: 'home', label: 'Accueil', sub: 'Patrons GoF, Tests & Évol.', icon: Home },
-    { id: 'fiches', label: 'Fiches de cours', sub: '7 chapitres + Schémas UML', icon: BookOpen },
+    { id: 'home', label: 'Accueil', sub: 'Patrons GoF, Smells & Tests', icon: Home },
+    { id: 'fiches', label: 'Fiches de cours', sub: '6 chapitres + Schémas UML', icon: BookOpen },
     { id: 'exercices', label: 'Annales & Exos', sub: `${GL_WORKED_EXERCISES.length} annales + TD (§3.2–3.6)`, icon: ClipboardCheck },
     { id: 'par-coeur', label: 'Spécial Patrons & Par Cœur', sub: '67 Q + 18 Duels + Drills', badge: '★', icon: Sparkles },
     { id: 'flashcards', label: 'Flashcards', sub: `${GL_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
@@ -117,7 +117,7 @@ const SUBJECT_META: Record<
     badgeBg: 'bg-rose-600',
     activeIndicator: 'bg-rose-500',
     accentPill: 'bg-rose-500/12 text-rose-700 dark:text-rose-300 border-rose-500/25',
-    pageTitle: 'CEL L3 · Design Patterns GoF, Tests & Évolution — Révisions Nantes Université',
+    pageTitle: 'CEL L3 · Design Patterns GoF, Code Smells, Refactoring & Tests — Révisions Nantes Université',
     icon: Boxes,
   },
 };

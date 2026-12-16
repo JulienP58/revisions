@@ -73,18 +73,6 @@ export const GL_MODULES: GlModuleMeta[] = [
     accent: 'indigo',
     hex: '#4f46e5',
   },
-  {
-    id: 'g7',
-    number: 7,
-    code: 'G7',
-    td: 'Cours 3',
-    title: 'Évolution Logicielle, Lois de Lehman, Maintenance & Métriques',
-    shortTitle: 'Évolution & ISO',
-    subtitle:
-      'Vieillissement (Parnas), dette technique, legacy (Stroustrup), statique vs dynamique, 8 Lois de Lehman (Type E, FEAST, Open Source), 4 types de maintenance, Réingénierie (MoDisco), métriques & ISO/IEC 14764.',
-    accent: 'teal',
-    hex: '#0d9488',
-  },
 ];
 
 export const GL_MODULE_MAP: Record<GlModuleId, GlModuleMeta> = Object.fromEntries(
@@ -115,9 +103,5 @@ export const GL_MODULE_COLORS: Record<GlModuleId, { badge: string; softBg: strin
   g6: {
     badge: 'bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
     softBg: 'bg-indigo-50/70 dark:bg-indigo-950/30',
-  },
-  g7: {
-    badge: 'bg-teal-500/12 text-teal-700 dark:text-teal-300 border-teal-500/30',
-    softBg: 'bg-teal-50/70 dark:bg-teal-950/30',
   },
 };

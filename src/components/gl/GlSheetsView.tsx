@@ -17,7 +17,6 @@ import { GlSheet3 } from './sheets/GlSheet3';
 import { GlSheet4 } from './sheets/GlSheet4';
 import { GlSheet5 } from './sheets/GlSheet5';
 import { GlSheet6 } from './sheets/GlSheet6';
-import { GlSheet7 } from './sheets/GlSheet7';
 
 interface GlSheetsViewProps {
   selectedModule: GlModuleId;
@@ -64,12 +63,6 @@ const GL_TOC: Record<GlModuleId, { id: string; label: string }[]> = {
     { id: 'g6-dispatch', label: '04 · Double Dispatch' },
     { id: 'g6-comparatif', label: '05 · Faux-Amis Comportementaux' },
   ],
-  g7: [
-    { id: 'g7-fondamentaux', label: '01 · Vieillissement, Dette & Legacy' },
-    { id: 'g7-lehman', label: '02 · 8 Lois de Lehman' },
-    { id: 'g7-maintenance', label: '03 · 4 Maintenances & Réingénierie' },
-    { id: 'g7-metriques-iso', label: '04 · Métriques & ISO 14764' },
-  ],
 };
 
 export const GlSheetsView: React.FC<GlSheetsViewProps> = ({
@@ -97,7 +90,7 @@ export const GlSheetsView: React.FC<GlSheetsViewProps> = ({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-zinc-950 dark:text-white tracking-tight">
-            Fiches de Cours — CEL (Patrons GoF, Tests &amp; Évolution)
+            Fiches de Cours — CEL (Coding, Tests, Smells, Refactorings &amp; Patrons GoF)
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             Code Java du cours, diagrammes UML SVG, tableaux de synthèse et pièges d’examen.
@@ -196,7 +189,6 @@ export const GlSheetsView: React.FC<GlSheetsViewProps> = ({
         {selectedModule === 'g4' && <GlSheet4 cloze={clozeMode} />}
         {selectedModule === 'g5' && <GlSheet5 cloze={clozeMode} />}
         {selectedModule === 'g6' && <GlSheet6 cloze={clozeMode} />}
-        {selectedModule === 'g7' && <GlSheet7 cloze={clozeMode} />}
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-800 pt-6">
           {prevMod ? (
@@ -220,10 +212,10 @@ export const GlSheetsView: React.FC<GlSheetsViewProps> = ({
             </button>
           ) : (
             <button
-              onClick={() => onStartModuleQuiz('g7')}
+              onClick={() => onStartModuleQuiz('g6')}
               className="inline-flex items-center gap-1.5 rounded-xl bg-pink-600 px-4 py-2 text-xs font-semibold text-white hover:bg-pink-700 transition cursor-pointer"
             >
-              Passer au QCM Évolution Logicielle <Play className="h-3.5 w-3.5" />
+              Passer au QCM Patrons Comportementaux <Play className="h-3.5 w-3.5" />
             </button>
           )}
         </footer>

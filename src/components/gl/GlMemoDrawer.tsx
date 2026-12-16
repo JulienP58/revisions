@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookMarked, Search, X } from 'lucide-react';
 
-type GlMemoTab = 'coding-tests' | 'refactorings' | 'crea-struct' | 'behav-uml' | 'evolution';
+type GlMemoTab = 'coding-tests' | 'refactorings' | 'crea-struct' | 'behav-uml';
 
 interface GlMemoItem {
   tab: GlMemoTab;
@@ -149,31 +149,6 @@ public final class ImmutableInt implements Immutable<Integer> {
     ],
     keywords: 'uml java jcf set list collection unique ordered bidirectionnel integrite referentielle any wrapper',
   },
-  {
-    tab: 'evolution',
-    title: 'Évolution logicielle, 8 Lois de Lehman & 4 types de maintenance',
-    tag: 'Cours 3 · Slides 3–22',
-    points: [
-      'Définitions : l’évolution logicielle (Lehman & Ramil, 2000) produit une nouvelle version à partir d’une version opérationnelle ; la maintenance (IEEE 610-12-1990) modifie un logiciel après sa livraison.',
-      'Vieillissement et legacy : le logiciel vieillit par érosion d’architecture (Parnas, 1994) et accumulation de dette technique (intérêts composés). Un logiciel hérité (legacy) résiste au changement mais conserve une forte valeur métier (Stroustrup : il fonctionne et passe à l’échelle).',
-      'Évolution statique (manuelle avec arrêt et redéploiement) versus évolution dynamique (automatique pendant l’exécution dans les systèmes auto-adaptatifs).',
-      'Les 8 Lois de Lehman (systèmes de type E, projet FEAST) : 1. Changement continu, 2. Complexité croissante, 3. Autorégulation, 4. Stabilité organisationnelle, 5. Familiarité, 6. Croissance continue, 7. Dégradation de la qualité, 8. Système à rétroaction. L’étude Open Source de 2009 confirme les 4 premières, mais pas les 4 suivantes.',
-      'Les 4 types de maintenance : branche Correction = Corrective (~20 %) + Préventive (~5 %) ; branche Amélioration = Adaptative (~20–25 %, nouvelles lois/TVA/rachat) + Perfective (~50–55 %, la part majoritaire).',
-    ],
-    keywords: 'evolution maintenance lehman feast open source parnas dette technique legacy stroustrup statique dynamique corrective preventive adaptative perfective',
-  },
-  {
-    tab: 'evolution',
-    title: 'Lecture (40–60 %), Réingénierie (MoDisco), Métriques & ISO/IEC 14764',
-    tag: 'Cours 3 · Slides 23–42',
-    points: [
-      'Compréhension du code : un mainteneur passe entre 40 % et 60 % de son temps à lire et comprendre le code existant (Robert C. Martin versus Grady Booch) et mobilise 5 types de connaissances (domaine, organisation, processus, système, outils).',
-      'Réingénierie : elle combine la rétro-ingénierie (par exemple avec Eclipse MoDisco pour extraire un modèle abstrait depuis le code existant) suivie de l’ingénierie directe pour reconstruire le nouveau système.',
-      'Métriques logicielles (DeMarco, 1982) : on mesure la taille (LOC), l’effort, le calendrier et la qualité, parfois visualisés via Code City (Guava). Selon Jerry Z. Muller (The Tyranny of Metrics), une métrique doit rester un outil d’aide et jamais devenir un objectif en soi.',
-      'Norme ISO/IEC 14764:2006 (6 activités) : 1. Mise en place du processus, 2. Analyse du problème (reproduire avec un test TDD, classer, estimer, autoriser), 3. Mise en œuvre (+ tests de non-régression), 4. Revue et acceptation (QA), 5. Migration (parallèle, conversion des données, sauvegarde), 6. Retrait du service.',
-    ],
-    keywords: 'lecture code reingenierie retro-ingenierie modisco metriques demarco code city tyranny of metrics iso 14764 non-regression migration retrait anquetil',
-  },
 ];
 
 export const GlMemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
@@ -218,7 +193,7 @@ export const GlMemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({
                 Mémo Express — CEL &amp; Design Patterns GoF
               </h2>
               <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
-                Synthèse rédigée des 7 chapitres · Appuyez sur Échap pour fermer
+                Synthèse rédigée des 6 chapitres au programme · Appuyez sur Échap pour fermer
               </p>
             </div>
           </div>
@@ -238,7 +213,7 @@ export const GlMemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher (ex : Holder, Strategy, EmptyList, Déméter, Lehman, MoDisco, ISO 14764…)"
+              placeholder="Rechercher (ex : Holder, Strategy, EmptyList, Déméter, Décorateur, JUnit, Surefire…)"
               className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 pl-9 pr-8 py-2 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:border-rose-500 focus:outline-none"
             />
             {query && (
@@ -258,7 +233,6 @@ export const GlMemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({
                 { id: 'refactorings' as GlMemoTab, label: 'Refactorings & Smells' },
                 { id: 'crea-struct' as GlMemoTab, label: 'Création & Structuraux' },
                 { id: 'behav-uml' as GlMemoTab, label: 'Comportementaux & UML' },
-                { id: 'evolution' as GlMemoTab, label: 'Évolution & ISO 14764' },
               ].map((t) => (
                 <button
                   key={t.id}

@@ -2,7 +2,7 @@ export type SubjectId = 'asd3' | 'gl';
 
 export type Asd3ModuleId = 'a1' | 'a2' | 'a3' | 'a4' | 'a5' | 'a6';
 
-export type GlModuleId = 'g1' | 'g2' | 'g3' | 'g4' | 'g5' | 'g6' | 'g7';
+export type GlModuleId = 'g1' | 'g2' | 'g3' | 'g4' | 'g5' | 'g6';
 
 export type NavSection =
   | 'home'

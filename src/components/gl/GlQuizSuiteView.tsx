@@ -66,10 +66,10 @@ export const GlQuizSuiteView: React.FC<GlQuizSuiteViewProps> = ({
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-zinc-950 dark:text-white">
-            Quiz &amp; Jeux de Mémorisation — CEL (Patrons GoF, Tests &amp; Évolution)
+            Quiz &amp; Jeux de Mémorisation — CEL (Patrons GoF, Smells, Refactoring &amp; Tests)
           </h1>
           <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            7 modes complémentaires sur les 19 supports de cours et le TD, dont l’arène Spécial Design Patterns.
+            7 modes complémentaires calés sur le programme exact de l’examen, dont l’arène Spécial Design Patterns.
           </p>
         </div>
 
@@ -92,7 +92,7 @@ export const GlQuizSuiteView: React.FC<GlQuizSuiteViewProps> = ({
                 </span>
               </div>
               <h2 className="mt-1 text-base sm:text-lg font-bold text-zinc-950 dark:text-white">
-                Arène Spécial Design Patterns (15 Patrons GoF &amp; Double Dispatch)
+                Arène Spécial Design Patterns (23 GoF + QCM Officiel &amp; Double Dispatch)
               </h2>
               <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
                 Reconnaître chaque patron par scénario, par code JDK, par UML/limites, et tuer les faux-amis en Duel 1v1 !
@@ -111,7 +111,7 @@ export const GlQuizSuiteView: React.FC<GlQuizSuiteViewProps> = ({
               icon: ListChecks,
               title: 'QCM Ciblé par Chapitre',
               badge: `${GL_QUIZ_QUESTIONS.length} questions`,
-              desc: 'Coding, JUnit/Maven, Smells & Refactorings, Singleton/Création, Structuraux, Comportementaux et Évolution/ISO.',
+              desc: 'Coding, JUnit/Maven, Smells & Refactorings, Singleton/Création, Structuraux et Comportementaux.',
               color: 'text-rose-600 dark:text-rose-400 bg-rose-500/12',
             },
             {
@@ -135,7 +135,7 @@ export const GlQuizSuiteView: React.FC<GlQuizSuiteViewProps> = ({
               icon: Link2,
               title: 'Association Éclair',
               badge: `${GL_MATCH_DECKS.length} decks chrono`,
-              desc: 'Variabilité→Patrons, 6 Familles de Smells, UML→JCF, Exemples JDK, Coding, Tests et Évolution/Lehman.',
+              desc: 'Variabilité→Patrons, 6 Familles de Smells, UML→JCF, Exemples JDK, Coding et Tests.',
               color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/12',
             },
             {
@@ -151,7 +151,7 @@ export const GlQuizSuiteView: React.FC<GlQuizSuiteViewProps> = ({
               icon: GraduationCap,
               title: 'Examen Blanc GL & Patrons',
               badge: '20 Q · 20 min',
-              desc: '20 questions mixtes couvrant les 7 chapitres (cours + aléatoire), chronomètre 20 min, note /20 et bilan.',
+              desc: '20 questions mixtes couvrant les 6 chapitres au programme (cours + aléatoire), chronomètre 20 min, note /20.',
               color: 'text-pink-600 dark:text-pink-400 bg-pink-500/12',
             },
           ].map((card) => {
@@ -359,7 +359,6 @@ const GlProceduralRunner: React.FC<{
     { id: 'g4', label: 'UML, Singleton & FW' },
     { id: 'g5', label: 'Structuraux' },
     { id: 'g6', label: 'Stratégie, Null & DD' },
-    { id: 'g7', label: 'Évolution & ISO' },
   ];
 
   return (

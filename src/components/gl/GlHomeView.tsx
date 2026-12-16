@@ -53,13 +53,12 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white leading-[1.12]">
-              Design Patterns GoF, Tests, Code Smells &amp; Évolution Logicielle
+              Design Patterns GoF, Coding Techniques, Code Smells, Refactoring &amp; Tests
             </h1>
 
             <p className="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Tout le programme officiel de CEL synthétisé en 7 chapitres + les 5 annales corrigées (CC 2023–2025 &amp;
-              Examens 2024–2025) + le QCM officiel des 23 Patrons GoF : Coding Techniques, UML↔Java, JUnit 5/TDD/Maven,
-              Code Smells, Refactorings, Patrons GoF et Évolution logicielle.
+              Calé exactement sur le programme annoncé pour l’examen (6 chapitres + 5 annales corrigées + QCM officiel
+              23 GoF) : Coding Techniques, UML↔Java, Tests &amp; JUnit 5, Code Smells, Refactorings et Design Patterns.
             </p>
 
             <div className="flex flex-wrap gap-2.5 pt-1">
@@ -75,7 +74,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
                 className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 dark:bg-white px-4 py-2.5 text-sm font-semibold text-white dark:text-zinc-950 hover:opacity-90 transition cursor-pointer"
               >
                 <BookOpen className="h-4 w-4" />
-                7 Fiches de cours
+                6 Fiches de cours
               </button>
               <button
                 onClick={onOpenCheatSheet}
@@ -244,8 +243,8 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
               Drills Par Cœur CEL
             </h2>
             <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-              Tableau Variabilité → Patrons, 8 Lois de Lehman, % des 4 maintenances, ISO 14764, 6 familles de Code
-              Smells, Surefire/Failsafe et UML↔JCF en QCM Éclair ou Feuille Blanche.
+              Tableau Variabilité → Patrons, Singleton Holder, Code Smells, préconditions Refactoring, Tests (IRA),
+              Surefire/Failsafe et UML↔JCF en QCM Éclair ou Feuille Blanche.
             </p>
           </div>
           <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-rose-600 dark:text-rose-400">
@@ -254,7 +253,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
         </button>
       </section>
 
-      {/* 7 Chapters */}
+      {/* 6 Chapters */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
@@ -330,7 +329,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
             {
               icon: Layers,
               title: `Flashcards (${GL_FLASHCARDS.length})`,
-              desc: 'Cartes 3D recto/verso sur les 7 chapitres + mode inversé.',
+              desc: 'Cartes 3D recto/verso sur les 6 chapitres au programme + mode inversé.',
               accent: 'text-rose-600 dark:text-rose-400 bg-rose-500/10',
               onClick: () => onNavigate('flashcards'),
             },
@@ -344,7 +343,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
             {
               icon: Zap,
               title: 'Générateur Infini CEL',
-              desc: 'Scénarios GoF, Smells, UML↔JCF, Logs, Maven & Évolution.',
+              desc: 'Scénarios GoF, Smells, Refactorings, UML↔JCF, Logs & Maven/JUnit.',
               accent: 'text-fuchsia-600 dark:text-fuchsia-400 bg-fuchsia-500/10',
               onClick: () => onStartQuizMode('procedural', 'all'),
             },
@@ -358,7 +357,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
             {
               icon: Link2,
               title: `Association Éclair (${GL_MATCH_DECKS.length} decks)`,
-              desc: 'Variabilité, Smells, UML→JCF, JDK, Tests et Lehman/ISO.',
+              desc: 'Variabilité, Smells, UML→JCF, JDK, Coding et Tests.',
               accent: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10',
               onClick: () => onStartQuizMode('match'),
             },
