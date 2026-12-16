@@ -157,3 +157,44 @@
 .cloze-hidden:hover {
   filter: blur(4px);
 }
+
+@page {
+  size: A4 portrait;
+  margin: 7mm;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .print-a4-overlay,
+  .print-a4-overlay * {
+    visibility: visible !important;
+  }
+  .print-a4-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+  .print-a4-toolbar {
+    display: none !important;
+  }
+  .print-a4-pages {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .a4-sheet {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  .a4-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}

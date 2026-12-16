@@ -6,6 +6,7 @@ import {
   Boxes,
   Brain,
   ClipboardCheck,
+  FileText,
   Flame,
   GraduationCap,
   Layers,
@@ -29,6 +30,7 @@ interface GlHomeViewProps {
   onOpenModuleFiche: (id: GlModuleId) => void;
   onStartQuizMode: (mode: GlQuizMode, moduleId?: GlModuleId | 'all') => void;
   onOpenMemo: () => void;
+  onOpenCheatSheet: () => void;
 }
 
 export const GlHomeView: React.FC<GlHomeViewProps> = ({
@@ -36,6 +38,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
   onOpenModuleFiche,
   onStartQuizMode,
   onOpenMemo,
+  onOpenCheatSheet,
 }) => {
   return (
     <div className="space-y-9">
@@ -73,6 +76,13 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
               >
                 <BookOpen className="h-4 w-4" />
                 7 Fiches de cours
+              </button>
+              <button
+                onClick={onOpenCheatSheet}
+                className="inline-flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-2.5 text-sm font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
+              >
+                <FileText className="h-4 w-4" />
+                Fiche A4 Examen (Recto-Verso)
               </button>
               <button
                 onClick={onOpenMemo}

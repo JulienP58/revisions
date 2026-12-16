@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Eye,
   EyeOff,
+  FileText,
   Hash,
   Play,
 } from 'lucide-react';
@@ -23,6 +24,7 @@ interface GlSheetsViewProps {
   onSelectModule: (id: GlModuleId) => void;
   onStartModuleQuiz: (id: GlModuleId) => void;
   onOpenMemo: () => void;
+  onOpenCheatSheet: () => void;
 }
 
 const GL_TOC: Record<GlModuleId, { id: string; label: string }[]> = {
@@ -75,6 +77,7 @@ export const GlSheetsView: React.FC<GlSheetsViewProps> = ({
   onSelectModule,
   onStartModuleQuiz,
   onOpenMemo,
+  onOpenCheatSheet,
 }) => {
   const [clozeMode, setClozeMode] = useState(false);
   const mod = GL_MODULE_MAP[selectedModule];
@@ -150,6 +153,12 @@ export const GlSheetsView: React.FC<GlSheetsViewProps> = ({
             </div>
 
             <div className="flex flex-wrap gap-2 shrink-0">
+              <button
+                onClick={onOpenCheatSheet}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-500/20 transition cursor-pointer"
+              >
+                <FileText className="h-3.5 w-3.5" /> Fiche A4 Recto-Verso
+              </button>
               <button
                 onClick={onOpenMemo}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-pink-500/35 bg-pink-500/12 px-3.5 py-2 text-xs font-bold text-pink-800 dark:text-pink-300 hover:bg-pink-500/20 transition cursor-pointer"

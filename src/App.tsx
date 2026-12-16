@@ -45,6 +45,7 @@ import { GlExercisesView } from './components/gl/GlExercisesView';
 import { GlFlashcardsView } from './components/gl/GlFlashcardsView';
 import { GlQuizSuiteView } from './components/gl/GlQuizSuiteView';
 import { GlMemoDrawer } from './components/gl/GlMemoDrawer';
+import { GlCheatSheetModal } from './components/gl/GlCheatSheetModal';
 import { GL_WORKED_EXERCISES } from './data/gl/workedExercises';
 import { GL_FLASHCARDS } from './data/gl/flashcards';
 
@@ -70,8 +71,8 @@ const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
   gl: [
     { id: 'home', label: 'Accueil', sub: 'Patrons GoF, Tests & Évol.', icon: Home },
     { id: 'fiches', label: 'Fiches de cours', sub: '7 chapitres + Schémas UML', icon: BookOpen },
-    { id: 'exercices', label: 'Exercices corrigés', sub: `${GL_WORKED_EXERCISES.length} exos TD (§3.2–3.6)`, icon: ClipboardCheck },
-    { id: 'par-coeur', label: 'Spécial Patrons & Par Cœur', sub: '44 Q + 18 Duels + Drills', badge: '★', icon: Sparkles },
+    { id: 'exercices', label: 'Annales & Exos', sub: `${GL_WORKED_EXERCISES.length} annales + TD (§3.2–3.6)`, icon: ClipboardCheck },
+    { id: 'par-coeur', label: 'Spécial Patrons & Par Cœur', sub: '67 Q + 18 Duels + Drills', badge: '★', icon: Sparkles },
     { id: 'flashcards', label: 'Flashcards', sub: `${GL_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
     { id: 'quiz', label: 'Quiz & Jeux', sub: 'QCM rapides + Arène Patrons', icon: Gamepad2 },
   ],
@@ -151,6 +152,7 @@ export function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [asd3MemoOpen, setAsd3MemoOpen] = useState(false);
   const [glMemoOpen, setGlMemoOpen] = useState(false);
+  const [glCheatSheetOpen, setGlCheatSheetOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
 
   const meta = SUBJECT_META[subject];
@@ -582,6 +584,7 @@ export function App() {
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     onOpenMemo={() => setGlMemoOpen(true)}
+                    onOpenCheatSheet={() => setGlCheatSheetOpen(true)}
                   />
                 )}
                 {section === 'fiches' && (
@@ -595,6 +598,7 @@ export function App() {
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
                     onOpenMemo={() => setGlMemoOpen(true)}
+                    onOpenCheatSheet={() => setGlCheatSheetOpen(true)}
                   />
                 )}
                 {section === 'exercices' && (
@@ -626,6 +630,7 @@ export function App() {
 
       <Asd3MemoDrawer open={asd3MemoOpen} onClose={() => setAsd3MemoOpen(false)} />
       <GlMemoDrawer open={glMemoOpen} onClose={() => setGlMemoOpen(false)} />
+      <GlCheatSheetModal open={glCheatSheetOpen} onClose={() => setGlCheatSheetOpen(false)} />
       <MiniCalculator open={calcOpen && showCalc} onClose={() => setCalcOpen(false)} />
     </div>
   );
