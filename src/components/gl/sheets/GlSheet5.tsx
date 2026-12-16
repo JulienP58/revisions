@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CodeBlock,
   CourseBlock,
   KeyPointsList,
@@ -70,6 +71,13 @@ const StructuralCompareSvg: React.FC = () => (
 
 export const GlSheet5: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="gl"
+      what="Composer des objets pour former des structures souples : arbres uniformes (Composite), couches de fonctionnalités empilables (Décorateur), contrôle/chargement paresseux d’accès (Proxy) et interface simplifiée (Façade)."
+      why="Remplacer l’héritage rigide (explosion de sous-classes) par de la composition dynamique, et masquer la complexité d’un sous-système ou d’un appel réseau."
+      example="new SwordDecorator(new ShieldDecorator(new RealCharacter())) combine dynamiquement attaque ×5 et défense ×3 ; un ImageProxy évite de charger 400 photos du disque avant qu’elles ne soient affichées."
+    />
+
     <CourseBlock title="Pourquoi les patrons structuraux se ressemblent-ils en UML ?">
       <p>
         Les <strong>patrons structuraux</strong> organisent l’assemblage des classes et des objets afin de former des

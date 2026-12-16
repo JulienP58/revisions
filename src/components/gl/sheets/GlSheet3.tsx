@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CodeBlock,
   CourseBlock,
   KeyPointsList,
@@ -67,6 +68,13 @@ const MatrixRefactorSvg: React.FC = () => (
 
 export const GlSheet3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="gl"
+      what="Le refactoring consiste à nettoyer et restructurer la conception interne d’un code existant SANS changer son comportement visible (même les bugs sont conservés !), pour éliminer les « Code Smells » (mauvaises odeurs)."
+      why="Rendre un logiciel lisible, modulaire et facile à faire évoluer en enchaînant de petites transformations sûres (Rename, Extract Method, Move, Push Down…) vérifiées par les tests unitaires."
+      example="Extraire un bloc complexe d’une longue méthode dans atCapacity() et grow() (Extract Method), ou remplacer 5 constructeurs ambigus de Loan par Loan.createTermLoan(...) sans changer ce que fait le programme."
+    />
+
     {/* 01 : Évolution, Définition & Opérations */}
     <SectionHeading
       id="g3-ops"

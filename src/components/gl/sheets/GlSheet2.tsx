@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CodeBlock,
   CourseBlock,
   KeyPointsList,
@@ -55,6 +56,13 @@ const TestCaseUmlSvg: React.FC = () => (
 
 export const GlSheet2: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="gl"
+      what="Concevoir et automatiser des tests unitaires et d’intégration fiables (Given-When-Then, JUnit 5, tests paramétrés, TDD) pilotés par Maven (Surefire vs Failsafe)."
+      why="Détecter les régressions automatiquement, localiser une faute instantanément (en exécutant le moins de code possible) et oser refactoriser sans rien casser."
+      example="Un @ParameterizedTest avec @ValueSource(ints = {1700, 1800, 1900}) vérifie en 3 lignes que ces années séculaires ne sont pas bissextiles, sans boucle for dans le test."
+    />
+
     {/* 01 : Anatomie & Règles d'or */}
     <SectionHeading
       id="g2-anatomie"

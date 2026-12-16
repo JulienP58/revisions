@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CodeBlock,
   CourseBlock,
   FormulaCard,
@@ -19,6 +20,13 @@ export const Asd3Sheet1: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
   onOpenCalc,
 }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="asd3"
+      what="Mesurer le coût (temps et mémoire) des structures de base (tableaux, listes, hachage), trier sans comparaisons (dénombrement) et parcourir un arbre binaire en une seule passe."
+      why="Savoir instantanément quelle structure choisir et éviter le piège classique des parcours d’arbres en O(n²) quand Θ(n) suffit."
+      example="Sur 1 024 éléments triés, la dichotomie trouve une valeur en au plus 11 comparaisons ; sur des entiers de 1 à 100, le tri par dénombrement trie en Θ(n + 100) sans jamais comparer deux clés."
+    />
+
     {/* 01 - Structures & Tableau des complexités */}
     <SectionHeading
       id="a1-structures"

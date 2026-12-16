@@ -14,6 +14,53 @@ import {
 import { MathFormula } from '../MathText';
 import { Cloze } from '../Cloze';
 
+export const ChapterTldr: React.FC<{
+  subject?: 'asd3' | 'gl';
+  what: React.ReactNode;
+  why: React.ReactNode;
+  example: React.ReactNode;
+}> = ({ subject = 'asd3', what, why, example }) => {
+  const accent =
+    subject === 'gl'
+      ? {
+          wrap: 'border-rose-200/80 dark:border-rose-900/50 bg-gradient-to-br from-rose-50/75 via-white to-pink-50/40 dark:from-rose-950/25 dark:via-zinc-900 dark:to-pink-950/15',
+          badge: 'bg-rose-600 text-white',
+          label: 'text-rose-700 dark:text-rose-400',
+        }
+      : {
+          wrap: 'border-sky-200/80 dark:border-sky-900/50 bg-gradient-to-br from-sky-50/75 via-white to-cyan-50/40 dark:from-sky-950/25 dark:via-zinc-900 dark:to-cyan-950/15',
+          badge: 'bg-sky-600 text-white',
+          label: 'text-sky-700 dark:text-sky-400',
+        };
+
+  return (
+    <div className={`rounded-2xl border p-4 sm:p-5 shadow-2xs space-y-3 ${accent.wrap}`}>
+      <div className="flex items-center gap-2">
+        <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${accent.badge}`}>
+          <Sparkles className="h-3 w-3" /> En 30 secondes
+        </span>
+        <span className="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">
+          C’est quoi ce chapitre concrètement ?
+        </span>
+      </div>
+      <div className="grid gap-3 md:grid-cols-3 text-xs sm:text-[13px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+        <div className="rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-950/60 p-3 space-y-1">
+          <p className={`text-[10px] font-extrabold uppercase tracking-wider ${accent.label}`}>En clair</p>
+          <div>{what}</div>
+        </div>
+        <div className="rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-950/60 p-3 space-y-1">
+          <p className={`text-[10px] font-extrabold uppercase tracking-wider ${accent.label}`}>À quoi ça sert</p>
+          <div>{why}</div>
+        </div>
+        <div className="rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-950/60 p-3 space-y-1">
+          <p className={`text-[10px] font-extrabold uppercase tracking-wider ${accent.label}`}>Exemple concret</p>
+          <div>{example}</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const SectionHeading: React.FC<{
   id?: string;
   num: string;

@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CodeBlock,
   CourseBlock,
   FormulaCard,
@@ -16,6 +17,13 @@ import { PlsscMemoVsNaiveSvg } from '../Asd3SheetVisuals';
 
 export const Asd3Sheet6: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="asd3"
+      what="Accélérer un algorithme récursif qui recalcule les mêmes sous-problèmes en mémorisant chaque résultat dans un tableau (mémoïsation Top-Down ou boucle Bottom-Up)."
+      why="Faire chuter un temps exponentiel inutilisable Θ(2ⁿ) vers un temps polynomial O(n²) — appliqué ici à la Plus Longue Sous-Séquence Croissante (PLSSC)."
+      example="Sur S = [10, 4, 6, 3, 7, 8], on remplit L[i] de droite à gauche : L = [1, 4, 3, 3, 2, 1], donc la PLSSC vaut max(L) = 4 (la suite 4, 6, 7, 8 reconstruite via suiv[])."
+    />
+
     {/* 01 - Intuition & Comparaison des paradigmes */}
     <SectionHeading
       id="a6-rec"

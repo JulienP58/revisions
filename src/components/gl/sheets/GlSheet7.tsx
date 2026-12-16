@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CourseBlock,
   KeyPointsList,
   MiniExercise,
@@ -110,6 +111,13 @@ const MaintenanceAndReengSvg: React.FC = () => (
 
 export const GlSheet7: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="gl"
+      what="Comprendre pourquoi un logiciel vieillit (dette technique, code legacy, 8 lois de Lehman), comment se répartit la maintenance (4 types) et comment moderniser un système existant (réingénierie, métriques, norme ISO 14764)."
+      why="Dans l’industrie, plus de 70 % du coût d’un logiciel vient de son évolution après la mise en production — savoir diagnostiquer, mesurer et planifier cette évolution est essentiel."
+      example="La maintenance perfective (nouvelles fonctionnalités/perfs) représente 50–55 % de l’effort total (contre seulement ~20 % de correction de bugs), et Eclipse MoDisco permet la rétro-ingénierie code → modèle."
+    />
+
     {/* 01 : Définitions, Vieillissement, Dette Technique & Legacy */}
     <SectionHeading
       id="g7-fondamentaux"

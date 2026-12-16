@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CodeBlock,
   CourseBlock,
   FormulaCard,
@@ -19,6 +20,13 @@ export const Asd3Sheet5: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
   onOpenCalc,
 }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="asd3"
+      what="Compresser des données sans perte en donnant des codes binaires courts aux symboles fréquents et longs aux symboles rares via un arbre binaire préfixe optimal."
+      why="Réduire drastiquement la taille d’un fichier tout en garantissant un décodage unique bit par bit sans séparateur (et sans même transmettre l’arbre en version canonique)."
+      example="Pour les blocs 00 (25×), 10 (24×) et 01 (1×), Huffman donne 0, 11 et 10 : le fichier passe de 100 bits (codage fixe) à 75 bits (somme des nœuds internes 25 + 50), soit 25 % de gain."
+    />
+
     {/* 01 - Codage de Huffman : principe & construction */}
     <SectionHeading
       id="a5-huffman"

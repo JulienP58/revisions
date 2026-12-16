@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CodeBlock,
   CourseBlock,
   KeyPointsList,
@@ -75,6 +76,13 @@ const RiskDomainSvg: React.FC = () => (
 
 export const GlSheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="gl"
+      what="Maîtriser la création contrôlée d’objets (Singleton, Factory Method, Abstract Factory, Flyweight), concevoir des classes immuables vs muables, et traduire un modèle UML en collections Java (JCF)."
+      why="Découpler les clients du mot-clé new, économiser la mémoire sur des millions de petits objets, et garantir la sûreté thread-safe / clés de Map grâce à l’immuabilité."
+      example="ImmutableRGB (final class + champs private final + invert() retournant new ImmutableRGB), System.getInstance() via classe interne Holder, ou ImmutableInt.valueOf(42) qui réutilise un cache [0..255]."
+    />
+
     {/* 01 : Culture & Fondamentaux des Patrons */}
     <SectionHeading
       id="g4-principes"

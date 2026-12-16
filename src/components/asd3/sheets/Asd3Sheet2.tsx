@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CodeBlock,
   CourseBlock,
   FormulaCard,
@@ -19,6 +20,13 @@ export const Asd3Sheet2: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
   onOpenCalc,
 }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="asd3"
+      what="Organiser des clés dans un Arbre Binaire de Recherche (≤ à gauche, > à droite), découper/trouver le successeur en O(h) et exploiter les arbres (reconstruction, R-quadtree)."
+      why="Obtenir des recherches, insertions et requêtes d’ordre rapides sans décaler tout un tableau à chaque modification."
+      example="Pour vérifier qu’un arbre est un ABR, on transmet l’intervalle autorisé ]min, max] en descendant (Θ(n)) ; pour couper un ABR autour de 66, on ne descend qu’une seule branche en O(h)."
+    />
+
     {/* 01 - ABR & Pièges */}
     <SectionHeading
       id="a2-abr"

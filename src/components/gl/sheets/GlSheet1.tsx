@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CodeBlock,
   CourseBlock,
   KeyPointsList,
@@ -13,6 +14,13 @@ import { Cloze } from '../../Cloze';
 
 export const GlSheet1: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="gl"
+      what="Écrire du code Java robuste au quotidien : valider les entrées (gardes) vs bugs internes (assertions), gérer null proprement, tracer avec des logs et traduire un diagramme UML en code."
+      why="Éviter les NullPointerException silencieux, localiser les bugs immédiatement et maintenir l’intégrité des liens entre objets (associations bidirectionnelles)."
+      example="Dans ArrayList.get(index) (public), on met une garde qui lève IndexOutOfBoundsException ; dans resolve(index) (private), on met assert index < size ; pour Task ↔ Event, on fait unset des 2 côtés puis basicSet."
+    />
+
     {/* 01 : Assertive vs Defensive */}
     <SectionHeading
       id="g1-assertive"

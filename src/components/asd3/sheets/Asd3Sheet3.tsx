@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CodeBlock,
   CourseBlock,
   FormulaCard,
@@ -15,6 +16,13 @@ import { AvlDrotdSvg, AvlFibonacciSvg, AvlSimpleRotationsSvg } from '../Asd3Shee
 
 export const Asd3Sheet3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="asd3"
+      what="Un ABR auto-équilibré où chaque nœud garde une différence de hauteurs bal = h(D) − h(G) dans {−1, 0, +1}, corrigée en O(1) par 4 rotations (ROTG, ROTD, DROTG, DROTD)."
+      why="Empêcher un ABR de dégénérer en peigne O(n) et garantir recherche, insertion et suppression en O(log n) au pire cas."
+      example="Insérer 10, 20, 30 crée un déséquilibre (+2, +1) à droite : une simple ROTG(10) fait monter 20 à la racine (10 à gauche, 30 à droite) en 2 réaffectations de pointeurs."
+    />
+
     {/* 01 - Définition, Tableau décisionnel & Schémas des 4 rotations */}
     <SectionHeading
       id="a3-rotations"

@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CodeBlock,
   CourseBlock,
   KeyPointsList,
@@ -80,6 +81,13 @@ const StateAndDispatchSvg: React.FC = () => (
 
 export const GlSheet6: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="gl"
+      what="Organiser les responsabilités et les échanges entre objets : changer de comportement selon un état (État) ou un algo choisi (Stratégie), fixer un squelette (Template Method), encapsuler des actions (Commande), parcourir (Itérateur) et supprimer null (Objet nul)."
+      why="Éliminer les gros blocs if/switch impossibles à étendre, découpler l’appelant de l’action exécutée et résoudre le simple dispatch de Java grâce au Double Dispatch."
+      example="Une machine d’état Thread délègue run()/sleep()/interrupt() à des classes Ready, Running, Blocked, Terminated au lieu d’empiler des if (state == ...) dans chaque méthode."
+    />
+
     <StateAndDispatchSvg />
 
     {/* 01 : État & Template Method */}

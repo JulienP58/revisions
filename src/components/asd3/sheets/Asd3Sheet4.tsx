@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   Callout,
+  ChapterTldr,
   CodeBlock,
   CourseBlock,
   FormulaCard,
@@ -16,6 +17,13 @@ import { DagNoirVsVoitRougeSvg, GraphRepSvg } from '../Asd3SheetVisuals';
 
 export const Asd3Sheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-8">
+    <ChapterTldr
+      subject="asd3"
+      what="Représenter un graphe (matrice vs listes), trouver les plus courts chemins non pondérés (BFS), propager des infos dans un DAG en 1 DFS et tester une suite de degrés (Havel-Hakimi)."
+      why="Modéliser tout réseau (routes, dépendances de tâches, liens sociaux) et résoudre les requêtes en temps linéaire Θ(n + m)."
+      example="Sur un réseau de métro non pondéré, un BFS (file FIFO) trouve le trajet avec le moins de stations ; pour tester si [3, 3, 1, 1] est un graphe valide, Havel-Hakimi échoue en 2 étapes sur un degré négatif."
+    />
+
     {/* 01 - Représentations & BFS/DFS */}
     <SectionHeading
       id="a4-rep"
