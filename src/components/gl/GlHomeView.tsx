@@ -6,6 +6,7 @@ import {
   Boxes,
   Brain,
   ClipboardCheck,
+  Code2,
   FileText,
   Flame,
   GraduationCap,
@@ -31,6 +32,7 @@ interface GlHomeViewProps {
   onStartQuizMode: (mode: GlQuizMode, moduleId?: GlModuleId | 'all') => void;
   onOpenMemo: () => void;
   onOpenCheatSheet: () => void;
+  onOpenCatalogue: (tab: 'smells' | 'patterns') => void;
 }
 
 export const GlHomeView: React.FC<GlHomeViewProps> = ({
@@ -39,6 +41,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
   onStartQuizMode,
   onOpenMemo,
   onOpenCheatSheet,
+  onOpenCatalogue,
 }) => {
   return (
     <div className="space-y-9">
@@ -75,6 +78,13 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
               >
                 <BookOpen className="h-4 w-4" />
                 6 Fiches de cours
+              </button>
+              <button
+                onClick={() => onOpenCatalogue('smells')}
+                className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/20 transition cursor-pointer"
+              >
+                <Code2 className="h-4 w-4" />
+                Smells &amp; Patrons (Code)
               </button>
               <button
                 onClick={onOpenCheatSheet}
@@ -336,7 +346,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
             {
               icon: ListChecks,
               title: `QCM par Chapitre (${GL_QUIZ_QUESTIONS.length})`,
-              desc: 'Filtrable de G1 à G7 avec justifications détaillées.',
+              desc: 'Filtrable de G1 à G6 avec justifications détaillées.',
               accent: 'text-pink-600 dark:text-pink-400 bg-pink-500/10',
               onClick: () => onStartQuizMode('qcm', 'all'),
             },
@@ -364,7 +374,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
             {
               icon: Boxes,
               title: `Ateliers Pas à Pas (${GL_WORKSHOP_CHALLENGES.length})`,
-              desc: 'Kerievsky, Double Dispatch, Risk, État, Audit Smells & ISO.',
+              desc: 'Kerievsky, Double Dispatch, Risk, État, Audit Smells & Tests.',
               accent: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
               onClick: () => onStartQuizMode('workshop'),
             },

@@ -7,6 +7,7 @@ import {
   Calculator,
   ChevronRight,
   ClipboardCheck,
+  Code2,
   Gamepad2,
   Home,
   Layers,
@@ -46,6 +47,7 @@ import { GlFlashcardsView } from './components/gl/GlFlashcardsView';
 import { GlQuizSuiteView } from './components/gl/GlQuizSuiteView';
 import { GlMemoDrawer } from './components/gl/GlMemoDrawer';
 import { GlCheatSheetModal } from './components/gl/GlCheatSheetModal';
+import { CatalogueTab, GlSmellsPatternsView } from './components/gl/GlSmellsPatternsView';
 import { GL_WORKED_EXERCISES } from './data/gl/workedExercises';
 import { GL_FLASHCARDS } from './data/gl/flashcards';
 
@@ -71,6 +73,7 @@ const NAV_BY_SUBJECT: Record<SubjectId, NavEntry[]> = {
   gl: [
     { id: 'home', label: 'Accueil', sub: 'Patrons GoF, Smells & Tests', icon: Home },
     { id: 'fiches', label: 'Fiches de cours', sub: '6 chapitres + Schémas UML', icon: BookOpen },
+    { id: 'catalogue', label: 'Smells & Patrons (Code)', sub: '25 Smells + 25 Patrons Java', badge: 'CODE', icon: Code2 },
     { id: 'exercices', label: 'Annales & Exos', sub: `${GL_WORKED_EXERCISES.length} annales + TD (§3.2–3.6)`, icon: ClipboardCheck },
     { id: 'par-coeur', label: 'Spécial Patrons & Par Cœur', sub: '67 Q + 18 Duels + Drills', badge: '★', icon: Sparkles },
     { id: 'flashcards', label: 'Flashcards', sub: `${GL_FLASHCARDS.length} cartes recto/verso`, icon: Layers },
@@ -145,6 +148,7 @@ export function App() {
 
   // CEL (GL) state
   const [selectedGlModule, setSelectedGlModule] = useState<GlModuleId>('g1');
+  const [glCatalogueTab, setGlCatalogueTab] = useState<CatalogueTab>('smells');
   const [glQuizMode, setGlQuizMode] = useState<GlQuizMode>('hub');
   const [glQuizFilter, setGlQuizFilter] = useState<GlModuleId | 'all'>('all');
 
@@ -583,6 +587,19 @@ export function App() {
                       setSection('quiz');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }}
+                    onOpenMemo={() => setGlMemoOpen(true)}
+                    onOpenCheatSheet={() => setGlCheatSheetOpen(true)}
+                    onOpenCatalogue={(tab) => {
+                      setGlCatalogueTab(tab);
+                      setSection('catalogue');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                  />
+                )}
+                {section === 'catalogue' && (
+                  <GlSmellsPatternsView
+                    key={glCatalogueTab}
+                    initialTab={glCatalogueTab}
                     onOpenMemo={() => setGlMemoOpen(true)}
                     onOpenCheatSheet={() => setGlCheatSheetOpen(true)}
                   />

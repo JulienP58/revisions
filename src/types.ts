@@ -7,6 +7,7 @@ export type GlModuleId = 'g1' | 'g2' | 'g3' | 'g4' | 'g5' | 'g6';
 export type NavSection =
   | 'home'
   | 'fiches'
+  | 'catalogue'
   | 'exercices'
   | 'par-coeur'
   | 'flashcards'
