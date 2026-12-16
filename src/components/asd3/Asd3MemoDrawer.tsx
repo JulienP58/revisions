@@ -2,18 +2,118 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { BookMarked, Search, X } from 'lucide-react';
 import { MathFormula } from '../MathText';
 
-type Asd3MemoTab = 'arbres' | 'avl' | 'graphes' | 'huffman-dp';
+type Asd3MemoTab = 'declics' | 'arbres' | 'avl' | 'graphes' | 'huffman-dp';
 
 interface Asd3MemoItem {
   tab: Asd3MemoTab;
   title: string;
   tag: string;
   tex?: string;
+  code?: string;
   points: string[];
   keywords: string;
 }
 
 const ASD3_MEMO_ITEMS: Asd3MemoItem[] = [
+  /* ===================== DÉCLICS F6 · F8 · F9 ===================== */
+  {
+    tab: 'declics',
+    title: 'Listes d’adjacence Succ, Arc vs Arête & Degré entrant d⁻(v)',
+    tag: 'Feuille 6 · Ex 1',
+    code: `Tableau Succ (taille n = 4) :
+  1 ──▶ [ 2 | • ] ──▶ [ 3 | ∅ ]   (arcs 1 → 2 et 1 → 3)
+  2 ──▶ [ 3 | ∅ ]                 (arc  2 → 3)
+  3 ──▶ ∅                         (aucun arc sortant)
+  4 ──▶ [ 1 | ∅ ]                 (arc  4 → 1)
+
+// Degré entrant d⁻(v) en listes (style TD avec Contains récursif) :
+degre ← 0
+Pour u de 1 à n faire
+  Si Contains(Succ[u], v) alors degre ← degre + 1`,
+    points: [
+      'Vocabulaire : dans un graphe orienté, 1 → 3 est un ARC (sens important) ; dans un graphe non orienté, 1 — 3 est une ARÊTE. On note toujours n = nombre de sommets, m = nombre d’arcs/arêtes.',
+      'Une liste d’adjacence Succ est un tableau de n cases (une par sommet) pointant vers la liste chaînée de ses successeurs (L.elt = voisin, L.next = suite). Mémoire totale : Θ(n + m) car il y a n cases et m maillons.',
+      'Pour d⁻(v) (flèches qui ARRIVENT en v) : en matrice M, on lit juste la colonne v → Θ(n). En listes Succ, les arcs arrivant en v sont dispersés dans les listes des autres sommets → il faut tester Contains(Succ[u], v) pour tout u de 1 à n.',
+      'Pourquoi la complexité en listes est O(n + m) et PAS O(n × m) ? Parce que la boucle interne ne fait pas m tours par sommet : au total sur les n listes, on parcourt chaque arc au plus une fois (Σ |Succ[u]| = m).',
+    ],
+    keywords: 'arc arete liste adjacence successeur degre entrant matrice contains n+m feuille 6',
+  },
+  {
+    tab: 'declics',
+    title: 'BFS (Plus court chemin) & DFS sur DAG (s.noir)',
+    tag: 'Feuille 6 · Ex 2',
+    code: `// BFS (File FIFO) : dist[s] = -1 ("non visité"), dist[x] = 0
+// À chaque découverte de v depuis u : dist[v] ← dist[u] + 1 ; pere[v] ← u ; Enfiler(F, v)
+// Remonter pere[] depuis y avec AjouterEnTete -> chemin dans le sens x → ... → y
+
+// DFS_Noir(s) sur un DAG :
+visite[s] ← Vrai
+s.noir ← (s.couleur = noir)
+Pour tout v ∈ Succ[s] faire
+  Si NON visite[v] alors DFS_Noir(v)
+  Si v.noir = Vrai alors s.noir ← Vrai`,
+    points: [
+      'BFS explore par vagues (distance 0, puis 1, puis 2…) grâce à une file FIFO : la première fois qu’on atteint y est forcément un plus court chemin. Complexité : Θ(n + m) en listes, Θ(n²) en matrice.',
+      'Toujours marquer dist[v] au moment où on ENFILE v (pas au défilement) pour éviter d’enfiler le même sommet en double.',
+      'Dans DFS_Noir(s), l’hypothèse DAG (sans cycle) est indispensable : si v est déjà visité, son appel DFS_Noir(v) est déjà terminé, donc v.noir a déjà sa valeur définitive (sinon un cycle fausserait le résultat).',
+    ],
+    keywords: 'bfs file fifo plus court chemin pere dfs dag noir cycle feuille 6',
+  },
+  {
+    tab: 'declics',
+    title: 'Suites graphiques : la recette Havel-Hakimi en 4 étapes',
+    tag: 'Feuille 6 · Ex 3',
+    points: [
+      '1) Somme des degrés impaire → PAS graphique direct (car Σ d = 2m est toujours pair).',
+      '2) Trier la suite en ordre décroissant : s’il n’y a que des 0 → GRAPHIQUE (OUI).',
+      '3) Retirer le 1er élément d : si d > nombre d’éléments restants → NON. Sinon, faire −1 sur les d éléments suivants (si un élément devient négatif, −1 → NON).',
+      '4) Ne JAMAIS oublier de RE-TRIER par ordre décroissant après la soustraction, puis recommencer à l’étape 2 !',
+    ],
+    keywords: 'havel hakimi suite graphique somme paire trier decroissant feuille 6',
+  },
+  {
+    tab: 'declics',
+    title: 'Huffman : Peigne vs Équilibré, Canonique (+1) & Blocs de 2 bits',
+    tag: 'Feuille 8 · Ex 1–3',
+    code: `Règle du Huffman canonique (longueurs C:1, B:2, A:3, E:4, D:5, F:5) :
+  C (1) : 0
+  B (2) : (0 + 1) << 1     = 10       (+1 en binaire, puis +1 zéro à droite)
+  A (3) : (10 + 1) << 1    = 110
+  E (4) : (110 + 1) << 1   = 1110
+  D (5) : (1110 + 1) << 1  = 11110
+  F (5) : (11110 + 1) << 0 = 11111    (même longueur -> pas de zéro ajouté)`,
+    points: [
+      'Huffman ne donne PAS toujours un peigne ! Peigne = fréquences très déséquilibrées (ex. Fibonacci 1,1,2,3,5,8,13,21). Fréquences proches (ex. 5,6,7,8) → arbre équilibré.',
+      'Mettre en canonique = jeter les choix 0/1 de l’arbre et ne garder que les longueurs, trier par longueur croissante (puis ordre alphabétique), puis générer les codes avec la règle du +1 en binaire + zéros à droite.',
+      'Décodage sans arbre (Ex 2 Q2) : on trie les lettres par FRÉQUENCE DÉCROISSANTE (plus fréquente = code plus court → C, B, A, E, D, F), on colle la distribution (1, 1, 1, 1, 2) dessus pour avoir les longueurs, on refait le +1, puis on découpe le flux binaire de gauche à droite.',
+      'Blocs de 2 bits sur les nombres premiers < 100 (Ex 3) : chaque bloc = (impair, pair). Seul 2 est premier pair → 11 : 0 fois, 01 : 1 fois (1,2), 10 : 24 fois, 00 : 25 fois ⇒ 25×1 + 24×2 + 1×2 = 75 bits (gain 25 %).',
+    ],
+    keywords: 'huffman peigne equilibre canonique +1 frequence decroissante distribution blocs premiers feuille 8',
+  },
+  {
+    tab: 'declics',
+    title: 'PLSSC & Mémoïsation : sauter des cases, remplir L et les 3 if',
+    tag: 'Feuille 9 · Ex 1',
+    code: `// Remplir L à la main : de DROITE (i = n) vers GAUCHE (i = 1)
+// Pour S[i], regarder les S[j] > S[i] à droite -> max(L[j]) + 1
+
+Procédure PLSSCAvecMemoire(i)         // L[1..n] global initialisé à 0
+  best ← 0
+  Pour j de i + 1 à n faire
+    Si S[j] > S[i] alors              // (0) droit de sauter de i vers j ?
+      Si L[j] = 0 alors               // (1) L[j] encore vide ? -> calculer 1 seule fois
+        PLSSCAvecMemoire(j)
+      Si L[j] > best alors            // (2) meilleur record trouvé ?
+        best ← L[j]
+  L[i] ← 1 + best                     // ne retourne rien : range dans L[i]`,
+    points: [
+      'Déclic clé : une SOUS-SÉQUENCE a le droit de SAUTER des éléments (ex. 3 → 8 → 12 → [saute 1, 3, 9] → 13 → 14 → 15 → 16). C’est pour ça que j parcourt TOUT ce qui est à droite de i jusqu’à n !',
+      'Sans mémoire (PLSSCSansMemoire) : on recalcule les mêmes L[j] en boucle → pire cas (suite strictement croissante) T(i) = 2^(n−i) ⇒ Θ(2^n).',
+      'Avec mémoïsation (tableau L initialisé à 0) : grâce à « Si L[j] = 0 », chaque PLSSCAvecMemoire(k) n’est exécuté qu’UNE seule fois en O(n − k) ⇒ complexité totale O(n²) en temps et Θ(n) en mémoire.',
+      'Ne pas oublier d’appeler sur tous les i non encore calculés (car la PLSSC ne commence pas forcément en i = 1), puis la réponse finale est max(L[1..n]).',
+    ],
+    keywords: 'plssc sous sequence sauter remplir tableau L droite gauche memoisation 3 if O(n2) 2^n feuille 9',
+  },
   {
     tab: 'arbres',
     title: 'Complexités fondamentales : Tris, Dichotomie & Hachage',
@@ -113,7 +213,7 @@ const ASD3_MEMO_ITEMS: Asd3MemoItem[] = [
 ];
 
 export const Asd3MemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
-  const [tab, setTab] = useState<Asd3MemoTab>('avl');
+  const [tab, setTab] = useState<Asd3MemoTab>('declics');
   const [query, setQuery] = useState('');
 
   useEffect(() => {
@@ -190,6 +290,7 @@ export const Asd3MemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = 
           {!q && (
             <div className="flex flex-wrap gap-1.5">
               {[
+                { id: 'declics' as Asd3MemoTab, label: 'Déclics F6 · F8 · F9' },
                 { id: 'arbres' as Asd3MemoTab, label: 'Tri & ABR' },
                 { id: 'avl' as Asd3MemoTab, label: 'AVL & Rotations' },
                 { id: 'graphes' as Asd3MemoTab, label: 'Graphes & DAG' },
@@ -227,6 +328,11 @@ export const Asd3MemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = 
                 <div className="rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-3 py-2 overflow-x-auto">
                   <MathFormula block tex={item.tex} />
                 </div>
+              )}
+              {item.code && (
+                <pre className="rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-950 px-3.5 py-2.5 font-mono text-[11px] sm:text-xs text-sky-200 leading-relaxed overflow-x-auto whitespace-pre">
+                  {item.code}
+                </pre>
               )}
               <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
                 {item.points.map((pt, i) => (
