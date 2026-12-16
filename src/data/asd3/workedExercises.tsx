@@ -14,7 +14,6 @@ export const ASD3_EXERCISE_GROUP_LABELS: { id: Asd3ExerciseGroup | 'all'; label:
   { id: 'f4', label: 'F4 · AVL' },
   { id: 'f4p', label: 'F4+ · Révisions 1' },
   { id: 'f6', label: 'F6 · Graphes' },
-  { id: 'f7', label: 'F7 · Gloutons' },
   { id: 'f8', label: 'F8 · Huffman' },
   { id: 'f9', label: 'F9 · Prog. Dyn.' },
   { id: 'f10', label: 'F10 · Révisions 2' },

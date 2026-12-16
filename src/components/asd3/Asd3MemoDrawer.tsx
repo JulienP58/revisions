@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { BookMarked, Search, X } from 'lucide-react';
 import { MathFormula } from '../MathText';
 
-type Asd3MemoTab = 'arbres' | 'avl' | 'graphes' | 'glouton-dp';
+type Asd3MemoTab = 'arbres' | 'avl' | 'graphes' | 'huffman-dp';
 
 interface Asd3MemoItem {
   tab: Asd3MemoTab;
@@ -83,23 +83,23 @@ const ASD3_MEMO_ITEMS: Asd3MemoItem[] = [
       'Par le lemme des poignées de main, la somme des degrés d’un graphe non orienté vaut 2m et doit donc être paire. Cette condition est nécessaire mais non suffisante (par exemple, la suite 3, 3, 1, 1 a une somme paire mais n’est pas graphique).',
       'Algorithme de Havel-Hakimi : on trie la suite par ordre décroissant et l’on retire le plus grand degré d₁. Si d₁ = 0, la suite est graphique ; si d₁ dépasse le nombre de sommets restants, elle ne l’est pas ; sinon on soustrait 1 aux d₁ degrés suivants (un résultat négatif implique l’échec) et l’on répète.',
     ],
-    keywords: 'suite graphique havel hakimi degre somme paire glouton',
+    keywords: 'suite graphique havel hakimi degre somme paire',
   },
   {
-    tab: 'glouton-dp',
-    title: 'Algorithmes gloutons, ACM (Kruskal / Prim) & Huffman',
-    tag: 'Feuilles 7 & 8',
+    tab: 'huffman-dp',
+    title: 'Codage de Huffman, Fibonacci & Huffman Canonique',
+    tag: 'Feuille 8',
     tex: '\\text{Huffman canonique} : \\text{code}_{i+1} = (\\text{code}_i + 1) \\ll (\\ell_{i+1}-\\ell_i)',
     points: [
-      'Sélection d’intervalles : le critère optimal consiste à trier les activités par date de fin croissante, puis à accepter chaque activité j vérifiant début[j] ≥ dernièreFin, pour un coût total en O(n log n).',
-      'Arbre Couvrant Minimum (ACM) : il relie les n sommets par exactement n − 1 arêtes de poids total minimal, sans cycle (Kruskal trie toutes les arêtes et évite les cycles ; Prim fait croître l’arbre depuis un sommet).',
-      'Stations-service : la stratégie optimale consiste à ne faire le plein que lorsque l’autonomie restante devient strictement inférieure à la distance jusqu’à la prochaine station, en temps linéaire Θ(k).',
-      'Codage de Huffman : lorsque les fréquences suivent la suite de Fibonacci, l’arbre optimal dégénère en un peigne de hauteur n − 1. Le codage canonique reconstruit les codes uniquement à partir de leurs longueurs.',
+      'Principe du code préfixe : tous les symboles sont placés aux feuilles d’un arbre binaire strict (n feuilles, n − 1 nœuds internes). La longueur totale compressée vaut Σ fᵢ · ℓᵢ, égale à la somme des poids de tous les nœuds internes.',
+      'Construction en O(n log n) : on maintient un tas min et l’on fusionne à chaque étape les deux arbres de plus faibles poids jusqu’à obtenir un arbre unique.',
+      'Codage de Huffman sur Fibonacci : lorsque les fréquences suivent la suite de Fibonacci, l’arbre optimal dégénère en un peigne de hauteur n − 1.',
+      'Huffman canonique : on ne transmet que les longueurs ℓ (pas l’arbre). En triant par longueur croissante puis ordre alphabétique, la formule ci-dessus reconstruit exactement les codes.',
     ],
-    keywords: 'glouton intervalle kruskal prim acm station huffman fibonacci canonique prefixe',
+    keywords: 'huffman fibonacci canonique prefixe tas compression blocs',
   },
   {
-    tab: 'glouton-dp',
+    tab: 'huffman-dp',
     title: 'Programmation dynamique : PLSSC & Mémoïsation',
     tag: 'Feuille 9',
     tex: 'L[i] = 1 + \\max\\bigl(\\{0\\}\\cup\\{L[j] \\mid j>i,\\, S[j]>S[i]\\}\\bigr)',
@@ -174,7 +174,7 @@ export const Asd3MemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = 
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher (ex : DROTG, Havel-Hakimi, Kruskal, Huffman, PLSSC, Coupure…)"
+              placeholder="Rechercher (ex : DROTG, Havel-Hakimi, Huffman, PLSSC, Coupure…)"
               className="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 pl-9 pr-8 py-2 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:border-sky-500 focus:outline-none"
             />
             {query && (
@@ -193,7 +193,7 @@ export const Asd3MemoDrawer: React.FC<{ open: boolean; onClose: () => void }> = 
                 { id: 'arbres' as Asd3MemoTab, label: 'Tri & ABR' },
                 { id: 'avl' as Asd3MemoTab, label: 'AVL & Rotations' },
                 { id: 'graphes' as Asd3MemoTab, label: 'Graphes & DAG' },
-                { id: 'glouton-dp' as Asd3MemoTab, label: 'Gloutons, Huffman & DP' },
+                { id: 'huffman-dp' as Asd3MemoTab, label: 'Huffman & Prog. Dyn.' },
               ].map((t) => (
                 <button
                   key={t.id}

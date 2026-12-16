@@ -23,30 +23,30 @@ export const Asd3Sheet6: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       subtitle="Feuille 9 Exercice 1 — Sous-problèmes chevauchants et passage de Θ(2^n) à O(n²)."
     />
 
-    <CourseBlock title="Quand choisir la programmation dynamique plutôt qu’un glouton ou diviser-pour-régner ?">
+    <CourseBlock title="Quand choisir la programmation dynamique plutôt que diviser-pour-régner ?">
       <p>
-        Lorsque l’approche gloutonne échoue parce qu’un choix local ne garantit pas l’optimum global, on peut explorer
-        récursivement tous les choix possibles. Toutefois, une récursion naïve résout souvent des millions de fois{' '}
-        <strong>les mêmes sous-problèmes</strong> : on parle de <strong>chevauchement de sous-problèmes</strong>. La
-        programmation dynamique consiste à calculer chaque sous-problème <strong>une seule fois</strong> et à stocker
-        son résultat dans un tableau pour le relire en <code>O(1)</code>.
+        Lorsqu’un problème d’optimisation possède une sous-structure optimale mais qu’une récursion naïve résout des
+        millions de fois <strong>les mêmes sous-problèmes</strong>, on parle de{' '}
+        <strong>chevauchement de sous-problèmes</strong>. La programmation dynamique consiste à calculer chaque
+        sous-problème <strong>une seule fois</strong> et à stocker son résultat dans un tableau pour le relire en{' '}
+        <code>O(1)</code>.
       </p>
     </CourseBlock>
 
     <SheetTable
-      headers={['Paradigme', 'Relation entre sous-problèmes', 'Mémoire / Retour arrière', 'Exemples vus en ASD 3']}
+      headers={['Approche', 'Relation entre sous-problèmes', 'Mémoire / Stockage', 'Exemples vus en ASD 3']}
       rows={[
         [
           <strong>Diviser pour régner</strong>,
           'Sous-problèmes INDÉPENDANTS (disjoints).',
           'Pas de table de mémoïsation nécessaire.',
-          'Recherche dichotomique, Tri Fusion.',
+          'Recherche dichotomique, Tri Fusion, Construction AVL.',
         ],
         [
-          <strong>Algorithme glouton</strong>,
-          '1 seul choix local définitif à chaque étape.',
-          'Aucun retour arrière ; exige la propriété du choix glouton.',
-          'Intervalles, Kruskal, Prim, Huffman, Stations.',
+          <strong>Récursion naïve (sans cache)</strong>,
+          'Sous-problèmes CHEVAUCHANTS recalculés à chaque branche.',
+          'Pile d’appels uniquement, mais temps souvent exponentiel Θ(2ⁿ).',
+          'PLSSC naïf, Fibonacci récursif naïf.',
         ],
         [
           <strong>Programmation dynamique</strong>,

@@ -50,12 +50,12 @@ export const Asd3HomeView: React.FC<Asd3HomeViewProps> = ({
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-950 dark:text-white leading-[1.12]">
-              Complexité, Arbres, AVL, Graphes, Gloutons, Huffman &amp; Prog. Dynamique
+              Complexité, Arbres, AVL, Graphes, Huffman &amp; Prog. Dynamique
             </h1>
 
             <p className="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Toutes les feuilles F1 à F10 : tri par dénombrement, ABR (coupure, successeur), AVL &amp; rotations en
-              O(1), graphes/DAG &amp; Havel-Hakimi, gloutons (intervalles, Kruskal/Prim), Huffman canonique et PLSSC.
+              Tout le programme ASD 3 : tri par dénombrement, ABR (coupure, successeur), AVL &amp; rotations en
+              O(1), graphes/DAG &amp; Havel-Hakimi, codage de Huffman canonique et programmation dynamique (PLSSC).
             </p>
 
             <div className="flex flex-wrap gap-2.5 pt-1">
@@ -193,7 +193,7 @@ export const Asd3HomeView: React.FC<Asd3HomeViewProps> = ({
             S’entraîner &amp; Mémoriser (ASD 3)
           </h2>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            6 formats complémentaires pour maîtriser les complexités, ABR/AVL, graphes, gloutons, Huffman et la PLSSC.
+            6 formats complémentaires pour maîtriser les complexités, ABR/AVL, graphes, Huffman et la PLSSC.
           </p>
         </div>
 
@@ -202,7 +202,7 @@ export const Asd3HomeView: React.FC<Asd3HomeViewProps> = ({
             {
               icon: Layers,
               title: `Flashcards (${ASD3_FLASHCARDS.length})`,
-              desc: 'Complexités, ABR, 4 rotations AVL, DAG, Havel-Hakimi, gloutons, Huffman & PLSSC.',
+              desc: 'Complexités, ABR, 4 rotations AVL, DAG, Havel-Hakimi, Huffman & PLSSC.',
               accent: 'text-sky-600 dark:text-sky-400 bg-sky-500/10',
               onClick: () => onNavigate('flashcards'),
             },
@@ -230,14 +230,14 @@ export const Asd3HomeView: React.FC<Asd3HomeViewProps> = ({
             {
               icon: Link2,
               title: 'Association Éclair (6 decks)',
-              desc: 'Complexités, arbres, 4 rotations AVL, graphes/DAG, gloutons et PLSSC.',
+              desc: 'Complexités, arbres, 4 rotations AVL, graphes/DAG, Huffman et PLSSC.',
               accent: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10',
               onClick: () => onStartQuizMode('match'),
             },
             {
               icon: Network,
               title: `Atelier Pratique (${ASD3_WORKSHOP_CHALLENGES.length} défis)`,
-              desc: 'Coupure(66), AVL F10, DROTG O(1), Havel-Hakimi, Kruskal, Huffman & PLSSC.',
+              desc: 'Coupure(66), AVL F10, DROTG O(1), Havel-Hakimi, Huffman & PLSSC.',
               accent: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
               onClick: () => onStartQuizMode('workshop'),
             },

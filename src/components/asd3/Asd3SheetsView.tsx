@@ -47,9 +47,8 @@ const ASD3_TOC: Record<Asd3ModuleId, { id: string; label: string }[]> = {
     { id: 'a4-hh', label: '03 · Havel-Hakimi' },
   ],
   a5: [
-    { id: 'a5-gloutons', label: '01 · Intervalles & Stations' },
-    { id: 'a5-acm', label: '02 · ACM : Kruskal vs Prim' },
-    { id: 'a5-huffman', label: '03 · Huffman & Canonique' },
+    { id: 'a5-huffman', label: '01 · Arbre & Coût O(n log n)' },
+    { id: 'a5-canonique', label: '02 · Fibonacci & Canonique' },
   ],
   a6: [
     { id: 'a6-rec', label: '01 · PLSSC : 2^n vs O(n²)' },

@@ -18,151 +18,12 @@ export const Asd3Sheet5: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
   onOpenCalc,
 }) => (
   <div className="space-y-8">
-    {/* 01 - Algorithmes gloutons & Sélection d'intervalles */}
-    <SectionHeading
-      id="a5-gloutons"
-      num="01"
-      title="Algorithmes gloutons : sélection d’intervalles, preuve d’échange et stations-service"
-      subtitle="Feuille 7 Exercices 1 et 3 — Critère glouton optimal, contre-exemples et preuve d’optimalité."
-    />
-
-    <CourseBlock title="Principe fondamental d’un algorithme glouton">
-      <p>
-        Un algorithme <strong>glouton</strong> (<em>greedy</em>) construit une solution pas à pas en choisissant à
-        chaque étape l’option localement la plus prometteuse selon un critère fixé à l’avance, <strong>sans jamais
-        revenir en arrière</strong>. C’est rapide et simple à coder, mais dangereux : un mauvais critère glouton produit
-        une solution sous-optimale.
-      </p>
-      <p>
-        En examen, retenez la règle asymétrique suivante : pour <strong>réfuter</strong> un critère glouton (ex. trier
-        des intervalles par début croissant ou durée croissante), un seul <strong>contre-exemple</strong> suffit ; pour{' '}
-        <strong>prouver</strong> qu’un critère glouton est optimal, on utilise la méthode d’<strong>échange</strong>{' '}
-        (montrer qu’on peut remplacer le premier choix d’une solution optimale quelconque par le choix glouton sans
-        dégrader la solution).
-      </p>
-    </CourseBlock>
-
-    <SheetTable
-      headers={['Problème (Feuille 7)', 'Critère glouton optimal', 'Critère piège à éviter (contre-exemple)', 'Complexité']}
-      monoCols={[3]}
-      rows={[
-        [
-          'Location de voiture / Intervalles (Ex. 1)',
-          <Cloze key="g1" active={cloze}>Trier par date de FIN f[j] croissante et prendre si d[j] ≥ dernièreFin</Cloze>,
-          'Tri par début ([5,23], [6,8], [9,11]) ou tri par durée ([1,6], [5,7], [6,11])',
-          'O(n log n)',
-        ],
-        [
-          'Arbre Couvrant Minimum — ACM (Ex. 2)',
-          'Kruskal (arêtes par poids croissant sans cycle) ou Prim (arête min sortant de l’arbre)',
-          'Prendre les arêtes les plus légères sans tester les cycles',
-          'O(m log n)',
-        ],
-        [
-          'Stations-service, autonomie n (Ex. 3)',
-          <Cloze key="g2" active={cloze}>Rouler au maximum et ne s’arrêter qu’avant une étape dépassant l’autonomie restante</Cloze>,
-          'S’arrêter systématiquement à mi-réservoir ou à chaque station',
-          'Θ(k)',
-        ],
-      ]}
-    />
-
-    <WorkedExample
-      tag="Feuille 7 · Exercice 1"
-      title="Algorithme et preuve d’optimalité (argument d’échange) pour la sélection d’intervalles"
-      prompt={
-        <p>
-          Écrire l’algorithme glouton maximisant le nombre d’intervalles compatibles <code>[d[j], f[j]]</code> et
-          rédiger en 3 points l’argument d’échange prouvant son optimalité.
-        </p>
-      }
-    >
-      <CodeBlock
-        label="Sélection d’intervalles — Tri par fin croissante en O(n log n)"
-        langColor="text-sky-200"
-        code={`Fonction SelectionIntervalles(I[1..n]) -> ensemble
-  Trier I par date de fin f[j] croissante        // O(n log n)
-  S ← { I[1] }
-  derniereFin ← f[1]
-  Pour j de 2 à n faire                          // Θ(n)
-    Si d[j] ≥ derniereFin alors
-      S ← S ∪ { I[j] }
-      derniereFin ← f[j]
-  retourner S`}
-      />
-      <KeyPointsList
-        title="Comment rédiger la preuve d’échange en examen (4 lignes imparables)"
-        ordered
-        items={[
-          {
-            lead: 'Premier choix glouton',
-            text: 'Soit g₁ l’intervalle choisi en premier par l’algorithme glouton (celui qui finit le plus tôt : f(g₁) minimal).',
-          },
-          {
-            lead: 'Solution optimale quelconque',
-            text: 'Soit O = {o₁, o₂, …, o_k} une solution optimale triée par date de fin croissante.',
-          },
-          {
-            lead: 'Échange sans conflit',
-            text: 'Comme f(g₁) ≤ f(o₁) ≤ d(o₂), remplacer o₁ par g₁ donne O’ = {g₁, o₂, …, o_k}, qui reste compatible et conserve exactement la même taille k (donc reste optimale).',
-          },
-          {
-            lead: 'Récurrence sur le reste',
-            text: 'Par sous-structure optimale, on répète cet échange sur le sous-problème des intervalles démarrant après f(g₁) jusqu’à obtenir la solution gloutonne.',
-          },
-        ]}
-      />
-    </WorkedExample>
-
-    {/* 02 - Arbre Couvrant Minimum : Kruskal vs Prim */}
-    <SectionHeading
-      id="a5-acm"
-      num="02"
-      title="Arbre Couvrant de Poids Minimum (ACM) : Kruskal contre Prim"
-      subtitle="Feuille 7 Exercice 2 — Deux stratégies gloutonnes optimales pour relier n sommets au coût minimal."
-    />
-
-    <CourseBlock title="Kruskal ou Prim : même résultat optimal, deux façons de construire l’arbre">
-      <p>
-        Étant donné un graphe connexe non orienté pondéré à <MathFormula tex="n" /> sommets et <MathFormula tex="m" />{' '}
-        arêtes, un <strong>Arbre Couvrant Minimum (ACM)</strong> est un sous-graphe connexe sans cycle contenant tous
-        les sommets — il possède donc toujours exactement <strong><MathFormula tex="n - 1" /> arêtes</strong> — dont la
-        somme des poids est minimale.
-      </p>
-    </CourseBlock>
-
-    <SheetTable
-      headers={['Critère', 'Algorithme de Kruskal', 'Algorithme de Prim']}
-      rows={[
-        [
-          <strong>Idée gloutonne</strong>,
-          'Trier TOUTES les arêtes par poids croissant et ajouter chaque arête reliant deux composantes différentes (pas de cycle).',
-          'Partir d’un sommet source s₀ et ajouter à chaque étape l’arête la plus légère reliant un sommet déjà dans l’arbre à un sommet hors de l’arbre.',
-        ],
-        [
-          <strong>Forme intermédiaire</strong>,
-          'Une forêt (plusieurs arbres séparés qui fusionnent progressivement).',
-          'Toujours un unique arbre connexe qui grandit sommet par sommet.',
-        ],
-        [
-          <strong>Structure clé</strong>,
-          'Tri des arêtes + Union-Find (classes d’équivalence pour détecter les cycles en quasi O(1)).',
-          'File de priorité (tas binaire) des sommets hors de l’arbre, priorisés par la meilleure arête incidente.',
-        ],
-        [
-          <strong>Complexité</strong>,
-          <Cloze key="ck" active={cloze}>O(m log m) = O(m log n) — idéal sur graphes CREUX</Cloze>,
-          <Cloze key="cp" active={cloze}>O(m log n) avec tas binaire (ou O(n²) sans tas sur graphes DENSES)</Cloze>,
-        ],
-      ]}
-    />
-
-    {/* 03 - Codage de Huffman & Fibonacci */}
+    {/* 01 - Codage de Huffman : principe & construction */}
     <SectionHeading
       id="a5-huffman"
-      num="03"
-      title="Codage de Huffman, suite de Fibonacci et Huffman canonique"
-      subtitle="Feuille 8 Exercices 1 à 3 — Codes préfixes optimaux, construction en O(n log n) et décodage."
+      num="01"
+      title="Codage de Huffman : codes préfixes et construction en O(n log n)"
+      subtitle="Feuille 8 — Attribuer les codes courts aux symboles fréquents sans ambiguïté de décodage."
     />
 
     <CourseBlock title="Pourquoi le codage de Huffman compresse-t-il sans ambiguïté ?">
@@ -170,12 +31,13 @@ export const Asd3Sheet5: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
         L’idée du <strong>codage de Huffman</strong> est d’attribuer des mots de code <strong>courts aux symboles
         fréquents</strong> et des codes plus longs aux symboles rares. Pour décoder un flux binaire en une seule passe
         sans séparateur, le code doit être <strong>préfixe</strong> : aucun mot de code n’est le préfixe d’un autre, ce
-        qui revient à placer tous les symboles uniquement aux <strong>feuilles</strong> d’un arbre binaire.
+        qui revient exactement à placer tous les symboles uniquement aux <strong>feuilles</strong> d’un arbre binaire
+        (branche gauche = <code>0</code>, branche droite = <code>1</code>).
       </p>
       <p>
         <strong>Astuce de calcul ultra-rapide en examen :</strong> la longueur totale compressée{' '}
-        <MathFormula tex="\sum f_i \cdot \ell_i" /> est toujours exactement égale à la{' '}
-        <strong>somme des poids de tous les nœuds internes</strong> créés lors des fusions !
+        <MathFormula tex="\sum_{i=1}^n f_i \cdot \ell_i" /> est toujours exactement égale à la{' '}
+        <strong>somme des poids de tous les nœuds internes</strong> créés lors des <MathFormula tex="n - 1" /> fusions !
       </p>
     </CourseBlock>
 
@@ -185,12 +47,38 @@ export const Asd3Sheet5: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
       code={`Fonction Huffman(symboles[1..n], freq[1..n]) -> Arbre
   T ← TasMin()
   Pour i de 1 à n faire
-    Inserer(T, Feuille(symboles[i], poids = freq[i]))   // n insertions
+    Inserer(T, Feuille(symboles[i], poids = freq[i]))   // n insertions : O(n log n)
   Tant que Taille(T) > 1 faire                          // n - 1 fusions
     a ← ExtraireMin(T)                                  // O(log n)
     b ← ExtraireMin(T)                                  // O(log n)
     Inserer(T, Noeud(gauche = a, droite = b, poids = a.poids + b.poids))
   retourner ExtraireMin(T)`}
+    />
+
+    <KeyPointsList
+      title="Propriétés fondamentales de l’arbre de Huffman"
+      items={[
+        {
+          lead: 'Arbre binaire strict (localement complet)',
+          text: 'Chaque nœud interne possède exactement 2 fils. Un arbre de Huffman à n feuilles possède donc exactement n − 1 nœuds internes et 2n − 1 nœuds au total.',
+        },
+        {
+          lead: 'Complexité temporelle',
+          text: 'Avec un tas min (file de priorité), chaque extraction et insertion coûte O(log n), soit Θ(n log n) au total. Sans tas (recherche linéaire du min à chaque fusion), le coût monte à Θ(n²).',
+        },
+        {
+          lead: 'Optimalité du code préfixe',
+          text: 'Parmi tous les codes préfixes binaires pour une distribution de fréquences donnée, l’arbre de Huffman minimise la longueur moyenne pondérée Σ fᵢ · ℓᵢ.',
+        },
+      ]}
+    />
+
+    {/* 02 - Fibonacci, Huffman canonique & Compression par blocs */}
+    <SectionHeading
+      id="a5-canonique"
+      num="02"
+      title="Fréquences de Fibonacci, Huffman canonique et compression par blocs"
+      subtitle="Feuille 8 Exercices 1 à 3 — Cas dégénéré en peigne, reconstruction sans transmettre l’arbre et blocs."
     />
 
     <div className="grid gap-3 md:grid-cols-2">
@@ -246,7 +134,7 @@ export const Asd3Sheet5: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
     </WorkedExample>
 
     <MiniExercise
-      title="Calculer le gain d’une compression de Huffman sur trois symboles"
+      title="Calculer le gain d’une compression de Huffman par blocs de 2 bits"
       onOpenCalc={onOpenCalc}
       prompt={
         <p>
@@ -270,11 +158,11 @@ export const Asd3Sheet5: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
       }
     />
 
-    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 5 (Gloutons, ACM & Huffman)">
+    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 5 (Codage de Huffman)">
       <ul className="list-disc pl-5 space-y-1">
-        <li>Intervalles : toujours trier par <strong>fin croissante</strong> (jamais par début ni par durée !).</li>
-        <li>ACM : vérifier à la fin que votre arbre contient exactement <strong>n − 1 arêtes</strong> et aucun cycle.</li>
-        <li>Huffman : toujours vérifier que le coût total = somme des <code>freq × longueur</code> = somme des poids des <strong>nœuds internes</strong>.</li>
+        <li>Toujours fusionner les <strong>2 plus petits poids</strong> disponibles dans la file de priorité (tas min → <code>O(n log n)</code>).</li>
+        <li>Double vérification systématique : <strong>coût total</strong> = <code>Σ freq × longueur</code> = <strong>somme des poids des nœuds internes</strong>.</li>
+        <li>Huffman canonique : trier par <strong>longueur croissante</strong> puis <strong>ordre alphabétique</strong> avant d’appliquer <code>(code + 1) &lt;&lt; (ℓᵢ₊₁ − ℓᵢ)</code>.</li>
       </ul>
     </Callout>
   </div>

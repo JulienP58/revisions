@@ -9,7 +9,6 @@ export type Asd3ExerciseGroup =
   | 'f4'
   | 'f4p'
   | 'f6'
-  | 'f7'
   | 'f8'
   | 'f9'
   | 'f10';

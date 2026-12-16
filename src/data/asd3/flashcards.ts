@@ -296,7 +296,7 @@ export const ASD3_FLASHCARDS: Asd3Flashcard[] = [
     id: 'asfc36',
     moduleId: 'a4',
     tag: 'Algorithme Havel-Hakimi',
-    question: 'Décrire une étape de l’algorithme glouton de Havel-Hakimi pour tester si une suite décroissante est graphique.',
+    question: 'Décrire une étape de l’algorithme de Havel-Hakimi pour tester si une suite décroissante est graphique.',
     answer:
       'Retirer le plus grand degré d₁ (en tête). Si d₁ = 0 ⇒ VRAI (suite nulle). Si d₁ > nombre d’éléments restants ⇒ FAUX. Sinon soustraire 1 aux d₁ éléments suivants : si l’un devient négatif ⇒ FAUX ; sinon retrier en ordre décroissant et recommencer !',
   },
@@ -317,54 +317,14 @@ export const ASD3_FLASHCARDS: Asd3Flashcard[] = [
       'En listes d’adjacence : Θ(n + m) (optimal pour graphes creux). En matrice d’adjacence : Θ(n²) (on parcourt toute la ligne de taille n pour chaque sommet).',
   },
 
-  // ==================== A5 : Gloutons, ACM & Huffman (11) ====================
-  {
-    id: 'asfc39',
-    moduleId: 'a5',
-    tag: 'Schéma glouton',
-    question: 'Quelles sont les 3 étapes d’un algorithme glouton standard ?',
-    answer:
-      '1) Trier les candidats selon un critère heuristique (ex. fin croissante, poids croissant). 2) Initialiser la solution S ← ∅. 3) Parcourir chaque candidat c dans l’ordre : si S ∪ {c} reste RÉALISABLE (sans conflit / sans cycle), alors S ← S ∪ {c}.',
-  },
-  {
-    id: 'asfc40',
-    moduleId: 'a5',
-    tag: 'Sélection d’activités (F7 Ex 1)',
-    question: 'Pour maximiser le nombre de clients louant une voiture, faut-il trier par date de début d[j] ou date de fin f[j] croissante ?',
-    answer:
-      'Par date de FIN f[j] croissante ! Trier par début croissant échoue (contre-exemple : [5h, 23h], [6h, 8h], [9h, 11h] → donne 1 au lieu de 2). Le tri par fin croissante libère la voiture le plus tôt possible ⇒ toujours optimal en O(n log n) !',
-  },
-  {
-    id: 'asfc41',
-    moduleId: 'a5',
-    tag: 'Test O(1) intervalles',
-    question: 'Dans le glouton des intervalles triés par fin croissante, comment tester en O(1) si la demande j est compatible ?',
-    answer:
-      'Il suffit de retenir `derniereFin` (date de fin de la DERNIÈRE demande acceptée) et de tester `d[j] >= derniereFin` en O(1) ! Pas besoin de vérifier toutes les demandes précédentes (ce qui coûterait O(n²)).',
-  },
-  {
-    id: 'asfc42',
-    moduleId: 'a5',
-    tag: 'Kruskal vs Prim (ACM)',
-    question: 'Comment fonctionnent Kruskal et Prim pour construire un Arbre Couvrant de Poids Minimum (ACM) sur n sommets ?',
-    answer:
-      'Kruskal : trier toutes les arêtes par poids croissant et ajouter toute arête ne créant PAS de cycle (Union-Find) jusqu’à n−1 arêtes — O(m log n). Prim : partir d’un sommet s et ajouter à chaque étape l’arête de poids minimum reliant l’arbre courant à un sommet extérieur — O(m log n) avec tas (ou O(n²) en matrice).',
-  },
-  {
-    id: 'asfc43',
-    moduleId: 'a5',
-    tag: 'Stations-service (F7 Ex 3)',
-    question: 'Quelle est la stratégie gloutonne optimale pour minimiser le nombre d’arrêts aux stations-service avec autonomie n ?',
-    answer:
-      'Aller le plus loin possible sans tomber en panne : à la station i, ne faire le plein QUE si le carburant restant est strictement inférieur à la distance jusqu’à la station suivante (ou destination). Temps linéaire Θ(k) !',
-  },
+  // ==================== A5 : Codage de Huffman (6) ====================
   {
     id: 'asfc44',
     moduleId: 'a5',
     tag: 'Principe de Huffman',
     question: 'Comment l’algorithme de Huffman construit-il un code préfixe binaire optimal ?',
     answer:
-      'Glouton bottom-up : placer les caractères avec leurs fréquences dans une file de priorité min ; répéter n−1 fois : extraire les DEUX arbres de fréquences minimales, les fusionner sous un père de poids égal à leur somme, et réinsérer. Complexité O(n log n).',
+      'Approche bottom-up : placer les caractères avec leurs fréquences dans une file de priorité min ; répéter n−1 fois : extraire les DEUX arbres de fréquences minimales, les fusionner sous un père de poids égal à leur somme, et réinsérer. Complexité O(n log n).',
   },
   {
     id: 'asfc45',

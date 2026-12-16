@@ -82,7 +82,7 @@ export const Asd3QuizSuiteView: React.FC<Asd3QuizSuiteViewProps> = ({
               icon: ListChecks,
               title: 'QCM Ciblé par Chapitre',
               badge: `${ASD3_QUIZ_QUESTIONS.length} questions`,
-              desc: 'Complexités, tri dénombrement, ABR, AVL, DAG/Havel-Hakimi, gloutons, Huffman et PLSSC.',
+              desc: 'Complexités, tri dénombrement, ABR, AVL, DAG/Havel-Hakimi, Huffman et PLSSC.',
               color: 'text-sky-600 dark:text-sky-400 bg-sky-500/12',
             },
             {
@@ -98,7 +98,7 @@ export const Asd3QuizSuiteView: React.FC<Asd3QuizSuiteViewProps> = ({
               icon: Flame,
               title: 'Sprint Pièges Vrai / Faux',
               badge: `${ASD3_TRUE_FALSE_ITEMS.length} pièges · 60s`,
-              desc: 'Déjoue tous les pièges classiques d’ASD 3 (symétrique ≠ ABR, 3,3,1,1, début vs fin, Fibonacci, 2^n…).',
+              desc: 'Déjoue tous les pièges classiques d’ASD 3 (symétrique ≠ ABR, 3,3,1,1, Fibonacci, 2^n…).',
               color: 'text-rose-600 dark:text-rose-400 bg-rose-500/12',
             },
             {
@@ -106,7 +106,7 @@ export const Asd3QuizSuiteView: React.FC<Asd3QuizSuiteViewProps> = ({
               icon: Link2,
               title: 'Association Éclair',
               badge: '6 decks chrono',
-              desc: 'Complexités, Arbres, 4 Rotations AVL, Graphes/DAG, Gloutons/Huffman et Prog. Dynamique.',
+              desc: 'Complexités, Arbres, 4 Rotations AVL, Graphes/DAG, Huffman et Prog. Dynamique.',
               color: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/12',
             },
             {
@@ -114,7 +114,7 @@ export const Asd3QuizSuiteView: React.FC<Asd3QuizSuiteViewProps> = ({
               icon: Network,
               title: 'Atelier Pratique ASD 3',
               badge: `${ASD3_WORKSHOP_CHALLENGES.length} défis`,
-              desc: 'Déroule pas à pas Coupure(66), l’AVL F10 Ex 5, DROTG O(1), Havel-Hakimi, Kruskal 10,4, Huffman et PLSSC !',
+              desc: 'Déroule pas à pas Coupure(66), l’AVL F10 Ex 5, DROTG O(1), Havel-Hakimi, Huffman et PLSSC !',
               color: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/12',
             },
             {
@@ -337,7 +337,7 @@ const Asd3ProceduralRunner: React.FC<{
     { id: 'a2', label: 'ABR' },
     { id: 'a3', label: 'Rotations AVL' },
     { id: 'a4', label: 'Graphes & Degrés' },
-    { id: 'a5', label: 'Gloutons & Huffman' },
+    { id: 'a5', label: 'Codage de Huffman' },
     { id: 'a6', label: 'Prog. Dyn. (PLSSC)' },
   ];
 
@@ -577,7 +577,7 @@ const Asd3SpeedTfRunner: React.FC = () => {
         </h2>
         <p className="text-sm text-slate-600 dark:text-slate-400">
           60 secondes, 3 vies, {ASD3_TRUE_FALSE_ITEMS.length} pièges couvrant tri par dénombrement, ABR, AVL, DAG,
-          Havel-Hakimi, gloutons, Huffman et PLSSC !
+          Havel-Hakimi, Huffman et PLSSC !
         </p>
         <button
           onClick={start}
@@ -886,7 +886,7 @@ const Asd3WorkshopRunner: React.FC = () => {
           <Network className="h-5 w-5 text-sky-500" /> Atelier Pratique ASD 3 (Pas à pas)
         </h2>
         <p className="text-xs text-slate-500">
-          Déroule les grands exercices d’examen (Coupure, AVL F10 Ex 5, DROTG O(1), Havel-Hakimi, Kruskal 10,4, Huffman canonique &amp; PLSSC) !
+          Déroule les grands exercices d’examen (Coupure, AVL F10 Ex 5, DROTG O(1), Havel-Hakimi, Huffman canonique &amp; PLSSC) !
         </p>
       </div>
 

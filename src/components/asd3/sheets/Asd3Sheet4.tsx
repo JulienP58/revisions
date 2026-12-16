@@ -237,7 +237,7 @@ export const Asd3Sheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
     </div>
 
     <KeyPointsList
-      title="Algorithme glouton de Havel-Hakimi (à rédiger étape par étape en examen)"
+      title="Algorithme de Havel-Hakimi (à rédiger étape par étape en examen)"
       ordered
       items={[
         {
@@ -258,7 +258,7 @@ export const Asd3Sheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
           text: 'Si d = 0, tous les degrés restants valent 0 ⇒ répondre OUI (suite graphique). Si d dépasse le nombre d’éléments restants ⇒ répondre NON.',
         },
         {
-          lead: 'Connexion gloutonne aux d plus grands voisins',
+          lead: 'Connexion aux d plus grands voisins',
           text: 'Soustraire 1 aux d éléments qui suivent immédiatement. Si un élément devient strictement négatif (< 0), répondre NON ; sinon, trier à nouveau et recommencer à l’étape 2.',
         },
       ]}

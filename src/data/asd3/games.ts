@@ -234,28 +234,28 @@ export const ASD3_TRUE_FALSE_ITEMS: Asd3TrueFalseItem[] = [
     explanation: 'VRAI ! En matrice, on inspecte toute la ligne de taille n pour chaque sommet défilé.',
   },
 
-  // A5
+  // A5 (Huffman)
   {
     id: 'astf31',
     moduleId: 'a5',
-    statement: 'Pour maximiser le nombre d’intervalles compatibles (location de voiture), le tri glouton par date de DÉBUT croissante est toujours optimal.',
-    isTrue: false,
-    trapLabel: 'Début vs Fin croissante',
-    explanation: 'FAUX ! Contre-exemple : [5h, 23h], [6h, 8h], [9h, 11h]. C’est le tri par date de FIN croissante qui est toujours optimal !',
+    statement: 'Dans un arbre de Huffman contenant n symboles, il y a exactement n − 1 nœuds internes et 2n − 1 nœuds au total.',
+    isTrue: true,
+    explanation: 'VRAI ! Chaque fusion crée un nœud interne ayant exactement 2 fils (arbre binaire strict) ⇒ n − 1 fusions = n − 1 nœuds internes.',
   },
   {
     id: 'astf32',
     moduleId: 'a5',
-    statement: 'Dans la sélection d’activités triées par fin croissante, il suffit de comparer `d[j]` uniquement à la date de fin de la dernière activité acceptée.',
+    statement: 'La taille totale compressée ∑ fᵢ · ℓᵢ d’un codage de Huffman est toujours égale à la somme des poids de tous ses nœuds internes.',
     isTrue: true,
-    explanation: 'VRAI ! Car toutes les activités précédemment acceptées ont fini avant ou en même temps que `derniereFin` ⇒ test en O(1) !',
+    explanation: 'VRAI ! Astuce très pratique en examen : additionner les poids des nœuds internes donne immédiatement le nombre total de bits compressés.',
   },
   {
     id: 'astf33',
     moduleId: 'a5',
-    statement: 'Dans un graphe connexe pondéré, Kruskal et Prim trouvent toujours un arbre couvrant de même poids total minimal.',
-    isTrue: true,
-    explanation: 'VRAI ! Les deux algorithmes sont optimaux et renvoient toujours le poids minimal exact (ici 10,4 sur les 8 villages).',
+    statement: 'Dans un code préfixe (comme Huffman), un symbole peut être placé sur un nœud interne de l’arbre.',
+    isTrue: false,
+    trapLabel: 'Symboles uniquement aux feuilles',
+    explanation: 'FAUX ! Si un symbole était sur un nœud interne, son code serait préfixe des symboles situés dans son sous-arbre ⇒ décodage ambigu.',
   },
   {
     id: 'astf34',
@@ -283,9 +283,9 @@ export const ASD3_TRUE_FALSE_ITEMS: Asd3TrueFalseItem[] = [
   {
     id: 'astf37',
     moduleId: 'a5',
-    statement: 'Dans le problème des stations-service (Feuille 7 Ex 3), s’arrêter uniquement lorsque le réservoir ne suffit plus pour atteindre la station suivante minimise le nombre d’arrêts.',
+    statement: 'La construction d’un arbre de Huffman sur n symboles à l’aide d’un tas min (file de priorité) s’exécute en O(n log n).',
     isTrue: true,
-    explanation: 'VRAI ! Par argument d’échange, retarder chaque arrêt le plus loin possible ne peut jamais faire pire que toute autre stratégie.',
+    explanation: 'VRAI ! On effectue n − 1 fusions, chacune coûtant O(log n) pour les deux extractions du minimum et la réinsertion.',
   },
 
   // A6
@@ -387,14 +387,14 @@ export const ASD3_MATCH_DECKS: Asd3MatchDeck[] = [
     ],
   },
   {
-    id: 'asm-greedy',
-    title: 'Deck 5 · Gloutons, ACM & Huffman (F7, F8)',
-    subtitle: 'Associe chaque problème glouton à sa propriété ou son résultat clé',
+    id: 'asm-huffman',
+    title: 'Deck 5 · Codage de Huffman & Compression (F8)',
+    subtitle: 'Associe chaque notion de Huffman à sa propriété ou son résultat clé',
     moduleId: 'a5',
     pairs: [
-      { id: 'h1', left: 'Sélection d’intervalles (voiture)', right: 'Trier par fin f[j] croissante — O(n log n)' },
-      { id: 'h2', left: 'Kruskal vs Prim (8 villages F7 Ex 2)', right: 'ACM à 7 arêtes de poids total 10,4' },
-      { id: 'h3', left: 'Stations-service (autonomie n)', right: 'S’arrêter seulement si reste < d[i+1] — Θ(k)' },
+      { id: 'h1', left: 'Code préfixe', right: 'Symboles uniquement aux feuilles ⇒ décodage unique' },
+      { id: 'h2', left: 'Complexité Huffman (tas min)', right: 'O(n log n) pour n − 1 fusions' },
+      { id: 'h3', left: 'Taille compressée ∑ fᵢ · ℓᵢ', right: 'Égale à la somme des poids des nœuds internes' },
       { id: 'h4', left: 'Huffman sur F(1)..F(n) (Fibonacci)', right: 'Peigne de hauteur n − 1 (gain 30 bits pour n=8)' },
       { id: 'h5', left: 'Huffman canonique (F8 Ex 2)', right: 'Décodage de 1110111111100 = EFAC' },
       { id: 'h6', left: 'Blocs premiers < 100 (F8 Ex 3)', right: '00:25, 10:24, 01:1, 11:0 ⇒ 75 bits' },
@@ -603,7 +603,7 @@ Objectif : Coupure(A, 66) -> (G ≤ 66, D > 66), puis AjoutRacine(A, 66)`,
   (a) 3, 3, 2, 1, 1
   (f) 5, 4, 3, 1, 1, 1, 1`,
     contextNote:
-      'Applique l’algorithme glouton de Havel-Hakimi étape par étape pour décider si (a) et (f) sont graphiques.',
+      'Applique l’algorithme de Havel-Hakimi étape par étape pour décider si (a) et (f) sont graphiques.',
     steps: [
       {
         currentState: 'Suite (a) : [3, 3, 2, 1, 1] (somme = 10 paire).',
@@ -650,64 +650,6 @@ Objectif : Coupure(A, 66) -> (G ≤ 66, D > 66), puis AjoutRacine(A, 66)`,
     ],
     finalSummary:
       'Havel-Hakimi tranche toute suite décroissante en O(n² log n) : vérifier la parité d’abord, puis retirer d₁, décrémenter les d₁ suivants et retrier !',
-  },
-  {
-    id: 'asw-kruskal',
-    moduleId: 'a5',
-    kindLabel: 'Feuille 7 · Ex 2 (ACM)',
-    title: 'Relier les 8 villages : Kruskal & Prim (10,4)',
-    difficulty: 'moyen',
-    problemCode: `Arêtes les plus légères (8 sommets → 7 arêtes à choisir) :
-  (7,8):1.0  (6,7):1.2  (1,5):1.4  (4,5):1.4  (5,8):1.6
-  (1,4):1.8  (2,3):1.8  (4,8):1.8  (5,6):1.8  (3,8):2.0  (6,8):2.0`,
-    contextNote:
-      'Construis l’Arbre Couvrant Minimum des 8 villages en filtrant exactement les arêtes créant un cycle !',
-    steps: [
-      {
-        currentState: 'Kruskal accepte les 5 premières arêtes (aucun cycle) : (7,8)=1.0, (6,7)=1.2, (1,5)=1.4, (4,5)=1.4, (5,8)=1.6.',
-        prompt: 'À ce stade (poids = 6,6), quelles sont les composantes connexes ?',
-        correctChoice: '{1, 4, 5, 6, 7, 8} (un seul arbre de 6 sommets), {2} et {3}',
-        choices: [
-          '{1, 4, 5, 6, 7, 8} (un seul arbre de 6 sommets), {2} et {3}',
-          '{1, 4, 5}, {6, 7, 8}, {2} et {3}',
-          'Tous les 8 villages sont déjà reliés',
-          '{1, 2, 3, 4, 5} et {6, 7, 8}',
-        ],
-        badge: '5 arêtes = 6 sommets',
-        explanation:
-          'L’arête `(5,8)=1.6` a fusionné `{1, 4, 5}` et `{6, 7, 8}` en une unique composante de 6 sommets ! Il ne reste à connecter que `{2}` et `{3}`.',
-      },
-      {
-        currentState: 'On examine maintenant les 4 arêtes de poids 1,8 : (1,4), (2,3), (4,8), (5,6).',
-        prompt: 'Laquelle (ou lesquelles) est ACCEPTÉE sans créer de cycle ?',
-        correctChoice: 'Uniquement (2, 3) = 1.8 ! Les trois autres relient deux sommets déjà dans {1,4,5,6,7,8}',
-        choices: [
-          'Uniquement (2, 3) = 1.8 ! Les trois autres relient deux sommets déjà dans {1,4,5,6,7,8}',
-          '(1, 4) et (2, 3)',
-          'Toutes les 4',
-          'Aucune : elles forment toutes un cycle',
-        ],
-        badge: 'Élimination des cycles',
-        explanation:
-          '`(1,4)`, `(4,8)` et `(5,6)` sont internes à `{1,4,5,6,7,8}` ⇒ cycles ! Seule `(2,3)=1.8` fusionne `{2}` et `{3}` en `{2, 3}`.',
-      },
-      {
-        currentState: 'Il reste 2 composantes : {1,4,5,6,7,8} et {2,3}. Arêtes suivantes : (3,8)=2.0 et (6,8)=2.0.',
-        prompt: 'Quelle 7e et dernière arête conclut l’ACM, et quel est le poids total ?',
-        correctChoice: '(3, 8) = 2.0 (car (6,8) est un cycle) ⇒ poids total = 6,6 + 1,8 + 2,0 = 10,4',
-        choices: [
-          '(3, 8) = 2.0 (car (6,8) est un cycle) ⇒ poids total = 6,6 + 1,8 + 2,0 = 10,4',
-          '(6, 8) = 2.0 ⇒ poids total = 10,4',
-          '(2, 8) = 2.2 ⇒ poids total = 10,6',
-          '(2, 5) = 2.4 ⇒ poids total = 10,8',
-        ],
-        badge: 'ACM = 10,4',
-        explanation:
-          '`(3,8)=2.0` connecte `{2,3}` à `{1,4,5,6,7,8}` ⇒ 7 arêtes, 8 sommets, poids total minimal = 10,4 ! (Prim depuis 1 trouve exactement le même arbre !)',
-      },
-    ],
-    finalSummary:
-      'ACM unique de poids 10,4 : (7,8), (6,7), (1,5), (4,5), (5,8), (2,3), (3,8). Identique par Kruskal et par Prim !',
   },
   {
     id: 'asw-huffman',

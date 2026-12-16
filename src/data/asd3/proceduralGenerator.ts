@@ -206,9 +206,9 @@ function genA4Graph(): Asd3QuizQuestion {
 }
 
 /* =====================================================================
- * A5 : GLOUTONS, ACM & CODE PREFIXE HUFFMAN (TD 7–8)
+ * A5 : CODAGE DE HUFFMAN & CODE PREFIXE (TD 8)
  * ===================================================================== */
-function genA5GreedyHuffman(): Asd3QuizQuestion {
+function genA5Huffman(): Asd3QuizQuestion {
   const cases = [
     {
       q: 'Le code `{ a: 0, b: 10, c: 11 }` est-il un code PRÉFIXE valide ?',
@@ -229,10 +229,10 @@ function genA5GreedyHuffman(): Asd3QuizQuestion {
       exp: 'Huffman fusionne toujours les deux plus faibles fréquences en premier.',
     },
     {
-      q: 'Un graphe connexe pondéré a 10 sommets et 25 arêtes. Combien d’arêtes contient son ACM ?',
-      ans: '9 arêtes (n − 1)',
-      wrong: ['10 arêtes', '25 arêtes', '12 arêtes'],
-      exp: 'Tout arbre couvrant sur n sommets a exactement n − 1 = 9 arêtes.',
+      q: 'Un arbre de Huffman possède 10 symboles (feuilles). Combien a-t-il de nœuds internes ?',
+      ans: '9 nœuds internes (n − 1)',
+      wrong: ['10 nœuds internes', '20 nœuds internes', '5 nœuds internes'],
+      exp: 'Un arbre de Huffman est strictement binaire : n feuilles ⇒ exactement n − 1 = 9 nœuds internes.',
     },
   ];
   const c = pick(cases);
@@ -300,10 +300,10 @@ export function generateAsd3ProceduralQuestion(
   if (moduleFilter === 'a2') return genA2Abr();
   if (moduleFilter === 'a3') return genA3Avl();
   if (moduleFilter === 'a4') return genA4Graph();
-  if (moduleFilter === 'a5') return genA5GreedyHuffman();
+  if (moduleFilter === 'a5') return genA5Huffman();
   if (moduleFilter === 'a6') return genA6Dp();
 
-  return pick([genA1Quick, genA2Abr, genA3Avl, genA4Graph, genA5GreedyHuffman, genA6Dp])();
+  return pick([genA1Quick, genA2Abr, genA3Avl, genA4Graph, genA5Huffman, genA6Dp])();
 }
 
 export function generateAsd3ProceduralBatch(
