@@ -9,14 +9,27 @@ export const GL_EX_TD3: GlWorkedExercise[] = [
     ref: 'TD 3.4.1',
     title: 'Préconditions de refactoring Java sur les champs (Hiérarchie A ← {E,B,F}, B ← {C,D})',
     prompt: (
-      <p>
-        Soit la hiérarchie <code className="font-mono">A ← {'{E, B, F}'}</code> et{' '}
-        <code className="font-mono">B ← {'{C, D}'}</code>. Énumérer les préconditions Java garantissant la préservation
-        du comportement pour les 6 opérations appliquées à la classe <code className="font-mono">B</code> :{' '}
-        <code className="font-mono">addInstanceField</code>, <code className="font-mono">addStaticField</code>,{' '}
-        <code className="font-mono">rename</code>, <code className="font-mono">delete</code>,{' '}
-        <code className="font-mono">pullUp</code> et <code className="font-mono">pushDown</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On considère une hiérarchie de classes Java dans laquelle <code className="font-mono">A</code> a pour
+          sous-classes directes <code className="font-mono">E</code>, <code className="font-mono">B</code> et{' '}
+          <code className="font-mono">F</code>, et <code className="font-mono">B</code> a pour sous-classes directes{' '}
+          <code className="font-mono">C</code> et <code className="font-mono">D</code>.
+        </p>
+        <p>
+          Énumérer précisément les <strong>préconditions Java</strong> garantissant la préservation du comportement pour
+          chacune des six opérations de refactoring sur les champs appliquées à la classe{' '}
+          <code className="font-mono">B</code> :
+        </p>
+        <ol className="list-decimal pl-5 space-y-0.5 font-mono text-xs sm:text-sm">
+          <li>addInstanceField(B, f)</li>
+          <li>addStaticField(B, f)</li>
+          <li>rename(f, newName)</li>
+          <li>delete(B, f)</li>
+          <li>pullUp(B, f)</li>
+          <li>pushDown(B, f)</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -82,13 +95,19 @@ export const GL_EX_TD3: GlWorkedExercise[] = [
     ref: 'TD 3.4.2',
     title: 'Préconditions de refactoring Java sur les méthodes (pullUp, pushDown, moveMethod)',
     prompt: (
-      <p>
-        Sur la même hiérarchie <code className="font-mono">A ← {'{E, B, F}'}</code>,{' '}
-        <code className="font-mono">B ← {'{C, D}'}</code>, énoncer les préconditions de{' '}
-        <code className="font-mono">pullUpMethod(B, m)</code>,{' '}
-        <code className="font-mono">pushDownMethod(B, m)</code> et{' '}
-        <code className="font-mono">moveMethod(B, m, d)</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Sur la même hiérarchie de classes (<code className="font-mono">A</code> mère de{' '}
+          <code className="font-mono">{'{E, B, F}'}</code> et <code className="font-mono">B</code> mère de{' '}
+          <code className="font-mono">{'{C, D}'}</code>), énoncer les <strong>préconditions Java</strong> garantissant
+          la préservation du comportement pour chacune des trois opérations de refactoring sur les méthodes :
+        </p>
+        <ol className="list-decimal pl-5 space-y-0.5 font-mono text-xs sm:text-sm">
+          <li>pullUpMethod(B, m)</li>
+          <li>pushDownMethod(B, m)</li>
+          <li>moveMethod(B, m, D)</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -123,13 +142,41 @@ export const GL_EX_TD3: GlWorkedExercise[] = [
     ref: 'TD 3.5.1',
     title: 'Méthode Composée (Kerievsky) : refactoriser ArrayList.add(Object child)',
     prompt: (
-      <p>
-        Partir du Listing 71 (<code className="font-mono">ArrayList.add(Object child)</code>) et appliquer les 5 étapes
-        de refactoring : (1) garde <code className="font-mono">readOnly</code>, (2) extraire{' '}
-        <code className="font-mono">addElement(Object)</code>, (3) constante{' '}
-        <code className="font-mono">GROWTH_INCREMENT = 10</code>, (4) inline <code className="font-mono">newSize</code>{' '}
-        + extraire <code className="font-mono">atCapacity()</code>, (5) extraire <code className="font-mono">grow()</code>.
-      </p>
+      <div className="space-y-2.5">
+        <p>
+          On part de la méthode <code className="font-mono">ArrayList.add(Object child)</code> ci-dessous (Kerievsky),
+          qui mélange plusieurs niveaux d’abstraction (vérification de lecture seule, redimensionnement du tableau et
+          insertion de l’élément) :
+        </p>
+        <ExCode
+          label="ArrayList.add(Object child) — Code initial (Listing 71)"
+          color="text-rose-200"
+          code={`public void add(Object child) {
+    if (!readOnly) {
+        int newSize = size + 1;
+        if (newSize > elements.length) {
+            Object[] newElements = new Object[elements.length + 10];
+            for (int i = 0; i < size; i++)
+                newElements[i] = elements[i];
+            elements = newElements;
+        }
+        elements[size] = child;
+        size++;
+    }
+}`}
+        />
+        <p>
+          Appliquer les cinq étapes de refactoring pour transformer <code className="font-mono">add</code> en{' '}
+          <strong>Méthode Composée</strong> :
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Remplacer le bloc <code className="font-mono">if (!readOnly)</code> par une clause de garde <code className="font-mono">if (readOnly) return;</code>.</li>
+          <li>Extraire l’insertion dans une méthode privée <code className="font-mono">addElement(Object)</code>.</li>
+          <li>Extraire le nombre magique <code className="font-mono">10</code> en constante <code className="font-mono">GROWTH_INCREMENT = 10</code>.</li>
+          <li>Inliner la variable temporaire <code className="font-mono">newSize</code>, puis extraire la condition dans <code className="font-mono">atCapacity()</code>.</li>
+          <li>Extraire le redimensionnement du tableau dans une méthode privée <code className="font-mono">grow()</code>.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -195,10 +242,33 @@ export const GL_EX_TD3: GlWorkedExercise[] = [
     ref: 'TD 3.5.2',
     title: 'Enchaînement de constructeurs sur la classe Loan (Kerievsky)',
     prompt: (
-      <p>
-        La classe <code className="font-mono">Loan</code> (Listing 72) duplique l’affectation de ses champs dans 3
-        constructeurs. Simplifier le 1er et le 2e constructeur afin qu’ils délèguent au 3e (« constructeur qui fait tout »).
-      </p>
+      <div className="space-y-2">
+        <p>
+          La classe <code className="font-mono">Loan</code> (Kerievsky, Listing 72) possède trois constructeurs qui
+          dupliquent l’initialisation des mêmes six champs (<code className="font-mono">strategy</code>,{' '}
+          <code className="font-mono">notional</code>, <code className="font-mono">outstanding</code>,{' '}
+          <code className="font-mono">rating</code>, <code className="font-mono">expiry</code> et{' '}
+          <code className="font-mono">maturity</code>) :
+        </p>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>
+            <strong>Constructeur 1</strong> <code className="font-mono">(notional, outstanding, rating, expiry)</code> :
+            crée un prêt avec <code className="font-mono">new TermROC()</code> et <code className="font-mono">maturity = null</code>.
+          </li>
+          <li>
+            <strong>Constructeur 2</strong> <code className="font-mono">(notional, outstanding, rating, expiry, maturity)</code> :
+            crée un prêt avec <code className="font-mono">new RevolvingTermROC()</code>.
+          </li>
+          <li>
+            <strong>Constructeur 3</strong> <code className="font-mono">(strategy, notional, outstanding, rating, expiry, maturity)</code> :
+            reçoit tous les champs (« constructeur qui fait tout »).
+          </li>
+        </ul>
+        <p>
+          Appliquer le refactoring <strong>Enchaînement de constructeurs</strong> (<em>Chain Constructors</em>) pour
+          éliminer toute duplication en faisant déléguer les deux premiers constructeurs au troisième.
+        </p>
+      </div>
     ),
     steps: [
       {
@@ -248,15 +318,26 @@ public Loan(CapitalStrategy strategy, float notional, float outstanding,
     ref: 'TD 3.5.3',
     title: 'Remplacer les 5 constructeurs de Loan par des Méthodes Fabrique',
     prompt: (
-      <p>
-        À partir du Listing 73 (<code className="font-mono">Loan</code> avec 5 constructeurs et un{' '}
-        <code className="font-mono">if (capitalStrategy == null)</code> sélectionnant{' '}
-        <code className="font-mono">TermLoan</code>, <code className="font-mono">Revolver</code> ou{' '}
-        <code className="font-mono">RCTL</code>), appliquer successivement : Extract Method statique{' '}
-        <code className="font-mono">createTermLoan</code>, Move Method vers <code className="font-mono">Loan</code>,
-        Inline du constructeur intermédiaire, répéter pour les autres types de prêt, puis passer les constructeurs en{' '}
-        <code className="font-mono">private</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Dans le Listing 73, la classe <code className="font-mono">Loan</code> expose cinq constructeurs surchargés
+          peu lisibles, dont le constructeur principal contient un test{' '}
+          <code className="font-mono">if (capitalStrategy == null)</code> sélectionnant dynamiquement{' '}
+          <code className="font-mono">CapitalStrategyTermLoan</code> (si <code className="font-mono">expiry == null</code>),{' '}
+          <code className="font-mono">CapitalStrategyRevolver</code> (si <code className="font-mono">maturity == null</code>)
+          ou <code className="font-mono">CapitalStrategyRCTL</code> (sinon).
+        </p>
+        <p>
+          Appliquer la séquence de refactorings vers des <strong>Méthodes Fabrique</strong> :
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Extraire une méthode statique <code className="font-mono">createTermLoan</code> autour de l’appel client.</li>
+          <li>Déplacer cette méthode vers la classe <code className="font-mono">Loan</code> (<em>Move Method</em>).</li>
+          <li>Inliner le constructeur intermédiaire désormais inutile.</li>
+          <li>Répéter la démarche pour les autres types de prêts (<code className="font-mono">createRevolver</code>, <code className="font-mono">createRCTL</code>).</li>
+          <li>Passer l’unique constructeur restant en visibilité <code className="font-mono">private</code>.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {

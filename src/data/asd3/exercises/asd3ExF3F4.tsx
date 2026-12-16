@@ -11,11 +11,17 @@ export const ASD3_EX_F3_F4: Asd3WorkedExercise[] = [
     ref: 'Feuille 3 · Ex 1',
     title: 'Insertions, Suppressions ABR & Piège du parcours symétrique croissant',
     prompt: (
-      <p>
-        1) Construire l’ABR obtenu par insertions successives de <code>12, 8, 9, 14, 16, 13, 11, 10, 7</code>. 2)
-        Supprimer successivement <code>11</code>, <code>14</code> et <code>12</code>. 3) Donner un exemple d’arbre{' '}
-        <code>A</code> dont le parcours symétrique est croissant, mais qui <strong>n’est pas un ABR</strong>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On travaille avec des <strong>Arbres Binaires de Recherche (ABR)</strong> respectant la convention du cours :
+          <code> max(SAG) ≤ r &lt; min(SAD)</code> en chaque nœud <code>r</code>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Construire l’ABR obtenu par insertions successives des clés <code>12, 8, 9, 14, 16, 13, 11, 10, 7</code> dans un arbre initialement vide.</li>
+          <li>À partir de cet ABR, effectuer successivement les suppressions de <code>11</code>, <code>14</code> puis <code>12</code> (en remplaçant un nœud à 2 fils par le maximum de son sous-arbre gauche).</li>
+          <li>Donner un contre-exemple d’arbre binaire dont le parcours symétrique est croissant au sens large, mais qui <strong>n’est pas un ABR</strong>.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -95,10 +101,15 @@ export const ASD3_EX_F3_F4: Asd3WorkedExercise[] = [
     ref: 'Feuille 3 · Ex 2',
     title: 'Tester la propriété ABR (≤ à gauche, < à droite) en Θ(n)',
     prompt: (
-      <p>
-        Écrire un algorithme testant si pour tout nœud, sa valeur est <code>≥ max(SAG)</code> et{' '}
-        <code>&lt; min(SAD)</code>. Cet algorithme renvoie-t-il Oui ssi l’arbre est un ABR ?
-      </p>
+      <div className="space-y-2">
+        <p>
+          Soit <code>A</code> un arbre binaire quelconque à <code>n</code> nœuds.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Écrire un algorithme linéaire en <MathFormula tex="\Theta(n)" /> testant si tout nœud de <code>A</code> est supérieur ou égal au maximum de son sous-arbre gauche et strictement inférieur au minimum de son sous-arbre droit.</li>
+          <li>Justifier si cet algorithme renvoie « Oui » si et seulement si <code>A</code> est un ABR.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -135,11 +146,18 @@ Fonction EstABR(A) -> booléen
     ref: 'Feuille 3 · Ex 3',
     title: 'Niveau de x et hauteur du sous-arbre de racine x en un seul parcours',
     prompt: (
-      <p>
-        Soit <code>A</code> un arbre binaire (quelconque, pas forcément ABR) contenant un entier <code>x</code>.
-        Calculer en <strong>un seul parcours</strong> Θ(n) : 1) le niveau de <code>x</code> dans <code>A</code>, 2) la
-        hauteur du sous-arbre enraciné en <code>x</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Soit <code>A</code> un arbre binaire quelconque (non nécessairement ABR) contenant une valeur <code>x</code>{' '}
+          (la racine est au niveau <code>0</code>, une feuille a une hauteur <code>0</code> et <code>VIDE</code> a une
+          hauteur <code>−1</code>).
+        </p>
+        <p>Écrire un algorithme calculant en <strong>un seul parcours</strong> <MathFormula tex="\Theta(n)" /> :</p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Le <strong>niveau</strong> (profondeur) du nœud contenant <code>x</code> dans <code>A</code>.</li>
+          <li>La <strong>hauteur</strong> du sous-arbre enraciné en <code>x</code>.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -174,11 +192,16 @@ Fonction ChercherNivHaut(A, x, nivCourant) -> entier  // retourne hauteur(A)
     ref: 'Feuille 4 · Ex 1',
     title: 'Construction AVL (12, 8, 9, 14, 16, 13, 11, 10, 7) & Suppressions (11, 14, 12)',
     prompt: (
-      <p>
-        1) Construire pas à pas l’AVL par insertions de <code>12, 8, 9, 14, 16, 13, 11, 10, 7</code> en détaillant
-        chaque rotation. 2) Supprimer successivement <code>11</code>, <code>14</code> et <code>12</code> (max du SAG).
-        Convention : <code>bal = h(D) − h(G)</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On utilise la convention du cours : <code>bal(X) = hauteur(X.droit) − hauteur(X.gauche)</code>, et en cas de
+          suppression d’un nœud à deux fils, on le remplace par le <strong>maximum de son sous-arbre gauche</strong>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Construire pas à pas l’arbre AVL obtenu par insertions successives de <code>12, 8, 9, 14, 16, 13, 11, 10, 7</code>, en précisant chaque rotation déclenchée.</li>
+          <li>À partir de cet AVL, supprimer successivement <code>11</code>, <code>14</code> puis <code>12</code> et indiquer les rééquilibrages nécessaires.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -226,10 +249,16 @@ Fonction ChercherNivHaut(A, x, nivCourant) -> entier  // retourne hauteur(A)
     ref: 'Feuille 4 · Ex 2',
     title: 'Tester si un arbre binaire est un AVL en un seul parcours Θ(n)',
     prompt: (
-      <p>
-        Écrire un algorithme qui teste en <strong>un seul parcours</strong> si un arbre binaire <code>A</code> est un
-        AVL (les balances ne sont pas fournies).
-      </p>
+      <div className="space-y-2">
+        <p>
+          Soit <code>A</code> un arbre binaire à <code>n</code> nœuds dont les hauteurs et les balances ne sont{' '}
+          <strong>pas stockées</strong> dans les nœuds.
+        </p>
+        <p>
+          Écrire un algorithme qui teste en <strong>un seul parcours linéaire</strong> <MathFormula tex="\Theta(n)" />{' '}
+          si <code>A</code> est bien un arbre AVL (c’est-à-dire à la fois un ABR global et équilibré en chaque nœud).
+        </p>
+      </div>
     ),
     steps: [
       {
@@ -265,11 +294,16 @@ Fonction EstAVL(A) -> booléen
     ref: 'Feuille 4 · Ex 3',
     title: 'Variantes de ROTG(A) : ROTGbruteforce vs ROTGhaut & impact complexité',
     prompt: (
-      <p>
-        Écrire 1) <code>ROTGbruteforce(A)</code> recalculant les balances via <code>Hauteur()</code> et 2){' '}
-        <code>ROTGhaut(A)</code> utilisant un attribut <code>X.hauteur</code> stocké dans chaque nœud. Calculer leurs
-        complexités et leur impact sur le rééquilibrage et l’ajout AVL.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On compare deux manières d’implémenter la rotation gauche simple <code>ROTG(A)</code> sur un AVL :
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Écrire <code>ROTGbruteforce(A)</code>, qui recalcule les balances en appelant une fonction récursive <code>Hauteur()</code> sur les sous-arbres.</li>
+          <li>Écrire <code>ROTGhaut(A)</code>, qui exploite un champ <code>X.hauteur</code> maintenu dans chaque nœud.</li>
+          <li>Comparer la complexité de ces deux versions ainsi que leur impact sur le rééquilibrage et sur l’insertion dans un AVL.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -331,11 +365,16 @@ Fonction ROTGhaut(A) -> Noeud
     ref: 'Feuille 4 · Ex 4',
     title: 'Construire un AVL depuis un tableau trié S[1..n] sans rotation en Θ(n)',
     prompt: (
-      <p>
-        Soit <code>S[1..n]</code> un tableau trié de <code>n</code> entiers distincts. Construire un AVL contenant
-        toutes les valeurs de <code>S</code> <em>sans utiliser la fonction d’ajout ni aucune rotation</em>, le plus
-        efficacement possible.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Soit <code>S[1..n]</code> un tableau trié par ordre croissant contenant <code>n</code> entiers distincts.
+        </p>
+        <p>
+          Écrire un algorithme construisant un arbre AVL contenant toutes les clés de <code>S</code>{' '}
+          <strong>sans utiliser la procédure d’insertion ni aucune rotation</strong>, en temps optimal{' '}
+          <MathFormula tex="\Theta(n)" />, puis justifier sa validité et sa complexité.
+        </p>
+      </div>
     ),
     steps: [
       {
@@ -371,11 +410,16 @@ Fonction ROTGhaut(A) -> Noeud
     ref: 'Feuille 4 · Ex 5',
     title: 'Preuve de la borne logarithmique de hauteur d’un AVL (h < 2 log₂ n)',
     prompt: (
-      <p>
-        Soit <MathFormula tex="S(h)" /> le nombre minimum de sommets d’un AVL de hauteur <MathFormula tex="h" />{' '}
-        (racine à hauteur 0). 1) Justifier <MathFormula tex="S(h) = S(h-1) + S(h-2) + 1" />. 2) En déduire{' '}
-        <MathFormula tex="S(h) > 2^{h/2}" /> puis <MathFormula tex="h < 2\log_2 n" />.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On note <MathFormula tex="S(h)" /> le <strong>nombre minimal de sommets</strong> d’un arbre AVL de hauteur{' '}
+          <MathFormula tex="h" /> (avec la convention qu’une feuille seule a une hauteur <code>0</code>).
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Donner <MathFormula tex="S(0)" /> et <MathFormula tex="S(1)" />, puis justifier la relation de récurrence <MathFormula tex="S(h) = S(h-1) + S(h-2) + 1" /> pour tout <MathFormula tex="h \ge 2" />.</li>
+          <li>En déduire la minoration <MathFormula tex="S(h) > 2^{h/2}" />, puis prouver que tout AVL à <code>n</code> sommets vérifie <MathFormula tex="h < 2\log_2 n" />.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -425,11 +469,19 @@ Fonction ROTGhaut(A) -> Noeud
     ref: 'Feuille 4+ · Ex 1',
     title: 'Coupure(A, X) d’un ABR en O(h) & AjoutRacine(A, X)',
     prompt: (
-      <p>
-        1) Décrire l’algorithme efficace de coupure en deux ABR <code>G (≤ X)</code> et <code>D (&gt; X)</code> en ne
-        descendant qu’une branche. 2) Appliquer à l’arbre <code>51(21(13,25), 67(56(53,_), 80))</code> avec{' '}
-        <code>X = 66</code>. 3) Écrire <code>Coupure(A, X)</code>. 4) Écrire <code>AjoutRacine(A, X)</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Étant donnés un ABR <code>A</code> et une clé <code>X</code>, on souhaite découper <code>A</code> en deux ABR{' '}
+          <code>G</code> (contenant toutes les clés <code>≤ X</code>) et <code>D</code> (contenant toutes les clés{' '}
+          <code>&gt; X</code>).
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Expliquer le principe d’une coupure efficace ne descendant qu’une seule branche en <code>O(h)</code>.</li>
+          <li>Dérouler cette coupure sur l’ABR <code>51(21(13, 25), 67(56(53, _), 80))</code> pour <code>X = 66</code>.</li>
+          <li>Écrire le pseudo-code récursif de la fonction <code>Coupure(A, X)</code>.</li>
+          <li>En déduire la fonction <code>AjoutRacine(A, X)</code> qui insère <code>X</code> directement à la racine de l’ABR.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -492,10 +544,16 @@ Fonction AjoutRacine(A, X) -> ABR
     ref: 'Feuille 4+ · Ex 2',
     title: 'AVL : insertions (13, 26, 31, 18, 12, 20, 11, 10) & suppressions (31, 13, 11, 10)',
     prompt: (
-      <p>
-        1) Construire l’AVL par insertions successives de <code>13, 26, 31, 18, 12, 20, 11, 10</code>. 2) Construire
-        l’AVL après suppressions successives de <code>31, 13, 11, 10</code> (max du SAG).
-      </p>
+      <div className="space-y-2">
+        <p>
+          On applique la convention <code>bal = h(D) − h(G)</code> et le remplacement par le maximum du sous-arbre
+          gauche lors d’une suppression à deux fils.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Construire l’arbre AVL par insertions successives de <code>13, 26, 31, 18, 12, 20, 11, 10</code>.</li>
+          <li>À partir de l’AVL obtenu, supprimer successivement <code>31, 13, 11</code> puis <code>10</code> en détaillant chaque rotation.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -539,10 +597,16 @@ Fonction AjoutRacine(A, X) -> ABR
     ref: 'Feuille 4+ · Ex 3',
     title: 'Tester si un arbre binaire est plein en un seul parcours Θ(n)',
     prompt: (
-      <p>
-        Écrire un algorithme qui teste en <strong>un seul parcours</strong> si un arbre binaire <code>A</code> est un{' '}
-        <strong>arbre plein</strong> (tous les niveaux complètement remplis).
-      </p>
+      <div className="space-y-2">
+        <p>
+          Un arbre binaire est dit <strong>plein</strong> si tous ses niveaux sont complètement remplis (chaque nœud
+          interne a exactement 2 fils et toutes les feuilles sont à la même profondeur).
+        </p>
+        <p>
+          Écrire un algorithme qui teste en <strong>un seul parcours</strong> <MathFormula tex="\Theta(n)" /> si un
+          arbre binaire <code>A</code> donné est plein.
+        </p>
+      </div>
     ),
     steps: [
       {
@@ -579,10 +643,17 @@ Fonction EstPlein(A) -> booléen
     ref: 'Feuille 4+ · Ex 4',
     title: 'Reconstruire un arbre binaire depuis ses parcours Préfixe & Symétrique',
     prompt: (
-      <p>
-        Soient deux permutations de <code>{'{1, ..., n}'}</code> représentant les parcours préfixe et symétrique d’un
-        arbre binaire. 1) Identifient-elles toujours l’arbre de manière unique ? 2) Écrire l’algorithme de construction.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On dispose de deux tableaux <code>Pref[1..n]</code> et <code>Sym[1..n]</code> qui sont deux permutations de{' '}
+          <code>{'{1, …, n}'}</code> représentant respectivement le parcours <strong>préfixe</strong> et le parcours{' '}
+          <strong>symétrique</strong> d’un même arbre binaire.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Ces deux parcours déterminent-ils toujours l’arbre binaire de manière unique ? Justifier.</li>
+          <li>Écrire l’algorithme récursif reconstruisant cet arbre à partir de <code>Pref</code> et <code>Sym</code>, et indiquer sa complexité.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {

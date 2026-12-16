@@ -9,16 +9,35 @@ export const GL_EX_TD1: GlWorkedExercise[] = [
     ref: 'TD 3.2.2',
     title: 'Écrire une classe mutable : MutableIntWrapper',
     prompt: (
-      <p>
-        Écrire une classe mutable <code className="font-mono">MutableIntWrapper</code> implémentant l’interface{' '}
-        <code className="font-mono">MutableInt</code> (<code className="font-mono">get</code>,{' '}
-        <code className="font-mono">set</code>, <code className="font-mono">add</code>,{' '}
-        <code className="font-mono">subtract</code>, <code className="font-mono">multiply</code>,{' '}
-        <code className="font-mono">divide</code>, ainsi que <code className="font-mono">increment</code>,{' '}
-        <code className="font-mono">incrementAndGet</code>, <code className="font-mono">getAndIncrement</code> et leurs
-        équivalents <code className="font-mono">decrement</code>). Exemple :{' '}
-        <code className="font-mono">eight.add(fifteen); assert eight.get() == 23;</code>
-      </p>
+      <div className="space-y-2">
+        <p>
+          Écrire en Java une classe <strong>mutable</strong>{' '}
+          <code className="font-mono">MutableIntWrapper</code> implémentant l’interface{' '}
+          <code className="font-mono">MutableInt</code>, qui encapsule un entier modifiable en place et fournit :
+        </p>
+        <ul className="list-disc pl-5 space-y-1">
+          <li>
+            Accès et modification : <code className="font-mono">get()</code> et{' '}
+            <code className="font-mono">set(int)</code>.
+          </li>
+          <li>
+            Opérations arithmétiques en place (retournant <code className="font-mono">this</code>) :{' '}
+            <code className="font-mono">add</code>, <code className="font-mono">subtract</code>,{' '}
+            <code className="font-mono">multiply</code> et <code className="font-mono">divide</code>.
+          </li>
+          <li>
+            Incrémentation et décrémentation : <code className="font-mono">increment()</code>,{' '}
+            <code className="font-mono">incrementAndGet()</code>,{' '}
+            <code className="font-mono">getAndIncrement()</code>, ainsi que leurs trois équivalents{' '}
+            <code className="font-mono">decrement*</code>.
+          </li>
+        </ul>
+        <p>
+          <strong>Exemple attendu :</strong> après <code className="font-mono">eight.add(fifteen);</code>, l’objet{' '}
+          <code className="font-mono">eight</code> a été modifié et vérifie{' '}
+          <code className="font-mono">eight.get() == 23</code>.
+        </p>
+      </div>
     ),
     steps: [
       {
@@ -108,16 +127,29 @@ public class MutableIntWrapper implements MutableInt {
     ref: 'TD 3.2.3',
     title: 'Écrire une classe immuable : ImmutableInt + Guards null & overflow',
     prompt: (
-      <p>
-        1–2) Implémenter <code className="font-mono">ImmutableInt</code> qui implémente{' '}
-        <code className="font-mono">Immutable&lt;Integer&gt;</code> (<code className="font-mono">add</code>,{' '}
-        <code className="font-mono">subtract</code>, <code className="font-mono">multiply</code>,{' '}
-        <code className="font-mono">divide</code>, <code className="font-mono">value()</code>) de sorte que{' '}
-        <code className="font-mono">one.add(twenty)</code> renvoie 21 tout en laissant{' '}
-        <code className="font-mono">one.value() == 1</code>.<br />
-        3) Suggérer des solutions pour éviter : (a) un argument <code className="font-mono">null</code> ; (b) un
-        dépassement de capacité (overflow) du champ entier.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On souhaite concevoir une classe <strong>immuable</strong>{' '}
+          <code className="font-mono">ImmutableInt</code> implémentant l’interface générique{' '}
+          <code className="font-mono">Immutable&lt;Integer&gt;</code> (méthodes{' '}
+          <code className="font-mono">add</code>, <code className="font-mono">subtract</code>,{' '}
+          <code className="font-mono">multiply</code>, <code className="font-mono">divide</code> et{' '}
+          <code className="font-mono">value()</code>).
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>
+            Implémenter la classe <code className="font-mono">ImmutableInt</code> de sorte que{' '}
+            <code className="font-mono">one.add(twenty)</code> renvoie une nouvelle instance contenant{' '}
+            <code className="font-mono">21</code> tout en laissant{' '}
+            <code className="font-mono">one.value() == 1</code> inchangé.
+          </li>
+          <li>
+            Proposer des solutions robustes en Java pour se prémunir contre : (a) un argument{' '}
+            <code className="font-mono">null</code> ; (b) un dépassement de capacité (<em>overflow</em>) sur le type{' '}
+            <code className="font-mono">int</code>.
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -213,12 +245,26 @@ public final class ImmutableInt implements Immutable<Integer> {
     ref: 'TD 3.2.4',
     title: 'Optimisation Flyweight de ImmutableInt (cache 0..255 + valueOf)',
     prompt: (
-      <p>
-        Appliquer le patron <strong>Poids mouche (Flyweight)</strong> à <code className="font-mono">ImmutableInt</code> :
-        1) créer un champ statique tableau de taille 256 ; 2) l’initialiser avec les valeurs 0 à 255 ; 3) créer une
-        méthode fabrique statique <code className="font-mono">valueOf(int)</code> retournant l’instance du cache si
-        possible, sinon une nouvelle instance ; 4) rendre le constructeur inaccessible (<code className="font-mono">private</code>).
-      </p>
+      <div className="space-y-2">
+        <p>
+          On souhaite optimiser l’empreinte mémoire de la classe immuable{' '}
+          <code className="font-mono">ImmutableInt</code> à l’aide du patron{' '}
+          <strong>Poids mouche (Flyweight)</strong>, en suivant les quatre étapes ci-dessous :
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Ajouter un champ statique tableau de taille <code className="font-mono">256</code> destiné à mettre en cache les instances.</li>
+          <li>Initialiser ce tableau avec les instances correspondant aux entiers de <code className="font-mono">0</code> à <code className="font-mono">255</code>.</li>
+          <li>
+            Créer une méthode fabrique statique <code className="font-mono">valueOf(int)</code> retournant l’instance
+            du cache lorsque la valeur appartient à <code className="font-mono">[0, 255]</code>, et créant une
+            nouvelle instance sinon.
+          </li>
+          <li>
+            Rendre le constructeur inaccessible de l’extérieur (<code className="font-mono">private</code>) et adapter
+            les opérations arithmétiques pour utiliser <code className="font-mono">valueOf</code>.
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {

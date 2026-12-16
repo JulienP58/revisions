@@ -9,11 +9,25 @@ export const GL_EX_TD2: GlWorkedExercise[] = [
     ref: 'TD 3.3.1',
     title: 'Domaine Risk : correspondance types UML ↔ Java (Tableaux 26 & 27)',
     prompt: (
-      <p>
-        Compléter le <strong>Tableau 26</strong> (correspondance des 5 types primitifs UML vers Java pour les attributs
-        monovalués) et le <strong>Tableau 27</strong> (correspondance des 4 combinaisons{' '}
-        <code className="font-mono">{'{unique/nonunique, ordered/unordered}'}</code> vers le Java Collections Framework).
-      </p>
+      <div className="space-y-2">
+        <p>
+          Dans le cadre de l’implémentation du domaine du jeu <em>Risk</em>, on établit les règles de correspondance
+          entre les types UML et les types Java :
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>
+            Compléter le <strong>Tableau 26</strong> : correspondance des cinq types primitifs UML (
+            <code className="font-mono">String</code>, <code className="font-mono">Integer</code>,{' '}
+            <code className="font-mono">Real</code>, <code className="font-mono">Boolean</code>,{' '}
+            <code className="font-mono">UnlimitedNatural</code>) vers Java pour les attributs monovalués.
+          </li>
+          <li>
+            Compléter le <strong>Tableau 27</strong> : correspondance des quatre combinaisons de contraintes UML{' '}
+            <code className="font-mono">{'{unique / nonunique, ordered / unordered}'}</code> vers les interfaces et
+            implémentations du <em>Java Collections Framework</em> (JCF).
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -62,16 +76,28 @@ export const GL_EX_TD2: GlWorkedExercise[] = [
     ref: 'TD 3.3.2',
     title: 'Identifiants uniques : classe Any, Factory & Singleton',
     prompt: (
-      <p>
-        1) Implémenter la super-classe <code className="font-mono">Any</code> avec un identifiant unique de type{' '}
-        <code className="font-mono">long</code> et son accesseur.<br />
-        2) Ajouter un constructeur prenant l’identifiant en paramètre et implémenter une classe{' '}
-        <code className="font-mono">Factory</code> (<code className="font-mono">nextId</code>,{' '}
-        <code className="font-mono">createAny()</code>).<br />
-        3) Transformer <code className="font-mono">Factory</code> en <strong>Singleton</strong> (
-        <code className="font-mono">+ INSTANCE : Factory {'{readOnly}'}</code>, constructeur privé) pour garantir
-        l’unicité globale de <code className="font-mono">nextId</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Toutes les entités du domaine métier doivent posséder un identifiant unique généré automatiquement lors de
+          leur création.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>
+            Implémenter la super-classe <code className="font-mono">Any</code> portant un identifiant unique immuable
+            de type <code className="font-mono">long</code> ainsi que son accesseur.
+          </li>
+          <li>
+            Ajouter à <code className="font-mono">Any</code> un constructeur prenant cet identifiant en paramètre, puis
+            implémenter une classe <code className="font-mono">Factory</code> dotée d’un compteur{' '}
+            <code className="font-mono">nextId</code> et d’une méthode <code className="font-mono">createAny()</code>.
+          </li>
+          <li>
+            Transformer <code className="font-mono">Factory</code> en <strong>Singleton</strong> (champ{' '}
+            <code className="font-mono">+ INSTANCE : Factory {'{readOnly}'}</code> et constructeur privé) afin de
+            garantir l’unicité globale de <code className="font-mono">nextId</code>.
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -143,14 +169,30 @@ public final class Factory {
     ref: 'TD 3.3.3',
     title: 'Attributs monovalués sur Continent : Getters/Setters vs StringWrapper',
     prompt: (
-      <p>
-        Implémenter <code className="font-mono">Continent</code> (sous-classe de <code className="font-mono">Any</code>,
-        attributs <code className="font-mono">name: String</code> et <code className="font-mono">color: ContinentColor</code>)
-        selon 2 approches : (1) Accesseurs/Modifieurs classiques avec gestion des <code className="font-mono">null</code> ;
-        (2) Classes-enveloppes mutables (<code className="font-mono">StringWrapper</code> avec{' '}
-        <code className="font-mono">defaultValue</code>, <code className="font-mono">isSet()</code>,{' '}
-        <code className="font-mono">reset()</code>). Puis comparer les deux (lignes de code, mémoire, simplicité).
-      </p>
+      <div className="space-y-2">
+        <p>
+          On considère la classe métier <code className="font-mono">Continent</code>, sous-classe de{' '}
+          <code className="font-mono">Any</code>, possédant deux attributs monovalués non nuls :{' '}
+          <code className="font-mono">name : String</code> et <code className="font-mono">color : ContinentColor</code>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>
+            Implémenter <code className="font-mono">Continent</code> avec l’approche{' '}
+            <strong>Accesseurs / Modifieurs</strong> classiques, en protégeant les setters contre les valeurs{' '}
+            <code className="font-mono">null</code>.
+          </li>
+          <li>
+            Implémenter <code className="font-mono">Continent</code> avec l’approche{' '}
+            <strong>Classes-enveloppes mutables</strong> (<code className="font-mono">StringWrapper</code> dotée de{' '}
+            <code className="font-mono">defaultValue</code>, <code className="font-mono">isSet()</code> et{' '}
+            <code className="font-mono">reset()</code>).
+          </li>
+          <li>
+            Comparer les deux approches selon trois critères : nombre de lignes de code, consommation mémoire et
+            simplicité d’utilisation.
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -233,12 +275,24 @@ public class Continent extends Any {
     ref: 'TD 3.3.4',
     title: 'Attributs multivalués : Décorateur SizeLimitedList<E> & Player',
     prompt: (
-      <p>
-        Appliquer le patron <strong>Décorateur</strong> pour implémenter une liste de taille maximale limitée{' '}
-        <code className="font-mono">SizeLimitedList&lt;E&gt;</code> implémentant{' '}
-        <code className="font-mono">java.util.List&lt;E&gt;</code>, puis l’utiliser dans{' '}
-        <code className="font-mono">Player</code> pour l’attribut <code className="font-mono">nicknames: String [1..3]</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Dans le domaine <em>Risk</em>, la classe <code className="font-mono">Player</code> possède un attribut
+          multivalué borné <code className="font-mono">nicknames : String [1..3]</code>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>
+            Appliquer le patron <strong>Décorateur</strong> pour concevoir et implémenter une classe générique{' '}
+            <code className="font-mono">SizeLimitedList&lt;E&gt;</code> implémentant{' '}
+            <code className="font-mono">java.util.List&lt;E&gt;</code> et empêchant tout dépassement de la capacité
+            maximale <code className="font-mono">maxSize</code>.
+          </li>
+          <li>
+            Utiliser ce décorateur dans la classe <code className="font-mono">Player</code> pour implémenter l’attribut{' '}
+            <code className="font-mono">nicknames</code> (taille maximale 3).
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -315,14 +369,28 @@ public class Player extends Any {
     ref: 'TD 3.3.5',
     title: 'Associations bidirectionnelles : Game ↔ Player (1–N) & Player ↔ SecretMission (1–1)',
     prompt: (
-      <p>
-        1) Tracer la séquence de messages lors de <code className="font-mono">beta.addPlayer(alice)</code> puis{' '}
-        <code className="font-mono">alice.setGame(beta)</code> (avec <code className="font-mono">alice</code> initialement dans{' '}
-        <code className="font-mono">alpha</code> aux côtés de <code className="font-mono">bob</code>).<br />
-        2) Même travail pour l’association 1-à-1 <code className="font-mono">Player [0..1] — [0..1] SecretMission</code> lors de{' '}
-        <code className="font-mono">missionB.setPlayer(alice)</code> et <code className="font-mono">alice.setMission(missionB)</code>,
-        en garantissant l’<strong>intégrité référentielle</strong> sans récursion infinie.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On souhaite implémenter deux associations bidirectionnelles en préservant systématiquement l’
+          <strong>intégrité référentielle</strong> (cohérence des deux côtés) et sans jamais provoquer de récursion
+          infinie :
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>
+            <strong>Association 1-à-N (<code className="font-mono">Game [0..1] — [*] Player</code>) :</strong> la
+            joueuse <code className="font-mono">alice</code> appartient initialement à la partie{' '}
+            <code className="font-mono">alpha</code> aux côtés de <code className="font-mono">bob</code>. Tracer la
+            séquence de messages et écrire le code Java lors de <code className="font-mono">beta.addPlayer(alice)</code>,
+            puis lors de <code className="font-mono">alice.setGame(beta)</code>.
+          </li>
+          <li>
+            <strong>Association 1-à-1 (<code className="font-mono">Player [0..1] — [0..1] SecretMission</code>) :</strong>{' '}
+            avec <code className="font-mono">alice</code> initialement liée à <code className="font-mono">missionA</code>,
+            traiter de même les appels <code className="font-mono">missionB.setPlayer(alice)</code> et{' '}
+            <code className="font-mono">alice.setMission(missionB)</code>.
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {

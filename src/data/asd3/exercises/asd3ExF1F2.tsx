@@ -11,11 +11,23 @@ export const ASD3_EX_F1_F2: Asd3WorkedExercise[] = [
     ref: 'Feuille 1 · Ex 1',
     title: 'Complexités des opérations sur les structures de base',
     prompt: (
-      <p>
-        Pour chaque case du tableau (tableau, tableau trié, liste chaînée, table de hachage de taille B), décrire
-        rapidement l’algorithme qui réalise : <strong>Tester vide</strong>, <strong>Ajouter / Enlever</strong>,{' '}
-        <strong>Chercher un élément</strong> et <strong>Calcul Min / Max</strong> dans la complexité indiquée.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On considère quatre structures de données classiques contenant <code>n</code> éléments : un{' '}
+          <strong>tableau non trié</strong>, un <strong>tableau trié</strong>, une <strong>liste chaînée</strong> et une{' '}
+          <strong>table de hachage</strong> de <code>B</code> alvéoles.
+        </p>
+        <p>
+          Pour chacune de ces structures, décrire l’algorithme optimal et sa complexité au pire cas (ou en moyenne pour
+          le hachage) pour les quatre opérations suivantes :
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Tester si la structure est vide.</li>
+          <li>Ajouter ou supprimer un élément.</li>
+          <li>Rechercher la présence d’un élément donné.</li>
+          <li>Calculer le minimum et le maximum.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -63,12 +75,19 @@ export const ASD3_EX_F1_F2: Asd3WorkedExercise[] = [
     ref: 'Feuille 1 · Ex 2',
     title: 'Tri par dénombrement : 3 algorithmes & borne Ω(n log n)',
     prompt: (
-      <p>
-        Soit <code>T[1..n]</code> un tableau d’entiers dans <code>[1..max]</code>. Pour chacun des 3 algorithmes
-        (Algo 1 itératif valeur par valeur, Algo 2 récursif avec tableau auxiliaire <code>A</code>, Algo 3 itératif en un
-        seul parcours) : 1) pseudo-code, 2) complexité temps et espace, 3) discussion face à la borne théorique du tri
-        par comparaisons.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Soit <code>T[1..n]</code> un tableau contenant <code>n</code> entiers compris entre <code>1</code> et une
+          borne connue <code>max</code>. On étudie trois variantes du <strong>tri par dénombrement</strong> :
+          l’Algorithme 1 (itératif, valeur par valeur), l’Algorithme 2 (récursif avec tableau auxiliaire <code>A</code>)
+          et l’Algorithme 3 (itératif en un seul parcours de <code>T</code>).
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Écrire le pseudo-code de chacun des trois algorithmes.</li>
+          <li>Calculer la complexité en temps et en espace auxiliaire de chaque variante.</li>
+          <li>Discuter les performances de l’Algorithme 3 face à la borne inférieure du tri par comparaisons (<MathFormula tex="\Omega(n \log_2 n)" />).</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -158,11 +177,19 @@ export const ASD3_EX_F1_F2: Asd3WorkedExercise[] = [
     ref: 'Feuille 1 · Ex 3',
     title: 'Recherche dichotomique : pseudo-code, récurrence C(n) & complexité',
     prompt: (
-      <p>
-        1) Écrire la recherche dichotomique de <code>x</code> dans une suite triée <code>S[1..n]</code> ; 2) Écrire
-        une inégalité majorant <code>C(n)</code> en fonction de <code>C(n/2)</code> ; 3) Résoudre l’inégalité ; 4)
-        Déduire la complexité.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On souhaite déterminer si une valeur <code>x</code> appartient à un tableau <code>S[1..n]</code> trié par
+          ordre croissant, à l’aide d’une <strong>recherche dichotomique</strong>. On note <code>C(n)</code> le nombre
+          maximal de comparaisons effectuées.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Écrire l’algorithme de recherche dichotomique de <code>x</code> dans <code>S[1..n]</code>.</li>
+          <li>Établir une inégalité majorant <code>C(n)</code> en fonction de <code>C(⌊n/2⌋)</code>.</li>
+          <li>Résoudre cette inégalité de récurrence.</li>
+          <li>En déduire la complexité temporelle asymptotique de l’algorithme.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -220,11 +247,20 @@ export const ASD3_EX_F1_F2: Asd3WorkedExercise[] = [
     ref: 'Feuille 2 · Ex 1',
     title: 'Parcours préfixe de la Figure 1 & coût d’une action locale',
     prompt: (
-      <p>
-        1) Donner le parcours préfixe de la Figure 1 (<code>((c*(a+b))−(a−d))</code>). 2) Pour un arbre quelconque à{' '}
-        <code>n</code> nœuds, quelle est la complexité si l’action dans chaque nœud consiste à : (a) compter jusqu’à 64,
-        (b) compter jusqu’à <code>n</code> ?
-      </p>
+      <div className="space-y-2">
+        <p>
+          On considère l’arbre binaire d’expression arithmétique représentant <code>((c * (a + b)) − (a − d))</code>{' '}
+          (Figure 1 de la Feuille 2).
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Donner la suite des étiquettes affichées par le <strong>parcours préfixe</strong> de cet arbre.</li>
+          <li>
+            Pour un arbre quelconque à <code>n</code> nœuds, quelle est la complexité d’un parcours préfixe si le
+            traitement exécuté dans chaque nœud consiste à : (a) compter jusqu’à <code>64</code> ; (b) compter jusqu’à{' '}
+            <code>n</code> ?
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -263,11 +299,16 @@ export const ASD3_EX_F1_F2: Asd3WorkedExercise[] = [
     ref: 'Feuille 2 · Ex 2',
     title: 'Parcours préfixe/symétrique/suffixe & affichage d’expression parenthésée',
     prompt: (
-      <p>
-        1) Écrire les algorithmes récursifs de parcours préfixe, symétrique et suffixe pour un arbre binaire + leurs
-        complexités. 2) Écrire l’algorithme affichant l’expression arithmétique parenthésée (ex.{' '}
-        <code>((c*(a+b))−(a−d))</code>) et donner sa complexité.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Soit <code>A</code> un arbre binaire à <code>n</code> nœuds représentant une expression arithmétique (opérateurs
+          aux nœuds internes, variables aux feuilles).
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Écrire les algorithmes récursifs des parcours préfixe, symétrique et suffixe, et donner leurs complexités.</li>
+          <li>Écrire un algorithme affichant l’expression arithmétique complètement parenthésée (par exemple <code>((c*(a+b))−(a−d))</code>) et préciser sa complexité.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -317,11 +358,17 @@ export const ASD3_EX_F1_F2: Asd3WorkedExercise[] = [
     ref: 'Feuille 2 · Ex 3',
     title: 'Calculer toutes les hauteurs & tester la propriété Sympa en 1 seul parcours',
     prompt: (
-      <p>
-        1) Écrire <code>Hauteurs(A)</code> stockant dans <code>B.hauteur</code> la hauteur de chaque sous-arbre{' '}
-        <code>B</code>. 2) Modifier l’algorithme pour retourner le booléen <code>Sympa</code> vrai ssi pour tout
-        sous-arbre <code>B</code>, <code>hauteur(G(B)) ≤ hauteur(D(B))</code>, toujours en un seul parcours.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Soit <code>A</code> un arbre binaire où chaque nœud <code>B</code> dispose d’un champ <code>B.hauteur</code>.
+          On dit que <code>A</code> est <strong>sympa</strong> si, pour tout sous-arbre <code>B</code> de{' '}
+          <code>A</code>, on a <code>hauteur(G(B)) ≤ hauteur(D(B))</code> (avec <code>hauteur(VIDE) = −1</code>).
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Écrire une procédure <code>Hauteurs(A)</code> qui calcule et stocke <code>B.hauteur</code> pour tous les nœuds en un seul parcours.</li>
+          <li>Modifier cet algorithme pour écrire une fonction <code>HauteursSympa(A)</code> qui remplit toutes les hauteurs et retourne vrai si et seulement si l’arbre est sympa, toujours en un seul parcours <MathFormula tex="\Theta(n)" />.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -372,10 +419,16 @@ Procédure Hauteurs(A)
     ref: 'Feuille 2 · Ex 4',
     title: 'Parcours en profondeur préfixe itératif (arité arbitraire)',
     prompt: (
-      <p>
-        Écrire une variante <strong>itérative</strong> du parcours en profondeur préfixe sur un arbre dont le nombre de
-        fils par nœud interne est arbitraire, et calculer sa complexité.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On considère un arbre général à <code>n</code> nœuds dont chaque nœud interne possède un nombre arbitraire de
+          fils (<code>u.fils[1..u.nbFils]</code>).
+        </p>
+        <p>
+          Écrire une version <strong>itérative</strong> (sans récursion, à l’aide d’une pile) du parcours en profondeur
+          préfixe de cet arbre, puis justifier sa complexité temporelle.
+        </p>
+      </div>
     ),
     steps: [
       {

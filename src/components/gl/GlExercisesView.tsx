@@ -104,7 +104,7 @@ export const GlExercisesView: React.FC<GlExercisesViewProps> = ({
                 </button>
               </div>
 
-              <div className="rounded-2xl border border-rose-500/20 bg-rose-50/35 dark:bg-slate-950/60 p-4 text-sm text-slate-800 dark:text-slate-200 leading-relaxed space-y-1">
+              <div className="rounded-2xl border border-rose-500/20 bg-rose-50/35 dark:bg-slate-950/60 p-4 sm:p-5 text-sm text-slate-800 dark:text-slate-200 leading-relaxed space-y-2">
                 <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400">
                   Énoncé
                 </p>

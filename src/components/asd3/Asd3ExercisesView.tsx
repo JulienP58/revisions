@@ -118,7 +118,7 @@ export const Asd3ExercisesView: React.FC<Asd3ExercisesViewProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-sky-500/20 bg-sky-50/35 dark:bg-slate-950/60 p-4 text-sm text-slate-800 dark:text-slate-200 leading-relaxed space-y-1">
+              <div className="rounded-2xl border border-sky-500/20 bg-sky-50/35 dark:bg-slate-950/60 p-4 sm:p-5 text-sm text-slate-800 dark:text-slate-200 leading-relaxed space-y-2">
                 <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-sky-700 dark:text-sky-400">
                   Énoncé
                 </p>

@@ -12,11 +12,17 @@ export const ASD3_EX_F8_F9_F10: Asd3WorkedExercise[] = [
     title: 'Huffman et Fibonacci : codage, gain exact & généralisation à n lettres',
     needsCalc: true,
     prompt: (
-      <p>
-        1) Codage de Huffman pour <code>a:1, b:1, c:2, d:3, e:5, f:8, g:13, h:21</code>. 2) Gain en nombre de bits par
-        rapport à un codage de longueur fixe. 3) Généraliser à <code>n</code> lettres de fréquences{' '}
-        <code>F(1), ..., F(n)</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On considère un alphabet de 8 lettres dont les fréquences suivent les 8 premiers nombres de Fibonacci :{' '}
+          <code>a : 1, b : 1, c : 2, d : 3, e : 5, f : 8, g : 13, h : 21</code> (soit 54 caractères au total).
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Construire l’arbre et la table du <strong>codage de Huffman</strong> pour ces 8 fréquences.</li>
+          <li>Calculer le gain exact en nombre de bits par rapport à un codage de longueur fixe (3 bits par lettre).</li>
+          <li>Généraliser la forme de l’arbre et les longueurs des codes pour <code>n</code> lettres de fréquences <code>F(1), …, F(n)</code>.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -77,11 +83,20 @@ export const ASD3_EX_F8_F9_F10: Asd3WorkedExercise[] = [
     ref: 'Feuille 8 · Ex 2',
     title: 'Code de Huffman canonique & Décodage sans arbre (S = 1110111111100)',
     prompt: (
-      <p>
-        Notes <code>A..F</code> de probabilités <code>0.1, 0.2, 0.55, 0.06, 0.07, 0.02</code>. 1) Déterminer le codage
-        de Huffman puis le rendre canonique. 2) Connaissant uniquement les fréquences et{' '}
-        <code>min = 1, max = 5, distribution : 1, 1, 1, 1, 2</code>, décoder <code>S = 1110111111100</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On encode les 6 notes <code>A, B, C, D, E, F</code> dont les probabilités respectives sont{' '}
+          <code>0.10, 0.20, 0.55, 0.06, 0.07, 0.02</code>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Déterminer le codage de Huffman associé, puis le transformer en <strong>code de Huffman canonique</strong>.</li>
+          <li>
+            En ne transmettant que l’ordre des notes et les longueurs (<code>min = 1</code>, <code>max = 5</code>,
+            distribution : <code>1, 1, 1, 1, 2</code>), reconstruire les codes et décoder le flux binaire{' '}
+            <code>S = 1110111111100</code>.
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -132,11 +147,18 @@ export const ASD3_EX_F8_F9_F10: Asd3WorkedExercise[] = [
     title: 'Compression Huffman par blocs de taille 2 (nombres premiers < 100)',
     needsCalc: true,
     prompt: (
-      <p>
-        Mot binaire <code>u₁...u₁₀₀</code> avec <code>uᵢ = 1</code> ssi <code>i</code> est premier (25 premiers &lt;
-        100), découpé en 50 blocs <code>u_{'{2n−1}'}u_{'{2n}'}</code>. 1) Occurrences de chaque bloc. 2) Arbre de
-        Huffman. 3) Taille du message compressé.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On forme un mot binaire de 100 bits <code>u₁…u₁₀₀</code> tel que <code>uᵢ = 1</code> si et seulement si{' '}
+          <code>i</code> est un nombre premier (il y a 25 nombres premiers inférieurs à 100). On découpe ce mot en 50
+          blocs consécutifs de 2 bits : <code>u₁u₂, u₃u₄, …, u₉₉u₁₀₀</code>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Déterminer le nombre d’occurrences de chacun des 4 blocs possibles (<code>00</code>, <code>01</code>, <code>10</code>, <code>11</code>) sans écrire tout le mot.</li>
+          <li>Construire l’arbre de Huffman correspondant à ces blocs.</li>
+          <li>Calculer la taille totale (en bits) du message compressé et le gain par rapport aux 100 bits initiaux.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -187,11 +209,22 @@ export const ASD3_EX_F8_F9_F10: Asd3WorkedExercise[] = [
     ref: 'Feuille 9 · Ex 1',
     title: 'PLSSC : Sans mémoire Θ(2^n) vs Avec mémoïsation O(n²)',
     prompt: (
-      <p>
-        Suite exemple <code>S = 3 8 12 1 3 9 13 14 15 16</code> (<code>n = 10</code>). 1) Algorithme récursif{' '}
-        <code>PLSSCSansMemoire(i)</code> retournant <code>L[i]</code>. 2) Complexité. 3) Procédure récursive{' '}
-        <code>PLSSCAvecMemoire(i)</code> avec mémoïsation (ne retourne rien). 4) Complexité.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On cherche la <strong>Plus Longue Sous-Séquence Strictement Croissante (PLSSC)</strong> d’un tableau d’entiers{' '}
+          <code>S[1..n]</code>. On note <code>L[i]</code> la longueur de la plus longue sous-séquence strictement
+          croissante <strong>commençant à l’indice <code>i</code></strong>.
+        </p>
+        <p>
+          Suite exemple (<code>n = 10</code>) : <code>S = [3, 8, 12, 1, 3, 9, 13, 14, 15, 16]</code>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Écrire une fonction récursive <code>PLSSCSansMemoire(i)</code> qui calcule et retourne <code>L[i]</code> sans stocker les résultats intermédiaires.</li>
+          <li>Déterminer sa complexité au pire cas (en précisant l’entrée qui réalise ce pire cas).</li>
+          <li>Écrire une procédure récursive <code>PLSSCAvecMemoire(i)</code> utilisant un tableau global <code>L[1..n]</code> (initialisé à 0) pour mémoïser chaque sous-problème.</li>
+          <li>Calculer le tableau <code>L</code> sur la suite exemple et justifier la nouvelle complexité en temps et en espace.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -253,11 +286,18 @@ Procédure PLSSCAvecMemoire(i)
     ref: 'Feuille 10 · Ex 1',
     title: 'DAG rouge/vert : calculer s.VoitRouge (autre que s lui-même) en 1 DFS',
     prompt: (
-      <p>
-        Soit <code>G</code> un DAG dont les sommets ont un attribut <code>s.couleur ∈ {'{rouge, vert}'}</code>. Calculer
-        pour tout <code>s</code> le booléen <code>s.VoitRouge</code> indiquant si au moins un sommet rouge{' '}
-        <strong>autre que s lui-même</strong> est atteignable depuis <code>s</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Soit <code>G = (S, A)</code> un graphe orienté sans circuits (<strong>DAG</strong>) dont chaque sommet{' '}
+          <code>s</code> possède un attribut <code>s.couleur ∈ {'{rouge, vert}'}</code>.
+        </p>
+        <p>
+          Écrire un algorithme en un <strong>unique parcours en profondeur (DFS)</strong> <MathFormula tex="\Theta(n + m)" />{' '}
+          qui calcule pour tout sommet <code>s</code> le booléen <code>s.VoitRouge</code>, vrai si et seulement s’il
+          existe un sommet rouge <strong>autre que <code>s</code> lui-même</strong> atteignable depuis <code>s</code>{' '}
+          (chemin d’au moins un arc).
+        </p>
+      </div>
     ),
     steps: [
       {
@@ -297,12 +337,20 @@ Procédure VoitRouge(G)
     title: 'R-quadtree d’une image 2^k × 2^k : hauteur, niveaux, pixels & pourcentage',
     needsCalc: true,
     prompt: (
-      <p>
-        Soit un R-quadtree <code>T</code> (arbre quaternaire) d’une image <code>2^k × 2^k</code> noir/blanc (attributs{' '}
-        <code>v.couleur</code>, <code>v.1..v.4</code>, <code>v.niveau</code> initialisé à 0). 1) Hauteur max en fonction
-        de <code>k</code> + exemple <code>k = 3</code> ; 2) Algorithme associant à chaque sommet son vrai niveau ; 3)
-        Nb de pixels blancs d’une feuille blanche au niveau <code>h</code> ; 4) Pourcentage de pixels blancs.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Une image carrée en noir et blanc de taille <MathFormula tex="2^k \times 2^k" /> pixels est compressée par un{' '}
+          <strong>R-quadtree</strong> <code>T</code> (arbre quaternaire où chaque nœud <code>v</code> possède{' '}
+          <code>v.couleur</code>, quatre fils <code>v.1, v.2, v.3, v.4</code> et un champ <code>v.niveau</code>{' '}
+          initialisé à 0).
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Quelle est la hauteur maximale de <code>T</code> en fonction de <code>k</code> ? Donner un exemple concret pour <code>k = 3</code> (image 8 × 8).</li>
+          <li>Écrire un algorithme qui met à jour le champ <code>v.niveau</code> de chaque sommet de <code>T</code> avec sa vraie profondeur (racine au niveau 0).</li>
+          <li>Combien de pixels blancs représente une feuille blanche située au niveau <code>h</code> ?</li>
+          <li>Écrire un algorithme calculant le pourcentage total de pixels blancs de l’image en temps linéaire <MathFormula tex="\Theta(|T|)" />.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -359,11 +407,17 @@ Fonction PourcentageBlancs(T, k) -> réel
     ref: 'Feuille 10 · Ex 4',
     title: 'Successeur d’un élément x dans un ABR sans tableau — O(h)',
     prompt: (
-      <p>
-        Déterminer sans tableau le successeur (ordre croissant) d’un élément <code>x</code> présent dans un ABR{' '}
-        <code>A</code> (entrées : <code>x</code> et pointeur racine <code>A</code>). Si <code>x</code> est le plus
-        grand élément, afficher un message.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On dispose d’un Arbre Binaire de Recherche <code>A</code> (sans pointeur vers le père) et d’une clé{' '}
+          <code>x</code> présente dans <code>A</code>.
+        </p>
+        <p>
+          Écrire une procédure itérative qui affiche le <strong>successeur</strong> de <code>x</code> dans l’ordre
+          croissant (ou un message indiquant que <code>x</code> est le plus grand élément de l’arbre), en temps{' '}
+          <code>O(h)</code> et <strong>sans utiliser de tableau auxiliaire</strong>.
+        </p>
+      </div>
     ),
     steps: [
       {
@@ -403,11 +457,17 @@ Fonction PourcentageBlancs(T, k) -> réel
     ref: 'Feuille 10 · Ex 5',
     title: 'AVL complet : vérif., +6.5, +7.5, −9, −8, −2 & exemple à 2 rotations',
     prompt: (
-      <p>
-        Soit l’AVL <code>5(3(1(_,2), 4), 10(8(6(_,7), 9), 11(_,12)))</code>. 1) Vérifier qu’il s’agit d’un AVL (balances).
-        2) Exécuter <code>+6.5, +7.5, −9, −8, −2</code> (suppressions : max du SAG obligatoire). 3) Donner un exemple
-        d’AVL où une suppression entraîne <strong>au moins 2 rotations</strong>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On considère l’arbre binaire <code>5(3(1(_, 2), 4), 10(8(6(_, 7), 9), 11(_, 12)))</code> (convention{' '}
+          <code>bal = h(D) − h(G)</code>, et remplacement par le max du sous-arbre gauche lors d’une suppression).
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Calculer les balances de tous les nœuds pour vérifier que cet arbre est bien un AVL.</li>
+          <li>Exécuter successivement les cinq opérations <code>+6.5</code>, <code>+7.5</code>, <code>−9</code>, <code>−8</code> puis <code>−2</code>, en indiquant chaque rotation effectuée.</li>
+          <li>Construire un exemple d’arbre AVL dans lequel une unique suppression déclenche <strong>au moins 2 rotations</strong> en remontant.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -463,11 +523,18 @@ Suppression de 1 :
     ref: 'Feuille 10 · Ex 6',
     title: 'Tester si un arbre binaire rouge/vert est non-discriminatoire — Θ(n)',
     prompt: (
-      <p>
-        Chaque nœud <code>B</code> a une couleur <code>B.col ∈ {'{rouge, vert}'}</code>. Un arbre est{' '}
-        <em>non-discriminatoire</em> si pour tout nœud <code>B</code>, <code>|r(B) − v(B)| ≤ 1</code>. 1) Algorithme le
-        plus efficace possible. 2) Complexité et justification.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Dans un arbre binaire <code>A</code> à <code>n</code> nœuds, chaque nœud <code>B</code> porte une couleur{' '}
+          <code>B.col ∈ {'{rouge, vert}'}</code>. On dit que <code>A</code> est <strong>non-discriminatoire</strong> si,
+          pour tout sous-arbre <code>B</code>, l’écart entre le nombre de sommets rouges <code>r(B)</code> et le nombre
+          de sommets verts <code>v(B)</code> vérifie <code>|r(B) − v(B)| ≤ 1</code>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Écrire l’algorithme le plus efficace possible testant si <code>A</code> est non-discriminatoire.</li>
+          <li>Donner sa complexité temporelle et justifier son optimalité.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -506,11 +573,19 @@ Fonction EstNonDiscriminatoire(A) -> booléen
     ref: 'Feuille 10 · Ex 7',
     title: 'Algorithme complet DROTG(A) en temps constant O(1)',
     prompt: (
-      <p>
-        Écrire <code>DROTG(A)</code> avec tous ses détails pour : 1) effectuer la double rotation gauche, 2) mettre à
-        jour les hauteurs <code>X.hauteur</code>, 3) mettre à jour les balances <code>X.bal</code>{' '}
-        <strong>en utilisant les hauteurs</strong>, 4) le tout en <strong>temps constant O(1)</strong>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Dans un arbre AVL dont chaque nœud <code>X</code> stocke son champ <code>X.hauteur</code> et sa balance{' '}
+          <code>X.bal</code>, un nœud <code>A</code> présente un déséquilibre <code>bal(A) = +2</code> avec{' '}
+          <code>bal(A.droit) = −1</code>.
+        </p>
+        <p>Écrire la fonction complète <code>DROTG(A)</code> de sorte qu’elle réalise les étapes suivantes en <strong>temps constant O(1)</strong> :</p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Réorganiser les pointeurs pour effectuer la double rotation gauche.</li>
+          <li>Mettre à jour les champs <code>hauteur</code> dans le bon ordre.</li>
+          <li>Mettre à jour les champs <code>bal</code> <strong>à partir des hauteurs stockées</strong>.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {

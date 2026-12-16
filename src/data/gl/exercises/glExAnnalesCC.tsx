@@ -10,12 +10,11 @@ export const GL_EX_ANNALES_CC: GlWorkedExercise[] = [
     ref: 'Annale · CC 2023-24 · Ex 1',
     title: 'ArrayList<E> : Programmation défensive, assertive et @Nonnull',
     prompt: (
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         <p>
-          La classe <code>ArrayList&lt;E&gt;</code> ci-dessous combine programmation <strong>défensive</strong>,{' '}
-          <strong>assertive</strong> et <strong>annotations</strong>. Expliquer les principes des deux techniques,
-          le rôle de la garde dans <code>get()</code>, le rôle des deux assertions dans <code>resolve()</code>, ainsi
-          que l’utilité et l’impact à l’exécution de <code>@Nonnull</code> sur <code>add()</code>.
+          On considère la classe générique <code>ArrayList&lt;E&gt;</code> ci-dessous, qui combine{' '}
+          <strong>programmation défensive</strong>, <strong>programmation assertive</strong> et{' '}
+          <strong>annotations</strong> :
         </p>
         <ExCode
           label="ArrayList<E> (sujet CC 2023-24)"
@@ -40,6 +39,13 @@ export const GL_EX_ANNALES_CC: GlWorkedExercise[] = [
     }
 }`}
         />
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Rappeler les principes de la <strong>programmation défensive</strong>.</li>
+          <li>Quel est l’objectif de la garde dans la méthode publique <code>get(int index)</code> ?</li>
+          <li>Rappeler les principes de la <strong>programmation assertive</strong>.</li>
+          <li>Pourquoi placer deux assertions dans la méthode privée <code>resolve(int index)</code> ?</li>
+          <li>Quelle est l’utilité de l’annotation <code>@Nonnull</code> sur <code>add()</code>, et quel est son impact à l’exécution ?</li>
+        </ol>
       </div>
     ),
     steps: [
@@ -109,13 +115,28 @@ export const GL_EX_ANNALES_CC: GlWorkedExercise[] = [
     ref: 'Annale · CC 2023-24 · Ex 2',
     title: 'Poids mouche (Flyweight), Singleton & Décorateur sur Character',
     prompt: (
-      <p>
-        1) Contexte et exemples d’utilisation de <strong>Poids mouche (Flyweight)</strong>. 2) Objectif principal et cas
-        d’usage de <strong>Singleton</strong>. 3) Appliquer le patron <strong>Décorateur</strong> à une classe{' '}
-        <code>Character</code> (<code>attack()</code>, <code>defend()</code>, <code>receiveHit()</code>,{' '}
-        <code>isAlive()</code>, <code>getLife()</code>, <code>getName()</code>) pour ajouter dynamiquement un{' '}
-        <strong>Bouclier</strong> (<code>defend() × 3</code>) et une <strong>Épée</strong> (<code>attack() × 5</code>).
-      </p>
+      <div className="space-y-2">
+        <p>
+          Cet exercice porte sur trois patrons de conception du cours : <strong>Poids mouche (Flyweight)</strong>,{' '}
+          <strong>Singleton</strong> et <strong>Décorateur</strong>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>
+            Indiquer le contexte d’utilisation du patron <strong>Poids mouche (Flyweight)</strong> et donner un exemple
+            concret (notamment dans le JDK).
+          </li>
+          <li>
+            Donner l’objectif principal et les cas d’usage du patron <strong>Singleton</strong>.
+          </li>
+          <li>
+            On dispose d’une classe de jeu de rôle <code>Character</code> offrant les méthodes{' '}
+            <code>attack()</code>, <code>defend()</code>, <code>receiveHit(int)</code>, <code>isAlive()</code>,{' '}
+            <code>getLife()</code> et <code>getName()</code>. Appliquer le patron <strong>Décorateur</strong> afin de
+            pouvoir équiper dynamiquement un personnage d’un <strong>Bouclier</strong> (multiplie <code>defend()</code>{' '}
+            par 3) et/ou d’une <strong>Épée</strong> (multiplie <code>attack()</code> par 5).
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -193,14 +214,23 @@ public class SwordDecorator extends AbstractDecorator {
     ref: 'Annale · CC 2023-24 · Ex 3–4',
     title: 'Lecture UML (Personnage ↔ Kart) & Diagramme d’objets',
     prompt: (
-      <p>
-        On considère le diagramme de classes : <code>Personnage (nom: String)</code> relié par un trait plein sans
-        flèche à <code>Kart (modèle: String)</code>, avec rôle <code>pilote [0..1]</code> côté <code>Personnage</code>{' '}
-        et rôle <code>karts [*]</code> côté <code>Kart</code>. 1) Décrire tous les éléments du diagramme. 2) Dessiner le
-        diagramme d’objets après création de <em>Yoshi</em>, <em>Mario</em>, <em>Carrera Quad</em>,{' '}
-        <em>City Tripper</em>, ajout de <em>City Tripper</em> aux karts de <em>Yoshi</em> et affectation de{' '}
-        <em>Mario</em> comme pilote de <em>Carrera Quad</em>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On considère un diagramme de classes UML composé de deux classes : <code>Personnage</code> (attribut{' '}
+          <code>nom : String</code>) et <code>Kart</code> (attribut <code>modèle : String</code>). Elles sont reliées
+          par un trait plein sans flèche portant le rôle <code>pilote [0..1]</code> côté <code>Personnage</code> et le
+          rôle <code>karts [*]</code> côté <code>Kart</code>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Décrire précisément tous les éléments présents sur ce diagramme de classes UML.</li>
+          <li>
+            Dessiner le <strong>diagramme d’objets UML</strong> obtenu après la séquence d’opérations suivante :
+            création des personnages <em>Yoshi</em> et <em>Mario</em>, création des karts <em>Carrera Quad</em> et{' '}
+            <em>City Tripper</em>, ajout de <em>City Tripper</em> aux karts de <em>Yoshi</em>, puis affectation de{' '}
+            <em>Mario</em> comme pilote de <em>Carrera Quad</em>.
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -245,12 +275,30 @@ public class SwordDecorator extends AbstractDecorator {
     ref: 'Annale · CC 2024-25 · Ex 1 & 4',
     title: 'Refactorings (Push Down Field + préconditions) & Singleton System',
     prompt: (
-      <p>
-        <strong>Ex 1 :</strong> 1) Différence entre <em>opération de refactoring</em> et <em>activité de refactoring</em>.
-        2) Fonctionnement de <strong>Spécialisation d’un champ (Push Down Field)</strong>. 3) Quelles sont ses{' '}
-        <strong>préconditions</strong> en Java ? <strong>Ex 4 :</strong> Définition du <strong>Singleton</strong> et
-        implémentation thread-safe en Java d’une classe <code>System</code>.
-      </p>
+      <div className="space-y-2.5">
+        <div className="space-y-1">
+          <p className="font-semibold text-slate-900 dark:text-white">Exercice 1 — Refactorings</p>
+          <ol className="list-decimal pl-5 space-y-1">
+            <li>
+              Quelle est la différence entre une <em>opération de refactoring</em> et l’<em>activité de refactoring</em> ?
+            </li>
+            <li>
+              Expliquer le fonctionnement de l’opération <strong>Spécialisation d’un champ</strong> (<em>Push Down Field</em>).
+            </li>
+            <li>
+              Quelles sont les <strong>préconditions</strong> en Java pour appliquer <em>Push Down Field</em> en
+              préservant le comportement ?
+            </li>
+          </ol>
+        </div>
+        <div className="space-y-1">
+          <p className="font-semibold text-slate-900 dark:text-white">Exercice 4 — Patron Singleton</p>
+          <p>
+            Définir le patron <strong>Singleton</strong>, puis écrire en Java une implémentation paresseuse (<em>lazy</em>)
+            et <em>thread-safe</em> d’une classe <code>System</code>.
+          </p>
+        </div>
+      </div>
     ),
     steps: [
       {
@@ -314,12 +362,18 @@ public class SwordDecorator extends AbstractDecorator {
     ref: 'Annale · CC 2024-25 · Ex 2',
     title: 'Classe immuable générique ImmutableCollection<T>',
     prompt: (
-      <p>
-        Implémenter en Java une collection générique <code>ImmutableCollection&lt;T&gt;</code> avec exactement 3 méthodes
-        (<code>add</code>, <code>remove</code>, <code>size</code>), strictement <strong>immuable</strong> et{' '}
-        <strong>refusant les valeurs nulles</strong>. Spécifier d’abord les signatures, puis le corps de la classe et
-        chacune des 3 méthodes.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On souhaite implémenter en Java une collection générique <code>ImmutableCollection&lt;T&gt;</code> disposant
+          d’exactement trois méthodes publiques : <code>add</code>, <code>remove</code> et <code>size</code>. La classe
+          doit être <strong>strictement immuable</strong> et <strong>refuser toute valeur <code>null</code></strong>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Spécifier les signatures exactes de la classe et de ses trois méthodes.</li>
+          <li>Écrire le squelette de la classe (champs, constructeurs et éventuelle méthode utilitaire privée).</li>
+          <li>Implémenter les méthodes <code>add</code>, <code>remove</code> et <code>size</code>.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -403,13 +457,19 @@ public int size() {
     ref: 'Annale · CC 2024-25 · Ex 3',
     title: 'Association bidirectionnelle 0..1 — 0..1 (Task ↔ Event)',
     prompt: (
-      <p>
-        On implémente une association bidirectionnelle <code>[0..1] — [0..1]</code> entre <code>Task</code> et{' '}
-        <code>Event</code> via <code>Optional</code>. <code>Task</code> dispose déjà de <code>setEvent</code>,{' '}
-        <code>unsetEvent</code>, <code>basicSetEvent</code> et <code>basicUnsetEvent</code>. Écrire{' '}
-        <code>Event::setTask(Task task)</code> de manière à préserver l’<strong>intégrité référentielle</strong> sans
-        boucle infinie.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On implémente une association bidirectionnelle de multiplicité <code>[0..1] — [0..1]</code> entre deux classes{' '}
+          <code>Task</code> et <code>Event</code> à l’aide de <code>Optional</code>. La classe <code>Task</code> dispose
+          déjà des méthodes <code>setEvent</code>, <code>unsetEvent</code>, <code>basicSetEvent</code> et{' '}
+          <code>basicUnsetEvent</code> (et <code>Event</code> dispose de leurs symétriques <code>unsetTask</code>,{' '}
+          <code>basicSetTask</code> et <code>basicUnsetTask</code>).
+        </p>
+        <p>
+          Écrire la méthode <code>Event::setTask(Task task)</code> de sorte à garantir l’<strong>intégrité référentielle</strong>{' '}
+          des deux côtés, sans jamais provoquer de récursion infinie.
+        </p>
+      </div>
     ),
     steps: [
       {
@@ -457,13 +517,25 @@ public int size() {
     ref: 'Annale · CC 2025-26 · Ex 1',
     title: 'Classe immuable ImmutableRGB, equals(), non-nullité et test JUnit',
     prompt: (
-      <p>
-        Implémenter la classe <code>ImmutableRGB</code> (composantes <code>red</code>, <code>green</code>,{' '}
-        <code>blue</code> de type <code>short</code> entre 0 et 255, et <code>name : String</code>) : 1) signature ;
-        2) champs ; 3) constructeur ; 4) <code>invert()</code> (complément à 255) ; 5) <code>equals(Object)</code> ;
-        6) accesseur <code>getName()</code> ; 7) justifier l’immuabilité ; 8) expliquer la gestion anti-<code>null</code>{' '}
-        comparée aux alternatives du cours ; 9) écrire un test JUnit pour <code>invert()</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On souhaite implémenter en Java une classe <strong>immuable</strong> <code>ImmutableRGB</code> représentant
+          une couleur définie par trois composantes entières <code>red</code>, <code>green</code> et <code>blue</code>{' '}
+          de type <code>short</code> comprises entre <code>0</code> et <code>255</code>, ainsi qu’un nom{' '}
+          <code>name : String</code> non nul.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Écrire la signature de la classe <code>ImmutableRGB</code>.</li>
+          <li>Déclarer ses champs d’instance.</li>
+          <li>Implémenter son constructeur avec validation des bornes et de la non-nullité.</li>
+          <li>Implémenter la méthode <code>invert()</code> retournant la couleur inversée (complément à 255 et nom préfixé par <code>"Inverse of "</code>).</li>
+          <li>Redéfinir la méthode <code>equals(Object o)</code>.</li>
+          <li>Écrire l’accesseur <code>getName()</code>.</li>
+          <li>Justifier pourquoi la classe ainsi écrite est bien immuable.</li>
+          <li>Expliquer la stratégie anti-<code>null</code> retenue et la comparer aux autres techniques vues en cours.</li>
+          <li>Écrire un test unitaire JUnit 5 vérifiant le comportement de <code>invert()</code>.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -554,12 +626,20 @@ void invert() {
     ref: 'Annale · CC 2025-26 · Ex 2',
     title: 'Patron Décorateur sur Character (Composant, RealCharacter, Bouclier & Épée)',
     prompt: (
-      <p>
-        Faire évoluer une classe <code>Character</code> de jeu de rôle avec le patron <strong>Décorateur</strong> pour
-        combiner dynamiquement un <strong>Bouclier</strong> (<code>defend() × 3</code>) et une <strong>Épée</strong>{' '}
-        (<code>attack() × 5</code>) : 1) interface Composant ; 2) modification minimale du Composant Concret ;
-        3) <code>ShieldDecorator</code> ; 4) <code>SwordDecorator</code>.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On souhaite faire évoluer une classe <code>Character</code> d’un jeu de rôle grâce au patron{' '}
+          <strong>Décorateur</strong> afin de pouvoir cumuler dynamiquement un <strong>Bouclier</strong> (qui multiplie{' '}
+          <code>defend()</code> par 3) et une <strong>Épée</strong> (qui multiplie <code>attack()</code> par 5), sans
+          multiplier les sous-classes.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Définir l’interface <strong>Composant</strong> <code>Character</code>.</li>
+          <li>Indiquer la modification minimale à apporter à la classe concrète existante (<code>RealCharacter</code>).</li>
+          <li>Implémenter le décorateur concret <code>ShieldDecorator</code>.</li>
+          <li>Implémenter le décorateur concret <code>SwordDecorator</code>.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {

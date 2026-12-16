@@ -10,11 +10,18 @@ export const ASD3_EX_F6_F7: Asd3WorkedExercise[] = [
     ref: 'Feuille 6 · Ex 1',
     title: 'Calcul du degré entrant d⁻(v) : Matrice vs Listes d’adjacence',
     prompt: (
-      <p>
-        Dans un graphe orienté simple <code>G = (S, A)</code> à <code>n</code> sommets et <code>m</code> arcs, écrire
-        deux algorithmes calculant le degré entrant <code>d⁻(v)</code> selon la représentation (matrice vs listes
-        d’adjacence) et comparer leurs complexités.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Soit <code>G = (S, A)</code> un graphe orienté simple comportant <code>n</code> sommets et <code>m</code>{' '}
+          arcs. Le <strong>degré entrant</strong> <code>d⁻(v)</code> d’un sommet <code>v</code> est le nombre d’arcs
+          arrivant en <code>v</code>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Écrire un algorithme calculant <code>d⁻(v)</code> lorsque <code>G</code> est représenté par une <strong>matrice d’adjacence</strong> <code>M</code>.</li>
+          <li>Écrire un algorithme calculant <code>d⁻(v)</code> lorsque <code>G</code> est représenté par des <strong>listes d’adjacence</strong> (listes de successeurs <code>Adj</code>).</li>
+          <li>Comparer leurs complexités et conclure sur la meilleure représentation selon la densité du graphe.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -61,12 +68,17 @@ export const ASD3_EX_F6_F7: Asd3WorkedExercise[] = [
     ref: 'Feuille 6 · Ex 2',
     title: 'DAG blanc/noir : Plus court chemin (BFS) & champ s.noir en un DFS',
     prompt: (
-      <p>
-        Soit <code>G = (S, A)</code> un DAG à sommets blancs/noirs : 1) Plus court chemin (nombre minimal de sommets)
-        entre <code>x</code> et <code>y</code> ; 2) Complexité en matrice vs listes ; 3) En un unique DFS, calculer pour
-        tout sommet <code>s</code> le booléen <code>s.noir</code> (existence d’un chemin de <code>s</code> à un sommet
-        noir).
-      </p>
+      <div className="space-y-2">
+        <p>
+          Soit <code>G = (S, A)</code> un graphe orienté sans circuits (<strong>DAG</strong>) dont chaque sommet est
+          colorié en <code>blanc</code> ou en <code>noir</code>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Proposer un algorithme trouvant un plus court chemin (en nombre minimal d’arcs/sommets) entre deux sommets <code>x</code> et <code>y</code>.</li>
+          <li>Donner la complexité de cet algorithme selon que <code>G</code> est stocké en matrice d’adjacence ou en listes d’adjacence.</li>
+          <li>Écrire un algorithme calculant en un <strong>unique DFS</strong>, pour tout sommet <code>s</code>, le booléen <code>s.noir</code> indiquant s’il existe un chemin (éventuellement vide) de <code>s</code> vers un sommet noir.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -123,11 +135,20 @@ Procédure CalculerNoir(G)
     ref: 'Feuille 6 · Ex 3',
     title: 'Suites graphiques (a à f) & Algorithme de Havel-Hakimi',
     prompt: (
-      <p>
-        1) Parmi les 6 suites décroissantes (a) <code>3,3,2,1,1</code>, (b) <code>3,3,1,1</code>, (c){' '}
-        <code>3,3,2,2</code>, (d) <code>4,2,1,1,1,1</code>, (e) <code>5,3,2,1,1,1</code>, (f){' '}
-        <code>5,4,3,1,1,1,1</code>, lesquelles sont graphiques ? 2) Proposer l’algorithme de Havel-Hakimi.
-      </p>
+      <div className="space-y-2">
+        <p>
+          Une suite décroissante d’entiers est dite <strong>graphique</strong> s’il existe un graphe non orienté simple
+          (sans boucle ni arête multiple) dont les sommets ont exactement ces degrés.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>
+            Déterminer lesquelles parmi les six suites suivantes sont graphiques : (a) <code>3, 3, 2, 1, 1</code> ·
+            (b) <code>3, 3, 1, 1</code> · (c) <code>3, 3, 2, 2</code> · (d) <code>4, 2, 1, 1, 1, 1</code> ·
+            (e) <code>5, 3, 2, 1, 1, 1</code> · (f) <code>5, 4, 3, 1, 1, 1, 1</code>.
+          </li>
+          <li>Écrire l’algorithme général de <strong>Havel-Hakimi</strong> décidant si une suite est graphique.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {

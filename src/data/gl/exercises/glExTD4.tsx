@@ -9,15 +9,39 @@ export const GL_EX_TD4: GlWorkedExercise[] = [
     ref: 'TD 3.6.1',
     title: 'Double Dispatch : trace Display.main() & Money / SingleMoney / MoneyBag',
     prompt: (
-      <p>
-        1) Que va afficher <code className="font-mono">Display.main()</code> (Listings 74–76 :{' '}
-        <code className="font-mono">Graphic ga = new Graphic(); Graphic gb = new Shape(); Shape s = new Shape();</code>) et
-        pourquoi ?<br />
-        2) Implémenter l’interface <code className="font-mono">Money</code> (<code className="font-mono">add</code>,{' '}
-        <code className="font-mono">addSingleMoney</code>, <code className="font-mono">addMoneyBag</code>) et les deux
-        classes <strong>immuables</strong> <code className="font-mono">SingleMoney</code> (2 constructeurs) et{' '}
-        <code className="font-mono">MoneyBag</code> (3 constructeurs) en utilisant le patron <strong>Double Dispatch</strong>.
-      </p>
+      <div className="space-y-2.5">
+        <p>
+          On considère la classe <code className="font-mono">Shape extends Graphic</code> ainsi qu’une classe{' '}
+          <code className="font-mono">Display</code> surchargeant <code className="font-mono">display(Graphic)</code>{' '}
+          et <code className="font-mono">display(Shape)</code> :
+        </p>
+        <ExCode
+          label="Display.main() — Test de liaison statique vs dynamique"
+          color="text-rose-200"
+          code={`Graphic ga = new Graphic();
+Graphic gb = new Shape();
+Shape   s  = new Shape();
+
+Display d = new Display();
+d.display(ga);
+d.display(gb);
+d.display(s);`}
+        />
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>
+            Prédire la sortie exacte de <code className="font-mono">Display.main()</code> et expliquer pourquoi en
+            termes de liaison statique et dynamique en Java (<em>Simple Dispatch</em>).
+          </li>
+          <li>
+            Implémenter l’interface <code className="font-mono">Money</code> (<code className="font-mono">add</code>,{' '}
+            <code className="font-mono">addSingleMoney</code>, <code className="font-mono">addMoneyBag</code>) ainsi
+            que les deux classes <strong>immuables</strong> <code className="font-mono">SingleMoney</code> (2
+            constructeurs) et <code className="font-mono">MoneyBag</code> (3 constructeurs) en appliquant le patron{' '}
+            <strong>Double Dispatch</strong> afin d’additionner des montants sans aucun{' '}
+            <code className="font-mono">instanceof</code>.
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -169,17 +193,26 @@ public final class SingleMoney implements Money {
     ref: 'TD 3.6.2',
     title: 'Patron État : machine à états Connection (Offline / Online)',
     prompt: (
-      <p>
-        La classe <code className="font-mono">Connection</code> possède 5 opérations :{' '}
-        <code className="font-mono">connect()</code>, <code className="font-mono">disconnect()</code>,{' '}
-        <code className="font-mono">setAvailable()</code>, <code className="font-mono">setFreeForChat()</code> et{' '}
-        <code className="font-mono">setNotAvailable()</code>. État initial : <code className="font-mono">Offline</code>.
-        Super-état <code className="font-mono">Online</code> contenant <code className="font-mono">Available</code>{' '}
-        (initial dans <code className="font-mono">Online</code>), <code className="font-mono">FreeForChat</code> et{' '}
-        <code className="font-mono">NotAvailable</code>.<br />
-        1) Dessiner le diagramme de classes UML ; 2–4) Implémenter <code className="font-mono">Connection</code>,{' '}
-        <code className="font-mono">ConnectionState</code> et toutes les classes d’état.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On modélise une classe <code className="font-mono">Connection</code> dotée de cinq opérations :{' '}
+          <code className="font-mono">connect()</code>, <code className="font-mono">disconnect()</code>,{' '}
+          <code className="font-mono">setAvailable()</code>, <code className="font-mono">setFreeForChat()</code> et{' '}
+          <code className="font-mono">setNotAvailable()</code>. Son état initial est{' '}
+          <code className="font-mono">Offline</code> ; lors d’un appel à <code className="font-mono">connect()</code>,
+          elle entre dans le super-état <code className="font-mono">Online</code> composé de trois sous-états :{' '}
+          <code className="font-mono">Available</code> (sous-état initial dans <code className="font-mono">Online</code>),{' '}
+          <code className="font-mono">FreeForChat</code> et <code className="font-mono">NotAvailable</code>.
+        </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Dessiner le diagramme de classes UML mettant en œuvre le patron <strong>État (State)</strong> avec factorisation du super-état <code className="font-mono">Online</code>.</li>
+          <li>
+            Implémenter en Java <code className="font-mono">Connection</code>, l’interface{' '}
+            <code className="font-mono">ConnectionState</code> et l’ensemble des classes d’état (en partageant les
+            états sans attribut comme Singletons).
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {
@@ -302,15 +335,23 @@ public final class NotAvailableState extends OnlineState {
     ref: 'TD 3.6.3',
     title: 'Itérateurs internes sur Collection : select, forAll, forEach & collect',
     prompt: (
-      <p>
-        On souhaite ajouter 4 itérateurs internes à <code className="font-mono">Collection&lt;T&gt;</code> :{' '}
-        <code className="font-mono">select</code> (filtrer), <code className="font-mono">forAll</code> (prédicat
-        universel), <code className="font-mono">forEach</code> (exécuter une action) et{' '}
-        <code className="font-mono">collect</code> (transformer vers une nouvelle collection de même taille, potentiellement
-        d’un autre type).<br />
-        1) Proposer les 4 signatures ; 2) Proposer une manière d’étendre les classes qui implémentent{' '}
-        <code className="font-mono">Collection</code> ; 3) Implémenter les 4 méthodes + exemples d’utilisation.
-      </p>
+      <div className="space-y-2">
+        <p>
+          On souhaite enrichir <code className="font-mono">Collection&lt;T&gt;</code> avec quatre{' '}
+          <strong>itérateurs internes</strong> :
+        </p>
+        <ul className="list-disc pl-5 space-y-0.5">
+          <li><code className="font-mono">select</code> : renvoie les éléments vérifiant un prédicat donné ;</li>
+          <li><code className="font-mono">forAll</code> : teste si tous les éléments vérifient un prédicat ;</li>
+          <li><code className="font-mono">forEach</code> : exécute une action sur chaque élément ;</li>
+          <li><code className="font-mono">collect</code> : applique une transformation à chaque élément et renvoie une nouvelle collection de même taille (potentiellement d’un autre type).</li>
+        </ul>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>Proposer les quatre signatures Java en utilisant les interfaces fonctionnelles du JDK.</li>
+          <li>Proposer une architecture propre pour étendre toutes les classes qui implémentent <code className="font-mono">Collection</code> sans modifier le JDK.</li>
+          <li>Implémenter les quatre méthodes et illustrer leur usage par des exemples concrets.</li>
+        </ol>
+      </div>
     ),
     steps: [
       {

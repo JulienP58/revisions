@@ -12,14 +12,25 @@ export const GL_EX_ANNALES_EXAM: GlWorkedExercise[] = [
     prompt: (
       <div className="space-y-2">
         <p>
-          Alice implémente la classe UML <code>Person</code> avec l’approche <strong>Accesseur/Mutateur</strong> (
-          <code>name</code>, <code>NAME_INITIAL_VALUE = "John Doe"</code>, <code>getName</code>, <code>setName</code>{' '}
-          avec garde <code>if (null == name) throw new NullPointerException(...)</code>, <code>resetName</code>,{' '}
-          <code>isNameSet</code>). 1) Réfuter Bob qui propose une assertion dans <code>setName()</code>. 2) Compléter la
-          suite d’opérations de <strong>refactoring</strong> pour migrer vers une approche{' '}
-          <strong>Classes-Enveloppes (<code>NameWrapper</code>)</strong> tout en préservant le comportement. 3) Donner le
-          code final des deux classes.
+          Alice implémente la classe UML <code>Person</code> selon l’approche <strong>Accesseur / Mutateur</strong> :
+          elle contient le champ <code>name</code>, la constante <code>NAME_INITIAL_VALUE = "John Doe"</code>, et les
+          méthodes publiques <code>getName()</code>, <code>setName(String name)</code> (munie de la garde{' '}
+          <code>if (null == name) throw new NullPointerException(...)</code>), <code>resetName()</code> et{' '}
+          <code>isNameSet()</code>. Son collègue Bob lui suggère de remplacer la garde de <code>setName()</code> par une
+          assertion <code>assert name != null;</code>.
         </p>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>
+            Avancer les arguments qui réfutent la proposition de Bob et justifient l’usage de la programmation défensive
+            dans <code>setName()</code>.
+          </li>
+          <li>
+            Donner la suite ordonnée d’opérations élémentaires de <strong>refactoring</strong> permettant de migrer{' '}
+            <code>Person</code> vers une approche <strong>Classes-Enveloppes</strong> (<code>NameWrapper</code>) tout
+            en préservant le comportement visible à chaque étape.
+          </li>
+          <li>Écrire le code Java final des deux classes <code>Person</code> et <code>NameWrapper</code>.</li>
+        </ol>
       </div>
     ),
     steps: [
@@ -108,13 +119,27 @@ export const GL_EX_ANNALES_EXAM: GlWorkedExercise[] = [
     ref: 'Annale · Examen 2025-26 · Ex 1 & 2',
     title: 'Software Construction (SWEBOK) & Mapping UML → Code (3 stratégies)',
     prompt: (
-      <p>
-        <strong>Ex 1 :</strong> Différence entre <em>Construction</em> et <em>Mise en œuvre (Implémentation)</em>, puis
-        entre <em>Construction</em> et <em>Évolution</em>. <strong>Ex 2 :</strong> 1) Inconvénients d’UML. 2) Avantages
-        de l’approche <strong>méthodes d’accès (Getter/Setter)</strong> par rapport aux approches{' '}
-        <strong>naïve</strong> et <strong>classes-enveloppes (Wrappers)</strong>. 3) Définition et nécessité d’une{' '}
-        <strong>stratégie d’implémentation</strong>.
-      </p>
+      <div className="space-y-2.5">
+        <div className="space-y-1">
+          <p className="font-semibold text-slate-900 dark:text-white">Exercice 1 — Concepts du génie logiciel (SWEBOK)</p>
+          <p>
+            Expliquer la différence entre <em>Construction logicielle</em> et <em>Mise en œuvre (Implémentation)</em>,
+            puis entre <em>Construction logicielle</em> et <em>Évolution</em>.
+          </p>
+        </div>
+        <div className="space-y-1">
+          <p className="font-semibold text-slate-900 dark:text-white">Exercice 2 — Traduction UML → Code</p>
+          <ol className="list-decimal pl-5 space-y-1">
+            <li>Quels sont les principaux inconvénients de la notation UML lors du passage au code ?</li>
+            <li>
+              Quels sont les avantages de l’approche par <strong>méthodes d’accès (Getter / Setter)</strong> par rapport
+              à l’approche <strong>naïve</strong> (attributs publics) et à l’approche par{' '}
+              <strong>classes-enveloppes (Wrappers)</strong> ?
+            </li>
+            <li>Définir ce qu’est une <strong>stratégie d’implémentation</strong> et expliquer pourquoi elle est indispensable.</li>
+          </ol>
+        </div>
+      </div>
     ),
     steps: [
       {
@@ -178,13 +203,31 @@ export const GL_EX_ANNALES_EXAM: GlWorkedExercise[] = [
     ref: 'Annale · Examen 2025-26 · Ex 3 & 4',
     title: 'Refactorings (origines & opérations) & Bases des Tests Unitaires',
     prompt: (
-      <p>
-        <strong>Ex 3 :</strong> 1) Les 3 origines historiques des refactorings. 2) Opérations de base sur les{' '}
-        <strong>classes</strong>, les <strong>attributs</strong> et les <strong>méthodes</strong> (hors intra-méthode).{' '}
-        <strong>Ex 4 :</strong> 1) Définir « unité ». 2) Définir les 3 propriétés d’un bon test unitaire :{' '}
-        <strong>Isolation, Reproductibilité, Atomicité</strong>. 3) Un test unitaire doit-il exécuter le plus ou le moins
-        de code possible ? Justifier.
-      </p>
+      <div className="space-y-2.5">
+        <div className="space-y-1">
+          <p className="font-semibold text-slate-900 dark:text-white">Exercice 3 — Refactorings</p>
+          <ol className="list-decimal pl-5 space-y-1">
+            <li>Citer les trois origines historiques des opérations de refactoring.</li>
+            <li>
+              Énumérer les opérations de refactoring de base sur les <strong>classes</strong>, les{' '}
+              <strong>attributs</strong> et les <strong>méthodes</strong> (hors opérations intra-méthode).
+            </li>
+          </ol>
+        </div>
+        <div className="space-y-1">
+          <p className="font-semibold text-slate-900 dark:text-white">Exercice 4 — Bases des tests unitaires</p>
+          <ol className="list-decimal pl-5 space-y-1">
+            <li>Définir la notion d’« unité » dans le contexte des tests unitaires.</li>
+            <li>
+              Définir les trois propriétés fondamentales d’un bon test unitaire : <strong>Isolation</strong>,{' '}
+              <strong>Reproductibilité</strong> et <strong>Atomicité</strong>.
+            </li>
+            <li>
+              Un test unitaire doit-il exécuter le plus ou le moins de code possible ? Justifier précisément votre réponse.
+            </li>
+          </ol>
+        </div>
+      </div>
     ),
     steps: [
       {
@@ -237,14 +280,29 @@ export const GL_EX_ANNALES_EXAM: GlWorkedExercise[] = [
     ref: 'Annale · Examen 2025-26 · Ex 5',
     title: 'Machine d’état Thread : Enum vs Patron État + Réutilisation des Patterns',
     prompt: (
-      <p>
-        Soit la machine d’état d’un <code>Thread</code> (<code>READY</code> → <code>run()</code> → <code>RUNNING</code> ;
-        <code>RUNNING</code> → <code>sleep()</code> → <code>BLOCKED</code> → <code>timeout()</code> →{' '}
-        <code>RUNNING</code> ; <code>RUNNING</code> → <code>interrupt()</code> → <code>TERMINATED</code>). 1) Quelles
-        sont les 2 alternatives d’implémentation et leurs avantages/inconvénients ? 2) Implémenter <code>Thread</code> en
-        Java (exception <code>IllegalStateException</code> si état invalide). 3) Qu’est-ce qui est réellement{' '}
-        <strong>réutilisable</strong> dans un patron de conception ?
-      </p>
+      <div className="space-y-2">
+        <p>
+          On considère la machine à états d’un <code>Thread</code>, initialement dans l’état <code>READY</code>, dont
+          les transitions autorisées sont les suivantes (tout autre appel doit lever une{' '}
+          <code>IllegalStateException</code>) :
+        </p>
+        <ul className="list-disc pl-5 space-y-0.5 font-mono text-xs sm:text-sm">
+          <li>READY ── run() ──▶ RUNNING</li>
+          <li>RUNNING ── sleep() ──▶ BLOCKED</li>
+          <li>BLOCKED ── timeout() ──▶ RUNNING</li>
+          <li>RUNNING ── interrupt() ──▶ TERMINATED</li>
+        </ul>
+        <ol className="list-decimal pl-5 space-y-1">
+          <li>
+            Quelles sont les deux grandes alternatives pour implémenter une machine à états en Java, et quels sont leurs
+            avantages et inconvénients respectifs ?
+          </li>
+          <li>Implémenter la classe <code>Thread</code> en Java en respectant les transitions ci-dessus.</li>
+          <li>
+            Question de cours : qu’est-ce qui est réellement <strong>réutilisable</strong> dans un patron de conception ?
+          </li>
+        </ol>
+      </div>
     ),
     steps: [
       {
