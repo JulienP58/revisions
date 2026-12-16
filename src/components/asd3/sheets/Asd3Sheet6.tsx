@@ -12,6 +12,7 @@ import {
 } from '../../sheets/SheetPrimitives';
 import { Cloze } from '../../Cloze';
 import { MathFormula } from '../../MathText';
+import { PlsscMemoVsNaiveSvg } from '../Asd3SheetVisuals';
 
 export const Asd3Sheet6: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-8">
@@ -87,6 +88,8 @@ export const Asd3Sheet6: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         note="Preuve par récurrence sur une suite strictement croissante : T(1) = 1 = 2⁰ ; si T(k) = 2^(k−1), alors T(n) = 1 + (1 + 2 + … + 2^(n−2)) = 1 + (2^(n−1) − 1) = 2^(n−1) !"
       />
     </div>
+
+    <PlsscMemoVsNaiveSvg />
 
     <WorkedExample
       tag="Feuille 9 · Exercice 1"
@@ -250,5 +253,20 @@ Procédure PLSSCAvecMemoire(i)
         </div>
       }
     />
+
+    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 6 (Prog. Dynamique & PLSSC)">
+      <ul className="list-disc pl-5 space-y-1">
+        <li>
+          <strong>Récurrence <code>L[i]</code> :</strong> bien préciser que <code>L[i]</code> débute en <code>i</code>{' '}
+          (cas de base <code>L[n] = 1</code>) et que la réponse globale est <strong><code>max_i L[i]</code></strong> (jamais <code>L[1]</code> seul !).
+        </li>
+        <li>
+          <strong>Preuve naïf vs mémoïsé :</strong> naïf = <code>T(n) = 1 + Σ T(k) = 2^(n−1) = Θ(2ⁿ)</code> (suite strictement croissante) ; mémoïsé / Bottom-Up = <strong><code>O(n²)</code> temps, <code>Θ(n)</code> espace</strong>.
+        </li>
+        <li>
+          <strong>Reconstruction :</strong> mémoriser <code>suiv[i] ← j</code> à chaque amélioration puis suivre la chaîne depuis <code>argmax L[i]</code>.
+        </li>
+      </ul>
+    </Callout>
   </div>
 );

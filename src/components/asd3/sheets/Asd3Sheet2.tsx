@@ -12,6 +12,7 @@ import {
 } from '../../sheets/SheetPrimitives';
 import { Cloze } from '../../Cloze';
 import { MathFormula } from '../../MathText';
+import { AbrDeleteTwoChildrenSvg, AbrTrapsSvg, RQuadtreeSvg } from '../Asd3SheetVisuals';
 
 export const Asd3Sheet2: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> = ({
   cloze,
@@ -62,6 +63,36 @@ export const Asd3Sheet2: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
         hauteur <code>n − 1</code> et les performances retombent en <MathFormula tex="O(n)" />.
       </p>
     </CourseBlock>
+
+    <AbrTrapsSvg />
+
+    <AbrDeleteTwoChildrenSvg />
+
+    <CodeBlock
+      label="Opérations fondamentales sur un ABR : Recherche, Insertion & Suppression — O(h)"
+      langColor="text-sky-200"
+      code={`Fonction InsererABR(A, x) -> Noeud
+  Si A = VIDE alors retourner NouveauNoeud(x, VIDE, VIDE)
+  Si x <= A.val alors A.gauche ← InsererABR(A.gauche, x)   // doublons à GAUCHE !
+  Sinon               A.droit  ← InsererABR(A.droit,  x)
+  retourner A
+
+Fonction MaxABR(A) -> entier
+  Tant que A.droit ≠ VIDE faire A ← A.droit
+  retourner A.val
+
+Fonction SupprimerABR(A, x) -> Noeud
+  Si A = VIDE alors retourner VIDE
+  Si x < A.val alors      A.gauche ← SupprimerABR(A.gauche, x)
+  Sinon si x > A.val alors A.droit ← SupprimerABR(A.droit,  x)
+  Sinon                                           // nœud trouvé !
+    Si A.gauche = VIDE alors retourner A.droit    // 0 ou 1 fils droit
+    Si A.droit  = VIDE alors retourner A.gauche   // 1 fils gauche
+    m ← MaxABR(A.gauche)                          // 2 fils : max du SAG
+    A.val ← m
+    A.gauche ← SupprimerABR(A.gauche, m)
+  retourner A`}
+    />
 
     <Callout type="trap" title="Piège classique (Feuille 3, exercice 1) : un parcours symétrique croissant ne garantit pas un ABR !">
       <p>
@@ -304,6 +335,8 @@ Fonction AjoutRacine(A, X) -> ABR
         ],
       ]}
     />
+
+    <RQuadtreeSvg />
 
     <FormulaCard
       title="R-quadtree (Feuille 10, exercice 3) : surface d’une feuille et pourcentage de pixels blancs"

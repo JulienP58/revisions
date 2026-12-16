@@ -12,6 +12,7 @@ import {
 } from '../../sheets/SheetPrimitives';
 import { Cloze } from '../../Cloze';
 import { MathFormula } from '../../MathText';
+import { CountingSortSvg, DichoTraceSvg, TreeHeightDepthSvg } from '../Asd3SheetVisuals';
 
 export const Asd3Sheet1: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> = ({
   cloze,
@@ -126,6 +127,21 @@ export const Asd3Sheet1: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
       />
     </div>
 
+    <DichoTraceSvg />
+
+    <CodeBlock
+      label="Recherche dichotomique itérative — O(log n) temps, O(1) espace"
+      langColor="text-sky-200"
+      code={`Fonction RechercheDicho(T[1..n], x) -> entier   // renvoie l'indice ou -1
+  g ← 1 ;  d ← n
+  Tant que g <= d faire
+    m ← (g + d) div 2
+    Si T[m] = x alors retourner m
+    Sinon si x < T[m] alors d ← m - 1
+    Sinon g ← m + 1
+  retourner -1`}
+    />
+
     <KeyPointsList
       title="Comment choisir sa structure en pratique ?"
       items={[
@@ -215,6 +231,8 @@ export const Asd3Sheet1: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
       ]}
     />
 
+    <CountingSortSvg />
+
     <CodeBlock
       label="Algorithme 3 — Tri par dénombrement optimal en Θ(n + max)"
       langColor="text-sky-200"
@@ -285,6 +303,8 @@ export const Asd3Sheet1: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
         </li>
       </ul>
     </CourseBlock>
+
+    <TreeHeightDepthSvg />
 
     <div className="grid gap-4 md:grid-cols-2">
       <div className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-950/50 p-4 space-y-2.5">

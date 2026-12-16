@@ -12,6 +12,7 @@ import {
 } from '../../sheets/SheetPrimitives';
 import { Cloze } from '../../Cloze';
 import { MathFormula } from '../../MathText';
+import { HuffmanTreeSvg } from '../Asd3SheetVisuals';
 
 export const Asd3Sheet5: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> = ({
   cloze,
@@ -41,19 +42,36 @@ export const Asd3Sheet5: React.FC<{ cloze: boolean; onOpenCalc?: () => void }> =
       </p>
     </CourseBlock>
 
-    <CodeBlock
-      label="Algorithme de Huffman — Construction avec file de priorité (tas min) en O(n log n)"
-      langColor="text-indigo-200"
-      code={`Fonction Huffman(symboles[1..n], freq[1..n]) -> Arbre
+    <HuffmanTreeSvg />
+
+    <div className="grid gap-3 md:grid-cols-2">
+      <CodeBlock
+        label="Construction de l’arbre de Huffman (Tas min) — O(n log n)"
+        langColor="text-indigo-200"
+        code={`Fonction Huffman(symboles[1..n], freq[1..n]) -> Arbre
   T ← TasMin()
   Pour i de 1 à n faire
-    Inserer(T, Feuille(symboles[i], poids = freq[i]))   // n insertions : O(n log n)
-  Tant que Taille(T) > 1 faire                          // n - 1 fusions
-    a ← ExtraireMin(T)                                  // O(log n)
-    b ← ExtraireMin(T)                                  // O(log n)
-    Inserer(T, Noeud(gauche = a, droite = b, poids = a.poids + b.poids))
+    Inserer(T, Feuille(symboles[i], poids = freq[i]))
+  Tant que Taille(T) > 1 faire            // n - 1 fusions
+    a ← ExtraireMin(T)                    // O(log n)
+    b ← ExtraireMin(T)                    // O(log n)
+    Inserer(T, Noeud(a, b, a.poids + b.poids))
   retourner ExtraireMin(T)`}
-    />
+      />
+      <CodeBlock
+        label="Décodage d’un flux binaire en une passe — O(|bits|)"
+        langColor="text-emerald-200"
+        code={`Fonction Decoder(racine, bits[1..L]) -> Texte
+  cur ← racine ;  sortie ← ""
+  Pour i de 1 à L faire
+    Si bits[i] = '0' alors cur ← cur.gauche
+    Sinon                  cur ← cur.droit
+    Si EstFeuille(cur) alors
+      sortie ← sortie + cur.symbole
+      cur ← racine                        // Retour à la racine !
+  retourner sortie`}
+      />
+    </div>
 
     <KeyPointsList
       title="Propriétés fondamentales de l’arbre de Huffman"

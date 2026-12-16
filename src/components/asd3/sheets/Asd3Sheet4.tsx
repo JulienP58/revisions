@@ -12,6 +12,7 @@ import {
 } from '../../sheets/SheetPrimitives';
 import { Cloze } from '../../Cloze';
 import { MathFormula } from '../../MathText';
+import { DagNoirVsVoitRougeSvg, GraphRepSvg } from '../Asd3SheetVisuals';
 
 export const Asd3Sheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
   <div className="space-y-8">
@@ -38,6 +39,8 @@ export const Asd3Sheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         <code>v</code> impose de parcourir toutes les listes de successeurs (car on ne stocke que les arcs sortants).
       </p>
     </CourseBlock>
+
+    <GraphRepSvg />
 
     <SheetTable
       headers={['Opération sur G = (S, A)', 'Matrice d’adjacence', 'Listes d’adjacence (successeurs)']}
@@ -152,6 +155,8 @@ export const Asd3Sheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
       </p>
     </CourseBlock>
 
+    <DagNoirVsVoitRougeSvg />
+
     <WorkedExample
       tag="Feuille 6 Ex. 2 vs Feuille 10 Ex. 1"
       title="Comparer côte à côte s.noir (lui-même inclus) et s.VoitRouge (au moins 1 arc)"
@@ -262,6 +267,20 @@ export const Asd3Sheet4: React.FC<{ cloze: boolean }> = ({ cloze }) => (
           text: 'Soustraire 1 aux d éléments qui suivent immédiatement. Si un élément devient strictement négatif (< 0), répondre NON ; sinon, trier à nouveau et recommencer à l’étape 2.',
         },
       ]}
+    />
+
+    <CodeBlock
+      label="Pseudo-code complet de Havel-Hakimi — Décider si D est graphique"
+      langColor="text-teal-200"
+      code={`Fonction EstGraphique(D) -> booléen
+  Tant que Vrai faire
+    TrierDecroissant(D)
+    Si D est vide OU D[1] = 0 alors retourner Vrai
+    d ← RetirerPremier(D)
+    Si d > taille(D) alors retourner Faux
+    Pour i de 1 à d faire
+      D[i] ← D[i] - 1
+      Si D[i] < 0 alors retourner Faux`}
     />
 
     <MiniExercise

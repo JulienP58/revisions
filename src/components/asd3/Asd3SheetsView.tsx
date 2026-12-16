@@ -38,8 +38,9 @@ const ASD3_TOC: Record<Asd3ModuleId, { id: string; label: string }[]> = {
     { id: 'a2-proprietes', label: '03 · Plein, Reconst. & Quadtree' },
   ],
   a3: [
-    { id: 'a3-rotations', label: '01 · 4 Rotations & DROTG O(1)' },
-    { id: 'a3-preuves', label: '02 · Preuve h < 2log n & Test' },
+    { id: 'a3-rotations', label: '01 · Schémas des 4 Rotations' },
+    { id: 'a3-code4', label: '02 · Code 4 Rotations O(1) & AVL' },
+    { id: 'a3-preuves', label: '03 · Preuve h < 2log n & Θ(n)' },
   ],
   a4: [
     { id: 'a4-rep', label: '01 · Matrice vs Listes & BFS' },
