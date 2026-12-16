@@ -42,10 +42,10 @@ export const GlExercisesView: React.FC<GlExercisesViewProps> = ({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-            Exercices Corrigés — TD Construction &amp; Évolution (§3.2 à §3.6)
+            Annales &amp; Exercices Corrigés — CEL (CC 2023–2025, Examens &amp; TD)
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Les {GL_WORKED_EXERCISES.length} exercices officiels du polycopié résolus pas à pas (Java complet + schémas UML).
+            Les {GL_WORKED_EXERCISES.length} sujets corrigés (Annales CC 2023-24 / 2024-25 / 2025-26, Examens 2024-25 / 2025-26 et TD §3.2–§3.6) avec Java complet et justifications.
           </p>
         </div>
 

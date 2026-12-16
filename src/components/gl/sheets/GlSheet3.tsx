@@ -83,15 +83,17 @@ export const GlSheet3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
         (réusinage de code).
       </p>
       <p>
-        Un refactoring est une transformation source-à-source qui améliore la lisibilité, la modularité ou la
-        maintenabilité d’un programme tout en{' '}
+        Un refactoring distingue deux niveaux (question CC 2024-25) : une <strong>opération de refactoring</strong> est
+        une transformation source-à-source élémentaire qui{' '}
         <Cloze active={cloze}>
-          <strong>préservant strictement son comportement observable</strong>
+          <strong>préserve strictement le comportement visible</strong>
         </Cloze>
-        . Attention à la conséquence directe de cette définition : un refactoring <strong>préserve aussi les bugs
-        existants</strong> ! Pour vérifier qu’aucune régression n’a été introduite, les opérations sont protégées par
-        des <strong>préconditions</strong> formelles et une suite de <strong>tests automatisés</strong> (JUnit, TestNG)
-        doit réussir avant et après chaque transformation.
+        , tandis que l’<strong>activité de refactoring</strong> est le processus d’amélioration continue de la conception
+        interne par enchaînement de ces opérations. Ses <strong>3 origines historiques</strong> (Examen 2025-26) sont :
+        la maintenance/évolution logicielle, le développement d’applications et le développement de <em>frameworks</em>.
+        Attention : un refactoring <strong>préserve aussi les bugs existants</strong> ! Chaque opération est donc protégée
+        par des <strong>préconditions</strong> formelles et une suite de <strong>tests automatisés</strong> verts avant et
+        après transformation.
       </p>
     </CourseBlock>
 
@@ -114,11 +116,11 @@ export const GlSheet3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
           'Il faut mettre à jour tous les sites d’appel et vérifier qu’aucune ambiguïté de surcharge ou capture de variable n’apparaît.',
         ],
         [
-          <strong>Hiérarchie (Push Up / Pull Down)</strong>,
-          'Remonter un membre vers une super-classe (Push Up) ou le descendre vers les sous-classes (Pull Down).',
+          <strong>Hiérarchie (Pull Up / Push Down)</strong>,
+          'Remonter un membre vers une super-classe (Pull Up) ou le spécialiser vers toutes ses sous-classes (Push Down).',
           <Cloze active={cloze}>
-            Pour Push Up, tous les accès doivent rester visibles depuis la super-classe sans conflit avec les classes
-            sœurs ; pour Pull Down, la super-classe et ses clients ne doivent plus utiliser ce membre.
+            Préconditions exactes de Push Down Field (CC 2024-25) : (1) le champ n’est pas private ; (2) non référencé
+            par les méthodes de la super-classe C ; (3) non référencé sur des instances de C.
           </Cloze>,
         ],
         [
@@ -402,7 +404,7 @@ export const GlSheet3: React.FC<{ cloze: boolean }> = ({ cloze }) => (
     <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 3 (Refactorings & 6 Familles de Smells)">
       <ul className="list-disc pl-5 space-y-1">
         <li>
-          <strong>Refactoring :</strong> préserve le comportement visible (y compris les bugs existants), composable, exige des tests verts avant et après.
+          <strong>Refactoring (CC 2024-25 &amp; Examen 2025-26) :</strong> opération (transformation élémentaire) vs activité (processus) ; 3 cibles de base : <strong>Classes</strong> (<code>Add, Remove, Rename</code>), <strong>Attributs</strong> (<code>+ Move, PushDown, PullUp</code>), <strong>Méthodes</strong> (<code>+ Changement de signature</code>).
         </li>
         <li>
           <strong>4 grands couples Smell → Principe violé :</strong> Chaîne de messages → <strong>Loi de Déméter</strong> · Généralité spéculative → <strong>YAGNI</strong> · Refused Bequest → <strong>LSP</strong> · Méthodes utilitaires (`static` sans `this`) → <strong>SRP</strong>.

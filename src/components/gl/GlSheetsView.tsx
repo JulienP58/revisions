@@ -30,11 +30,13 @@ const GL_TOC: Record<GlModuleId, { id: string; label: string }[]> = {
     { id: 'g1-assertive', label: '01 · Assertions vs Guards' },
     { id: 'g1-null', label: '02 · Null, JSpecify & Optional' },
     { id: 'g1-logging', label: '03 · Logs & Génération' },
+    { id: 'g1-uml', label: '04 · SWEBOK & Mapping UML' },
   ],
   g2: [
     { id: 'g2-anatomie', label: '01 · TestCase & Règles d’or' },
     { id: 'g2-tu-ti', label: '02 · TU vs TI (Approches)' },
     { id: 'g2-outils', label: '03 · Truth, JUnit 5 & Maven' },
+    { id: 'g2-tdd-param', label: '04 · TDD & @ParameterizedTest' },
   ],
   g3: [
     { id: 'g3-ops', label: '01 · Opérations & Matrix' },

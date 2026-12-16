@@ -1,4 +1,4 @@
-﻿import { ParCoeurItem, SubjectId } from '../types';
+import { ParCoeurItem, SubjectId } from '../types';
 
 export const PAR_COEUR_SUBJECT_META: Record<
   SubjectId,
@@ -709,5 +709,95 @@ public static Singleton getInstance() { return Holder.instance; }`,
       '`String` est mutable et `StringBuilder` est immuable en Java',
     ],
     explanation: 'Tableau TD 3.2.1 (p. 165) : modifier un objet mutable inséré comme clé dans une `HashMap` corrompt sa recherche ; penser aussi à `Math.addExact` / `subtractExact` / `multiplyExact` contre les overflows sur `ImmutableInt`.',
+  },
+  {
+    id: 'pc-gl-23',
+    subject: 'gl',
+    category: 'Annales CEL',
+    tag: 'Examen 2025-26 · SWEBOK',
+    prompt: 'Quelle différence l’Examen 2025-26 attend-il entre Mise en œuvre (Implémentation), Construction et Évolution logicielle ?',
+    answer: 'Mise en œuvre = phase ancienne limitée au codage · Construction = activité moderne (conception + codage + TU/TI + débogage) · Évolution = produire une nouvelle version depuis une version opérationnelle',
+    distractors: [
+      'Construction et Mise en œuvre sont strictement synonymes ; Évolution ne contient aucun test',
+      'Construction ne concerne que le déploiement CI/CD ; Évolution désigne la toute première version',
+      'Mise en œuvre inclut les tests et le refactoring ; Construction se limite à traduire un UML en Java',
+    ],
+    explanation: 'Question directe Examen 2025-26 Ex 1 : Construction et Évolution (SWEBOK) partagent conception, tests, codage et refactoring.',
+  },
+  {
+    id: 'pc-gl-24',
+    subject: 'gl',
+    category: 'Annales CEL',
+    tag: 'Examen 2025-26 · UML→Java',
+    prompt: 'Quels sont les avantages de l’approche Accesseur/Mutateur (Getter/Setter) face aux approches Naïve et Classes-Enveloppes (Wrappers) ?',
+    answer: 'Vs Naïve : respecte l’encapsulation + autorise lecture seule et attributs dérivés · Vs Wrappers : moins gourmande en mémoire + évite la prolifération d’objets',
+    distractors: [
+      'Vs Naïve : moins de méthodes à écrire · Vs Wrappers : permet l’héritage multiple en Java',
+      'Vs Naïve : expose les champs en public · Vs Wrappers : crée un objet dédié pour chaque attribut',
+      'Aucun avantage : l’approche Naïve est toujours recommandée en Java',
+    ],
+    explanation: 'Question directe Examen 2025-26 Ex 2.2 (et Examen 2024-25 pour la migration Person → NameWrapper).',
+  },
+  {
+    id: 'pc-gl-25',
+    subject: 'gl',
+    category: 'Annales CEL',
+    tag: 'CC 2024-25 · Bidirectionnel',
+    prompt: 'Dans une association bidirectionnelle [0..1]—[0..1] (`Task ↔ Event`), quelles 4 instructions exactes assurent l’intégrité référentielle dans `Event::setTask(Task task)` ?',
+    answer: 'this.unsetTask(); task.unsetEvent(); task.basicSetEvent(this); this.basicSetTask(task);',
+    answerCode: `public void setTask(Task task) {
+    this.unsetTask();
+    task.unsetEvent();
+    task.basicSetEvent(this);
+    this.basicSetTask(task);
+}`,
+    distractors: [
+      'this.basicSetTask(task); task.setEvent(this);',
+      'task.basicSetEvent(this); this.unsetTask();',
+      'this.task = Optional.of(task); (sans toucher à task)',
+    ],
+    explanation: 'CC 2024-25 Ex 3 : toujours détacher les 2 anciens liens (`unset`) AVANT d’appeler les primitives `basicSet` des 2 côtés (évite les pointeurs fantômes et la récursion infinie).',
+  },
+  {
+    id: 'pc-gl-26',
+    subject: 'gl',
+    category: 'Annales CEL',
+    tag: 'CC 2024-25 · Push Down Field',
+    prompt: 'Quelles sont les 3 préconditions exactes de l’opération de refactoring `Push Down Field` (Spécialisation d’un champ) en Java ?',
+    answer: '(1) Le champ n’est pas private · (2) Non référencé par les méthodes de la super-classe C · (3) Non référencé sur des instances de C',
+    distractors: [
+      '(1) Le champ est obligatoirement private · (2) C est une interface · (3) Le champ est static final',
+      '(1) Toutes les sous-classes doivent déjà redéfinir equals() · (2) Le champ est de type primitif',
+      'Aucune précondition : le compilateur déplace automatiquement le champ',
+    ],
+    explanation: 'Question directe CC 2024-25 Ex 1.3 : `Push Down Field` déplace un champ d’une super-classe C vers toutes ses sous-classes.',
+  },
+  {
+    id: 'pc-gl-27',
+    subject: 'gl',
+    category: 'Annales CEL',
+    tag: 'Examen 2025-26 · TU',
+    prompt: 'Quelles sont les 3 propriétés d’un bon test unitaire et un TU doit-il exécuter le plus ou le moins de code possible ?',
+    answer: 'Isolation, Reproductibilité, Atomicité — et exécuter le MOINS de code possible (pour localiser facilement la faute en cas d’échec)',
+    distractors: [
+      'Couverture 100 %, Parallélisme, Héritage — et exécuter le PLUS de code possible en un seul test',
+      'Rapidité, Encapsulation, Polymorphisme — et tester plusieurs méthodes ensemble',
+      'Isolation, Mutabilité, Dépendance d’ordre — et exécuter toute l’application',
+    ],
+    explanation: 'Question directe Examen 2025-26 Ex 4 : une unité = la plus petite partie testable d’un logiciel.',
+  },
+  {
+    id: 'pc-gl-28',
+    subject: 'gl',
+    category: 'Annales CEL',
+    tag: 'Examen 2025-26 · Patrons',
+    prompt: 'Qu’est-ce qui est réellement « réutilisable » dans un patron de conception (Design Pattern) ?',
+    answer: 'La connaissance et l’expérience de développeurs expérimentés (la logique / stratégie de conception face à un problème récurrent, pas du code copier-coller)',
+    distractors: [
+      'Une bibliothèque JAR compilée à importer dans pom.xml',
+      'Un fichier source Java identique à copier-coller tel quel dans chaque projet',
+      'Uniquement le nom des classes concrètes du JDK',
+    ],
+    explanation: 'Question directe Examen 2025-26 Ex 5 : un patron réutilise la stratégie de conception, qu’on adapte ensuite au contexte de chaque application.',
   },
 ];

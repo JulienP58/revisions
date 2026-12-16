@@ -2,7 +2,7 @@ import React from 'react';
 import { GlModuleId } from '../../../types';
 import { WorkedStep } from '../../exercises/exPrimitives';
 
-export type GlExerciseGroup = 'td32' | 'td33' | 'td34_35' | 'td36';
+export type GlExerciseGroup = 'annales-cc' | 'annales-exam' | 'td32' | 'td33' | 'td34_35' | 'td36';
 
 export interface GlWorkedExercise {
   id: string;

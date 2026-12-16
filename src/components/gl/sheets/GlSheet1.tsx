@@ -432,16 +432,81 @@ public static void foo(String name, int start, int end) {
       }
     />
 
-    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 1 (Coding Techniques, Null & Logs)">
+    {/* 04 : Construction (SWEBOK) & Mapping UML -> Code */}
+    <SectionHeading
+      id="g1-uml"
+      num="04"
+      title="Construction logicielle (SWEBOK) & Mapping UML → Code"
+      subtitle="Examen 2024-25, CC 2024-25 & Examen 2025-26 — Stratégies d’implémentation, attributs et associations bidirectionnelles."
+    />
+
+    <CourseBlock title="Construction vs Mise en œuvre (Implémentation) vs Évolution (SWEBOK)">
+      <p>
+        En examen, il faut distinguer nettement trois termes voisins. La <strong>mise en œuvre</strong>{' '}
+        (<em>implémentation</em>) est un concept ancien désignant une <strong>phase</strong> isolée consistant à
+        traduire la conception en code source avant la phase de test. La <strong>construction logicielle</strong> est
+        un concept moderne (SWEBOK) désignant une <strong>activité transversale</strong> qui combine conception
+        détaillée, codage, vérification, tests unitaires, tests d’intégration et débogage. Enfin,{' '}
+        <strong>l’évolution logicielle</strong> regroupe les activités de maintenance produisant une{' '}
+        <strong>nouvelle version</strong> à partir d’une version opérationnelle existante (elle partage avec la
+        construction : conception, tests, codage et refactoring).
+      </p>
+      <p>
+        <strong>Pourquoi une « stratégie d’implémentation » est-elle nécessaire pour UML ?</strong> Parce qu’UML souffre
+        de deux limites : une <strong>syntaxe unique</strong> utilisée dans des contextes très variés (source de
+        confusion) et l’<strong>absence de sémantique unique</strong> (deux développeurs peuvent interpréter un même
+        diagramme différemment). Une stratégie d’implémentation fixe donc un ensemble explicite de règles de traduction
+        (types, classes, attributs, associations, machines d’état).
+      </p>
+    </CourseBlock>
+
+    <SheetTable
+      headers={['Stratégie d’attributs UML', 'Principe Java', 'Avantages / Inconvénients (Examen 2025-26)']}
+      rows={[
+        [
+          <strong>1. Approche naïve</strong>,
+          'Champ public directement exposé.',
+          'Simple mais brise l’encapsulation ; impossible d’avoir des attributs lecture seule ou dérivés.',
+        ],
+        [
+          <strong>2. Accesseurs / Mutateurs (Getter/Setter)</strong>,
+          <Cloze key="gs" active={cloze}>Champ private + getX() / setX() / resetX() / isXSet().</Cloze>,
+          'Respecte l’encapsulation, autorise lecture seule et attributs dérivés (vs naïve) ; moins gourmande en mémoire et évite la prolifération d’objets (vs wrappers).',
+        ],
+        [
+          <strong>3. Classes-Enveloppes (Wrappers)</strong>,
+          'Encapsule chaque attribut dans un objet dédié (ex. NameWrapper).',
+          'Logique réutilisable par attribut (ex. garde, reset, historique), mais crée beaucoup de petits objets en mémoire.',
+        ],
+      ]}
+    />
+
+    <CodeBlock
+      label="Association bidirectionnelle [0..1] — [0..1] (CC 2024-25 · Task ↔ Event)"
+      langColor="text-emerald-200"
+      code={`// Règle d’intégrité référentielle : set/unset (haut niveau) vs basicSet/basicUnset (primitif)
+public void setTask(Task task) {
+    this.unsetTask();          // 1. Détache l’ancienne Task liée à cet Event
+    task.unsetEvent();         // 2. Détache l’ancien Event lié à cette Task
+    task.basicSetEvent(this);  // 3. Relie le côté opposé SANS récursion
+    this.basicSetTask(task);   // 4. Relie ce côté
+}
+public void unsetTask() {
+    task.ifPresent(t -> t.basicUnsetEvent());
+    this.basicUnsetTask();
+}`}
+    />
+
+    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 1 (Coding Techniques, Null, Logs & UML)">
       <ul className="list-disc pl-5 space-y-1">
         <li>
           <strong>Assertions vs Guards :</strong> <code>assert</code> = méthodes privées / invariants (désactivé par défaut sans <code>-ea</code>, lève <code>AssertionError</code>) · Guard = API publiques (<code>Objects.requireNonNull</code>, <code>Validate.inclusiveBetween</code>, lève <code>IllegalArgumentException</code> / <code>NullPointerException</code>).
         </li>
         <li>
-          <strong>Pièges <code>null</code> :</strong> écrire <code>"constante".equals(str)</code> ou <code>Objects.equals</code> ; utiliser <code>Optional.ofNullable(t)</code> (jamais <code>Optional.of(null)</code>) ; JSpecify (<code>@Nullable</code> / <code>@NotNull</code>) pour l’analyse statique.
+          <strong>Pièges <code>null</code> :</strong> écrire <code>"constante".equals(str)</code> ou <code>Objects.equals</code> ; utiliser <code>Optional.ofNullable(t)</code> (jamais <code>Optional.of(null)</code>) ; <code>@Nonnull</code> = analyse statique uniquement (<strong>0 impact runtime</strong>).
         </li>
         <li>
-          <strong>Hiérarchies de logs :</strong> JDK = <code>SEVERE &gt; WARNING &gt; INFO &gt; CONFIG &gt; FINE &gt; FINER &gt; FINEST</code> · Log4j = <code>FATAL &gt; ERROR &gt; WARN &gt; INFO &gt; DEBUG &gt; TRACE</code>.
+          <strong>Mapping UML → Code :</strong> maîtriser les <strong>3 stratégies d’attributs</strong> (Naïve / Getter-Setter / Wrappers) et les 4 lignes d’une <strong>association bidirectionnelle</strong> (<code>unset</code> des 2 côtés puis <code>basicSet</code> des 2 côtés).
         </li>
       </ul>
     </Callout>

@@ -65,11 +65,11 @@ export const GlDesignPatternsArena: React.FC = () => {
               Spécial Patrons de Conception GoF · CEL
             </div>
             <h2 className="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-white">
-              Arène Design Patterns — 15 Patrons, Faux-Amis &amp; Reconnaissance Code/JDK
+              Arène Design Patterns — 23 Patrons GoF + Objet nul &amp; Double Dispatch
             </h2>
             <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
-              {DESIGN_PATTERN_QUESTIONS.length} questions ciblées sur 4 angles, {DESIGN_PATTERN_DUELS.length} duels 1v1
-              de faux-amis, un drill infini et le catalogue auto-testable.
+              {DESIGN_PATTERN_QUESTIONS.length} questions (dont le QCM officiel 23 GoF des annales), {DESIGN_PATTERN_DUELS.length} duels 1v1
+              de faux-amis, un drill infini et le catalogue auto-testable des {DESIGN_PATTERN_CARDS.length} patrons.
             </p>
           </div>
 
@@ -156,7 +156,8 @@ const PatternAngleQuiz: React.FC = () => {
   };
 
   const angles: { id: PatternQuizAngle | 'all'; label: string }[] = [
-    { id: 'all', label: `Tous les angles (${DESIGN_PATTERN_QUESTIONS.length})` },
+    { id: 'all', label: `Tous (${DESIGN_PATTERN_QUESTIONS.length})` },
+    { id: 'annale-qcm', label: 'QCM Officiel 23 GoF (Annale)' },
     { id: 'scenario', label: 'Scénario → Patron' },
     { id: 'code', label: 'Code & JDK → Patron' },
     { id: 'faux-amis', label: 'Faux-Amis & Pièges' },

@@ -405,18 +405,66 @@ assertThat(aComparable).isIn(Range.closed(1, 10));`}
       }
     />
 
-    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 2 (Tests, JUnit 5 & Maven)">
+    {/* 04 : TDD & Tests paramétrés JUnit 5 */}
+    <SectionHeading
+      id="g2-tdd-param"
+      num="04"
+      title="TDD (Red–Green–Refactor), Tests paramétrés JUnit 5 & Règles d’examen"
+      subtitle="Cours TDD, Tutoriel JUnit 5 & Examen 2025-26 — Spécification exécutable, @ParameterizedTest et portée minimale."
+    />
+
+    <CourseBlock title="Définition d’une unité, règle « le moins de code possible » et TDD">
+      <p>
+        Une <strong>unité</strong> est la <strong>plus petite partie testable d’un logiciel</strong>. Un test unitaire
+        efficace doit exécuter <strong>le moins de code possible</strong> : en cas d’échec, le domaine de recherche est
+        réduit au minimum et la localisation de l’erreur est immédiate (question directe de l’Examen 2025-26).
+      </p>
+      <p>
+        En <strong>TDD (Test-Driven Development)</strong>, on suit le mantra{' '}
+        <Cloze active={cloze}>
+          <strong>Red → Green → Refactor</strong>
+        </Cloze>{' '}
+        : (1) écrire un test unitaire qui décrit le comportement attendu et vérifier qu’il échoue (<em>Red</em>), (2)
+        écrire juste assez de code pour le faire passer (<em>Green</em>, principe <strong>YAGNI</strong>), (3) nettoyer
+        et refactoriser avec le filet de sécurité des tests de non-régression (<em>Refactor</em>). Sur du{' '}
+        <strong>code patrimonial (legacy)</strong>, on écrit d’abord des tests de caractérisation pour vérifier sa
+        compréhension avant toute modification.
+      </p>
+    </CourseBlock>
+
+    <CodeBlock
+      label="Tests paramétrés JUnit 5 (@ParameterizedTest, @ValueSource & @MethodSource)"
+      langColor="text-sky-200"
+      code={`@DisplayName("Années bissextiles valides (classes d’équivalence)")
+@ParameterizedTest(name = "année : {0}")
+@ValueSource(ints = { 1904, 1940, 1996, 2000, 2004 })
+void testLeapYear(int year) {
+    assertThat(Date.isLeapYear(year)).isTrue();
+}
+
+@ParameterizedTest
+@MethodSource("nonLeapCenturyYears")
+void testCenturyNotLeapYear(int year) {
+    assertThat(Date.isLeapYear(year)).isFalse();
+}
+static IntStream nonLeapCenturyYears() { return IntStream.of(1700, 1800, 1900); }`}
+    />
+
+    <Callout type="exam" title="Checklist réflexe d’examen — Chapitre 2 (Tests, TDD, JUnit 5 & Maven)">
       <ul className="list-disc pl-5 space-y-1">
         <li>
-          <strong>Anatomie :</strong> <code>TestCase</code> = Script + Data + Oracle ; structure{' '}
-          <strong>Given / When / Then</strong> ; <strong>flux unique</strong> (jamais de <code>if</code>/<code>for</code>/<code>while</code> dans un test).
+          <strong>Unité &amp; portée minimale :</strong> une unité = plus petite partie testable ; un TU exécute{' '}
+          <strong>le moins de code possible</strong> pour localiser immédiatement la faute.
         </li>
         <li>
-          <strong>3 propriétés :</strong> Isolation (indépendant de l’ordre), Reproductibilité, Atomicité. Tester les{' '}
-          <strong>comportements</strong> (pas 1 test = 1 méthode).
+          <strong>3 propriétés (IRA) :</strong> <strong>Isolation</strong> (indépendant de l’ordre),{' '}
+          <strong>Reproductibilité</strong> (résultat identique à code constant), <strong>Atomicité</strong> (réussit ou
+          échoue entièrement).
         </li>
         <li>
-          <strong>Maven :</strong> Surefire (`test`, `*Test.java`, ignore `*Abstract*`) vs Failsafe (`integration-test`, `*IT.java`, `*ITCase.java`).
+          <strong>JUnit 5 &amp; Maven :</strong> <code>@ParameterizedTest</code> + <code>@ValueSource</code> /{' '}
+          <code>@MethodSource</code> ; Surefire (<code>test</code>, <code>*Test.java</code>, ignore <code>*Abstract*</code>)
+          vs Failsafe (<code>integration-test</code>, <code>*IT.java</code>).
         </li>
       </ul>
     </Callout>

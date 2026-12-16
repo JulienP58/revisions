@@ -54,9 +54,9 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
             </h1>
 
             <p className="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Les 19 cours et le polycopié de TD synthétisés en 7 chapitres : Coding Techniques, JUnit 5/Maven, 18 Code
-              Smells, 15 Patrons GoF &amp; Double Dispatch, domaine Risk (UML↔JCF) et Évolution (Lois de Lehman, MoDisco
-              &amp; ISO/IEC 14764).
+              Tout le programme officiel de CEL synthétisé en 7 chapitres + les 5 annales corrigées (CC 2023–2025 &amp;
+              Examens 2024–2025) + le QCM officiel des 23 Patrons GoF : Coding Techniques, UML↔Java, JUnit 5/TDD/Maven,
+              Code Smells, Refactorings, Patrons GoF et Évolution logicielle.
             </p>
 
             <div className="flex flex-wrap gap-2.5 pt-1">
@@ -89,7 +89,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
             {[
               { value: `${GL_MODULES.length}`, label: 'Chapitres + UML SVG' },
               { value: `${DESIGN_PATTERN_QUESTIONS.length} + ${DESIGN_PATTERN_DUELS.length}`, label: 'Questions & Duels Patrons' },
-              { value: `${GL_WORKED_EXERCISES.length}`, label: 'Exos TD (§3.2–3.6)' },
+              { value: `${GL_WORKED_EXERCISES.length}`, label: 'Annales & Exos TD' },
               { value: `${GL_FLASHCARDS.length} / ${GL_QUIZ_QUESTIONS.length}`, label: 'Flashcards & QCM' },
             ].map((s) => (
               <div key={s.label} className="space-y-0.5">
@@ -115,7 +115,7 @@ export const GlHomeView: React.FC<GlHomeViewProps> = ({
               <ArrowRight className="h-4 w-4 text-rose-500" />
             </div>
             <h2 className="text-lg font-bold text-zinc-950 dark:text-white">
-              Arène Spécial Design Patterns (15 Patrons GoF)
+              Arène Spécial Design Patterns (23 GoF + QCM Officiel)
             </h2>
             <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
               44 questions ciblées (Scénario → Patron, Code &amp; JDK → Patron, UML &amp; Conséquences, Faux-Amis),{' '}
